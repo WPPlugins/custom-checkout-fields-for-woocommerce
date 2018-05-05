@@ -1,0 +1,244 @@
+<?php
+/**
+ * Custom Checkout Fields for WooCommerce - Functions
+ *
+ * @version 1.0.0
+ * @since   1.0.0
+ * @author  Algoritmika Ltd.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+if ( ! function_exists( 'alg_wc_ccf_update_order_fields_data' ) ) {
+	/*
+	 * alg_wc_ccf_update_order_fields_data.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @return  array
+	 */
+	function alg_wc_ccf_update_order_fields_data( $order_id, $fields_data ) {
+		update_post_meta( $order_id, '_' . ALG_WC_CCF_ID . '_data', $fields_data );
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_order_fields_data' ) ) {
+	/*
+	 * alg_wc_ccf_get_order_fields_data.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @return  array
+	 */
+	function alg_wc_ccf_get_order_fields_data( $order_id ) {
+		return get_post_meta( $order_id, '_' . ALG_WC_CCF_ID . '_data', true );
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_select_options' ) ) {
+	/*
+	 * alg_wc_ccf_get_select_options.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @return  array
+	 */
+	function alg_wc_ccf_get_select_options( $select_options_raw, $do_sanitize_keys = false ) {
+		if ( '' === $select_options_raw ) {
+			return array();
+		}
+		$select_options_raw = array_map( 'trim', explode( PHP_EOL, $select_options_raw ) );
+		$select_options = array();
+		foreach ( $select_options_raw as $select_options_title ) {
+			$select_options_key = ( $do_sanitize_keys ? sanitize_title( $select_options_title ) : $select_options_title );
+			$select_options[ $select_options_key ] = $select_options_title;
+		}
+		return $select_options;
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_product_terms' ) ) {
+	/**
+	 * alg_wc_ccf_get_product_terms.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function alg_wc_ccf_get_product_terms( $taxonomy = 'product_cat' ) {
+		$product_terms = array();
+		$_product_terms = get_terms( $taxonomy, 'orderby=name&hide_empty=0' );
+		if ( ! empty( $_product_terms ) && ! is_wp_error( $_product_terms ) ){
+			foreach ( $_product_terms as $_product_term ) {
+				$product_terms[ $_product_term->term_id ] = $_product_term->name;
+			}
+		}
+		return $product_terms;
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_products' ) ) {
+	/**
+	 * alg_wc_ccf_get_products.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function alg_wc_ccf_get_products( $products = array(), $post_status = 'any' ) {
+		$offset     = 0;
+		$block_size = 1024;
+		while( true ) {
+			$args = array(
+				'post_type'      => 'product',
+				'post_status'    => $post_status,
+				'posts_per_page' => $block_size,
+				'offset'         => $offset,
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+				'fields'         => 'ids',
+			);
+			$loop = new WP_Query( $args );
+			if ( ! $loop->have_posts() ) {
+				break;
+			}
+			foreach ( $loop->posts as $post_id ) {
+				$products[ $post_id ] = get_the_title( $post_id ) . ' [ID:' . $post_id . ']';
+			}
+			$offset += $block_size;
+		}
+		return $products;
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_user_roles' ) ) {
+	/**
+	 * alg_wc_ccf_get_user_roles.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function alg_wc_ccf_get_user_roles() {
+		global $wp_roles;
+		$all_roles = ( isset( $wp_roles ) && is_object( $wp_roles ) ) ? $wp_roles->roles : array();
+		$all_roles = apply_filters( 'editable_roles', $all_roles );
+		$all_roles = array_merge( array(
+			'guest' => array(
+				'name'         => __( 'Guest', 'custom-checkout-fields-for-woocommerce' ),
+				'capabilities' => array(),
+			) ), $all_roles );
+		$all_roles_options = array();
+		foreach ( $all_roles as $_role_key => $_role ) {
+			$all_roles_options[ $_role_key ] = $_role['name'];
+		}
+		return $all_roles_options;
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_is_user_role' ) ) {
+	/**
+	 * alg_wc_ccf_is_user_role.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @return  bool
+	 */
+	function alg_wc_ccf_is_user_role( $user_roles, $user_id = 0 ) {
+		$_user = ( 0 == $user_id ? wp_get_current_user() : get_user_by( 'id', $user_id ) );
+		if ( ! isset( $_user->roles ) || empty( $_user->roles ) ) {
+			$_user->roles = array( 'guest' );
+		}
+		if ( ! is_array( $_user->roles ) ) {
+			return false;
+		}
+		if ( is_array( $user_roles ) ) {
+			if ( in_array( 'administrator', $user_roles ) ) {
+				$user_roles[] = 'super_admin';
+			}
+			$_intersect = array_intersect( $user_roles, $_user->roles );
+			return ( ! empty( $_intersect ) );
+		} else {
+			return ( 'administrator' == $user_roles ?
+				( in_array( 'administrator', $_user->roles ) || in_array( 'super_admin', $_user->roles ) ) :
+				( in_array( $user_roles, $_user->roles ) )
+			);
+		}
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_default_date_format' ) ) {
+	/**
+	 * alg_wc_ccf_get_default_date_format.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function alg_wc_ccf_get_default_date_format() {
+		return get_option( 'date_format', 'F j, Y' );
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_date_format_php_to_js' ) ) {
+	/*
+	 * alg_wc_ccf_date_format_php_to_js.
+	 *
+	 * Matches each symbol of PHP date format standard with jQuery equivalent codeword.
+	 *
+	 * @author  Tristan Jahier
+	 * @see     http://stackoverflow.com/questions/16702398/convert-a-php-date-format-to-a-jqueryui-datepicker-date-format
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function alg_wc_ccf_date_format_php_to_js( $php_format ) {
+		$SYMBOLS_MATCHING = array(
+			// Day
+			'd' => 'dd',
+			'D' => 'D',
+			'j' => 'd',
+			'l' => 'DD',
+			'N' => '',
+			'S' => '',
+			'w' => '',
+			'z' => 'o',
+			// Week
+			'W' => '',
+			// Month
+			'F' => 'MM',
+			'm' => 'mm',
+			'M' => 'M',
+			'n' => 'm',
+			't' => '',
+			// Year
+			'L' => '',
+			'o' => '',
+			'Y' => 'yy',
+			'y' => 'y',
+			// Time
+			'a' => '',
+			'A' => '',
+			'B' => '',
+			'g' => '',
+			'G' => '',
+			'h' => '',
+			'H' => '',
+			'i' => '',
+			's' => '',
+			'u' => ''
+		);
+		$jqueryui_format = "";
+		$escaping = false;
+		for ( $i = 0; $i < strlen( $php_format ); $i++ ) {
+			$char = $php_format[ $i ];
+			if ( $char === '\\' ) { // PHP date format escaping character
+				$i++;
+				$jqueryui_format .= ( $escaping ) ? $php_format[ $i ] : '\'' . $php_format[ $i ];
+				$escaping = true;
+			} else {
+				if ( $escaping ) {
+					$jqueryui_format .= "'";
+					$escaping = false;
+				}
+				$jqueryui_format .= ( isset( $SYMBOLS_MATCHING[ $char ] ) ) ? $SYMBOLS_MATCHING[ $char ] : $char;
+			}
+		}
+		return $jqueryui_format;
+	}
+}

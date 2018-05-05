@@ -1,0 +1,331 @@
+<?php
+/**
+ * Custom Checkout Fields for WooCommerce - Frontend Class
+ *
+ * @version 1.0.0
+ * @since   1.0.0
+ * @author  Algoritmika Ltd.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+if ( ! class_exists( 'Alg_WC_CCF_Frontend' ) ) :
+
+class Alg_WC_CCF_Frontend {
+
+	/**
+	 * Constructor.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function __construct() {
+		add_filter( 'woocommerce_checkout_fields',            array( $this, 'add_custom_checkout_fields' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_form_field_' . 'text',       array( $this, 'woocommerce_form_field_type_convert' ), PHP_INT_MAX, 4 );
+		add_action( 'woocommerce_checkout_update_order_meta', array( $this, 'update_custom_checkout_fields_order_meta' ) );
+	}
+
+	/**
+	 * get_field.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @todo    (maybe) (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
+	 * @todo    (feature) default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
+	 * @todo    (feature) add option for "not pre-populate"
+	 */
+	function get_field( $field_nr ) {
+		$type = alg_wc_ccf_get_field_option( 'type', $field_nr, 'text' );
+		$custom_attributes = array();
+		if ( in_array( $type, array( 'datepicker', 'weekpicker', 'timepicker', 'number', 'color', 'search', 'url', 'range' ) ) ) {
+			if ( 'datepicker' === $type || 'weekpicker' === $type ) {
+				$custom_attributes['display']        = ( 'datepicker' === $type ) ? 'date' : 'week';
+				$custom_attributes['dateformat']     = alg_wc_ccf_date_format_php_to_js(
+					( '' == ( $date_format = alg_wc_ccf_get_field_option( 'type_datepicker_format', $field_nr, '' ) ) ? alg_wc_ccf_get_default_date_format() : $date_format ) );
+				$custom_attributes['mindate']        = ( 0 == ( $mindate = alg_wc_ccf_get_field_option( 'type_datepicker_mindate',  $field_nr, -365 ) ) ? 'zero' : $mindate );
+				$custom_attributes['maxdate']        = ( 0 == ( $maxdate = alg_wc_ccf_get_field_option( 'type_datepicker_maxdate',  $field_nr,  365 ) ) ? 'zero' : $maxdate );
+				$custom_attributes['firstday']       = alg_wc_ccf_get_field_option( 'type_datepicker_firstday', $field_nr, 0 );
+				if ( 'yes' === alg_wc_ccf_get_field_option( 'type_datepicker_changeyear', $field_nr, 'no' ) ) {
+					$custom_attributes['changeyear'] = 1;
+					$custom_attributes['yearrange']  = alg_wc_ccf_get_field_option( 'type_datepicker_yearrange', $field_nr, 'c-10:c+10' );
+				}
+			} elseif ( 'timepicker' === $type ) {
+				$custom_attributes['display']        = 'time';
+				$custom_attributes['timeformat']     = alg_wc_ccf_get_field_option( 'type_timepicker_format', $field_nr, 'hh:mm p' );
+				$custom_attributes['interval']       = alg_wc_ccf_get_field_option( 'type_timepicker_interval', $field_nr, 15 );
+			} else { // 'number', 'color', 'search', 'url', 'range'
+				$custom_attributes['display']        = $type;
+			}
+			$type = 'text';
+		}
+		if ( '' !== ( $min = alg_wc_ccf_get_field_option( 'min', $field_nr, '' ) ) ) {
+			$custom_attributes['min'] = $min;
+		}
+		if ( '' !== ( $max = alg_wc_ccf_get_field_option( 'max', $field_nr, '' ) ) ) {
+			$custom_attributes['max'] = $max;
+		}
+		if ( '' !== ( $step = alg_wc_ccf_get_field_option( 'step', $field_nr, '' ) ) ) {
+			$custom_attributes['step'] = $step;
+		}
+		$field = array(
+			'type'              => $type,
+			'label'             => alg_wc_ccf_get_field_option( 'label', $field_nr, '' ),
+			'placeholder'       => alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' ),
+			'required'          => ( 'yes' === alg_wc_ccf_get_field_option( 'required', $field_nr, 'no' ) ),
+			'custom_attributes' => $custom_attributes,
+			'class'             => array( alg_wc_ccf_get_field_option( 'class', $field_nr, 'form-row-wide' ) ),
+			'default'           => alg_wc_ccf_get_field_option( 'default', $field_nr, '' ),
+			'description'       => alg_wc_ccf_get_field_option( 'description', $field_nr, '' ),
+			'priority'          => alg_wc_ccf_get_field_option( 'priority', $field_nr, 0 ),
+			'maxlength'         => alg_wc_ccf_get_field_option( 'maxlength', $field_nr, 0 ),
+			'label_class'       => alg_wc_ccf_get_field_option( 'label_class', $field_nr, '' ),
+			'input_class'       => array( alg_wc_ccf_get_field_option( 'input_class', $field_nr, '' ) ),
+			'autofocus'         => ( 'yes' === alg_wc_ccf_get_field_option( 'autofocus', $field_nr, 'no' ) ),
+			'autocomplete'      => alg_wc_ccf_get_field_option( 'autocomplete', $field_nr, 'no' ),
+		);
+		if ( 'select' === $type || 'radio' === $type ) {
+			$type_select_options = alg_wc_ccf_get_select_options( alg_wc_ccf_get_field_option( 'type_select_options', $field_nr, '' ) );
+			if ( 'select' === $type ) {
+				$placeholder = alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' );
+				if ( '' != $placeholder ) {
+					$type_select_options = array_replace( array( '' => $placeholder ), $type_select_options );
+				}
+			}
+			$field['options'] = $type_select_options;
+		}
+		return $field;
+	}
+
+	/**
+	 * add_custom_checkout_fields.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function add_custom_checkout_fields( $fields ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				if ( ! $this->is_visible( $i ) ) {
+					continue;
+				}
+				$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
+				$fields[ $section ][ $section . '_' . ALG_WC_CCF_KEY . '_' . $i ] = $this->get_field( $i );
+			}
+		}
+		if ( 'yes' === alg_wc_ccf_get_option( 'force_sort_by_priority', 'no' ) ) {
+			$field_sets = array( 'billing', 'shipping', 'account', 'order' );
+			foreach ( $field_sets as $field_set ) {
+				if ( isset( $checkout_fields[ $field_set ] ) ) {
+					uasort( $checkout_fields[ $field_set ], array( $this, 'sort_by_priority' ) );
+				}
+			}
+		}
+		return $fields;
+	}
+
+	/**
+	 * sort_by_priority.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function sort_by_priority( $a, $b ) {
+		$a = ( isset( $a['priority'] ) ? $a['priority'] : 0 );
+		$b = ( isset( $b['priority'] ) ? $b['priority'] : 0 );
+		if ( $a == $b ) {
+			return 0;
+		}
+		return ( $a < $b ) ? -1 : 1;
+	}
+
+	/**
+	 * maybe_get_product_id_wpml.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function maybe_get_product_id_wpml( $product_id ) {
+		if ( function_exists( 'icl_object_id' ) ) {
+			global $sitepress;
+			$product_id = icl_object_id( $product_id, 'product', true, $sitepress->get_default_language() );
+		}
+		return $product_id;
+	}
+
+	/**
+	 * check_products_terms.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function check_products_terms( $products, $terms, $taxonomy ) {
+		foreach ( $products as $product_id ) {
+			$product_terms = get_the_terms( $product_id, $taxonomy );
+			if ( empty( $product_terms ) ) {
+				continue;
+			}
+			foreach( $product_terms as $product_term ) {
+				if ( in_array( $product_term->term_id, $terms ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * check_products.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function check_products( $products, $_products ) {
+		foreach ( $products as $product_id ) {
+			if ( in_array( $product_id, $_products ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * is_visible.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function is_visible( $i ) {
+		if ( apply_filters( 'alg_wc_custom_checkout_fields_always_visible_on_empty_cart', false ) && WC()->cart->is_empty() ) {
+			// Added for "One Page Checkout" plugin compatibility
+			return true;
+		}
+		// Getting options
+		$categories_in = alg_wc_ccf_get_field_option( 'categories_in', $i, '' );
+		$tags_in       = alg_wc_ccf_get_field_option( 'tags_in', $i, '' );
+		$products_in   = alg_wc_ccf_get_field_option( 'products_in', $i, '' );
+		if ( ! empty( $categories_in ) || ! empty( $tags_in ) || ! empty( $products_in ) ) {
+			// Getting cart product ids
+			$products = array();
+			foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
+				$products[] = $this->maybe_get_product_id_wpml( $values['product_id'] );
+			}
+			// Checking categories
+			if ( ! empty( $categories_in ) ) {
+				if ( ! $this->check_products_terms( $products, $categories_in, 'product_cat' ) ) {
+					return false;
+				}
+			}
+			// Checking tags
+			if ( ! empty( $tags_in ) ) {
+				if ( ! $this->check_products_terms( $products, $tags_in, 'product_tag' ) ) {
+					return false;
+				}
+			}
+			// Checking products
+			if ( ! empty( $products_in ) ) {
+				if ( ! $this->check_products( $products, $products_in ) ) {
+					return false;
+				}
+			}
+		}
+		// Checking user roles
+		$user_roles_in = alg_wc_ccf_get_field_option( 'user_roles_in', $i, '' );
+		if ( ! empty( $user_roles_in ) ) {
+			if ( ! alg_wc_ccf_is_user_role( $user_roles_in ) ) {
+				return false;
+			}
+		}
+		// Checking min/max cart amount
+		$cart_total = false;
+		if ( ( $min_cart_amount = alg_wc_ccf_get_field_option( 'min_cart_amount', $i, 0 ) ) > 0 ) {
+			WC()->cart->calculate_totals();
+			$cart_total = WC()->cart->total;
+			if ( $cart_total < $min_cart_amount ) {
+				return false;
+			}
+		}
+		if ( ( $max_cart_amount = alg_wc_ccf_get_field_option( 'max_cart_amount', $i, 0 ) ) > 0 ) {
+			if ( false === $cart_total ) {
+				WC()->cart->calculate_totals();
+				$cart_total = WC()->cart->total;
+			}
+			if ( $cart_total > $max_cart_amount ) {
+				return false;
+			}
+		}
+		// All passed
+		return true;
+	}
+
+	/**
+	 * woocommerce_form_field_type_number.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @todo    (maybe) `'woocommerce_form_field_' . 'number'` etc. instead of `'woocommerce_form_field_' . 'text'`
+	 */
+	function woocommerce_form_field_type_convert( $field, $key, $args, $value ) {
+		if ( isset( $args['custom_attributes']['display'] ) && in_array( $args['custom_attributes']['display'], array( 'number', 'color', 'search', 'url', 'range' ) ) ) {
+			$field = str_replace( '<input type="text" class="input-text ', '<input type="' . $args['custom_attributes']['display'] . '" class="', $field );
+		}
+		return $field;
+	}
+
+	/**
+	 * get_checkbox_display_value.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function get_checkbox_display_value( $value, $field_nr ) {
+		return ( $value ?
+			alg_wc_ccf_get_field_option( 'type_checkbox_yes', $field_nr, __( 'Yes', 'custom-checkout-fields-for-woocommerce' ) ) :
+			alg_wc_ccf_get_field_option( 'type_checkbox_no',  $field_nr, __( 'No', 'custom-checkout-fields-for-woocommerce' ) )
+		);
+	}
+
+	/**
+	 * update_custom_checkout_fields_order_meta.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @todo    (maybe) save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
+	 */
+	function update_custom_checkout_fields_order_meta( $order_id ) {
+		$fields_data = array();
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				$section     = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
+				$type        = alg_wc_ccf_get_field_option( 'type', $i, 'text' );
+				$option_name = $section . '_' . ALG_WC_CCF_KEY . '_' . $i;
+				if ( isset( $_POST[ $option_name ] ) || 'checkbox' === $type ) {
+					$value = ( 'checkbox' === $type ? $this->get_checkbox_display_value( isset( $_POST[ $option_name ] ), $i ) : wc_clean( $_POST[ $option_name ] ) );
+					$value_meta_key = '_' . $option_name;
+					update_post_meta( $order_id, $value_meta_key, $value );
+					$field_data = array(
+						'section'              => $section,
+						'type'                 => $type,
+						'label'                => alg_wc_ccf_get_field_option( 'label', $i, '' ),
+						'type_select_options'  => alg_wc_ccf_get_field_option( 'type_select_options', $i, '' ),
+						'type_checkbox_no'     => $this->get_checkbox_display_value( false, $i ),
+						'type_checkbox_yes'    => $this->get_checkbox_display_value( true,  $i ),
+						'_key'                 => ALG_WC_CCF_KEY,
+						'_value_meta_key'      => $value_meta_key,
+						'_field_nr'            => $i,
+						'_value'               => $value,
+						'_version'             => ALG_WC_CCF_VERSION,
+					);
+					$fields_data[] = $field_data;
+				}
+			}
+		}
+		if ( ! empty( $fields_data ) ) {
+			alg_wc_ccf_update_order_fields_data( $order_id, $fields_data );
+		}
+	}
+
+}
+
+endif;
+
+return new Alg_WC_CCF_Frontend();

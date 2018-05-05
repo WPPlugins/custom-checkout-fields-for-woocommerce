@@ -1,0 +1,451 @@
+<?php
+/**
+ * Custom Checkout Fields for WooCommerce - Options
+ *
+ * @version 1.0.0
+ * @since   1.0.0
+ * @author  Algoritmika Ltd.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
+	/**
+	 * alg_get_wc_ccf_options.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 * @todo    (now) (maybe) move current file to "settings" folder
+	 * @todo    (desc) `priority` - better description (i.e. list current (core) fields priorities)
+	 * @todo    (feature) (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
+	 * @todo    (feature) `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
+	 * @todo    (feature) (WC) `validate`
+	 * @todo    (feature) Visibility Options - by payment gateways
+	 * @todo    (feature) Visibility Options - by shipping method
+	 * @todo    (feature) Visibility Options - by users (i.e. not user roles)
+	 * @todo    (feature) Visibility Options - ... to *hide*
+	 */
+	function alg_get_wc_ccf_options() {
+		$section_message = __( 'Fill this section only if <strong>%s</strong> type is selected.', 'custom-checkout-fields-for-woocommerce' );
+		$price_step      = ( 0 == wc_get_price_decimals() ? 1 : str_pad( '0.', 1 + wc_get_price_decimals(), '0' ) . '1' );
+		$product_cats    = alg_wc_ccf_get_product_terms( 'product_cat' );
+		$product_tags    = alg_wc_ccf_get_product_terms( 'product_tag' );
+		$products        = alg_wc_ccf_get_products();
+		$user_roles      = alg_wc_ccf_get_user_roles();
+		return array(
+			array(
+				'title'    => __( 'Field', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => '<em>' . __( 'Meta key:', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'title',
+				'id'       => 'field_general_options',
+			),
+			array(
+				'title'    => __( 'Enable/disable field', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => '<strong>' . __( 'Enable', 'custom-checkout-fields-for-woocommerce' ) . '</strong>',
+				'id'       => 'enabled',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
+				'title'    => __( 'Type', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type',
+				'default'  => 'text',
+				'type'     => 'select',
+				'class'    => 'wc-enhanced-select',
+				'options'  => array(
+					'text'       => __( 'Text', 'custom-checkout-fields-for-woocommerce' ),
+					'textarea'   => __( 'Textarea', 'custom-checkout-fields-for-woocommerce' ),
+					'number'     => __( 'Number', 'custom-checkout-fields-for-woocommerce' ),
+					'checkbox'   => __( 'Checkbox', 'custom-checkout-fields-for-woocommerce' ),
+					'datepicker' => __( 'Datepicker', 'custom-checkout-fields-for-woocommerce' ),
+					'weekpicker' => __( 'Weekpicker', 'custom-checkout-fields-for-woocommerce' ),
+					'timepicker' => __( 'Timepicker', 'custom-checkout-fields-for-woocommerce' ),
+					'select'     => __( 'Select', 'custom-checkout-fields-for-woocommerce' ),
+					'radio'      => __( 'Radio', 'custom-checkout-fields-for-woocommerce' ),
+					'password'   => __( 'Password', 'custom-checkout-fields-for-woocommerce' ),
+					'country'    => __( 'Country', 'custom-checkout-fields-for-woocommerce' ),
+					'state'      => __( 'State', 'custom-checkout-fields-for-woocommerce' ),
+					'email'      => __( 'Email', 'custom-checkout-fields-for-woocommerce' ),
+					'tel'        => __( 'Phone', 'custom-checkout-fields-for-woocommerce' ),
+					'color'      => __( 'Color', 'custom-checkout-fields-for-woocommerce' ),
+					'search'     => __( 'Search', 'custom-checkout-fields-for-woocommerce' ),
+					'url'        => __( 'URL', 'custom-checkout-fields-for-woocommerce' ),
+					'range'      => __( 'Range', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Label', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'label',
+				'default'  => '',
+				'type'     => 'textarea',
+			),
+			array(
+				'title'    => __( 'Placeholder', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'placeholder',
+				'default'  => '',
+				'type'     => 'textarea',
+			),
+			array(
+				'title'    => __( 'Default value', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Enter default field value here. Use 1 or 0 for the checkbox type.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'default',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'title'    => __( 'Description', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'description',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'title'    => __( 'Required', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Required', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'required',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
+				'title'    => __( 'Customer meta fields', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Add', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'customer_meta_fields',
+				'default'  => 'yes',
+				'type'     => 'checkbox',
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_general_options',
+			),
+			array(
+				'title'    => __( 'Position Options', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'title',
+				'id'       => 'field_position_options',
+			),
+			array(
+				'title'    => __( 'Section', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'section',
+				'default'  => 'billing',
+				'type'     => 'select',
+				'class'    => 'wc-enhanced-select',
+				'options'  => array(
+					'billing'  => __( 'Billing', 'custom-checkout-fields-for-woocommerce' ),
+					'shipping' => __( 'Shipping', 'custom-checkout-fields-for-woocommerce' ),
+					'account'  => __( 'Account', 'custom-checkout-fields-for-woocommerce' ),
+					'order'    => __( 'Order notes', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Priority (i.e. order)', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'If set to zero - field will be added to the end of the section.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'priority',
+				'default'  => 0,
+				'type'     => 'number',
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_position_options',
+			),
+			array(
+				'title'    => __( 'Input Options', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'title',
+				'id'       => 'input_options',
+			),
+			array(
+				'title'    => __( 'Max length', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Maximum number of character for an input field. E.g. for <strong>Text</strong> type.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'maxlength',
+				'default'  => 0,
+				'type'     => 'number',
+			),
+
+			array(
+				'title'    => __( 'Min value', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Minimum value for an input field. E.g. for <strong>Number/Range</strong> type.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'Leave blank to disable.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'min',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'title'    => __( 'Max value', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Maximum value for an input field. E.g. for <strong>Number/Range</strong> type.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'Leave blank to disable.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'max',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'title'    => __( 'Step', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Legal number intervals for an input field. E.g. for <strong>Number/Range</strong> type.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'Leave blank to disable.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'step',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'title'    => __( 'Autofocus', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Enable', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'autofocus',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
+				'title'    => __( 'Autocomplete', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'autocomplete',
+				'default'  => '',
+				'type'     => 'text',
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'input_options',
+			),
+			array(
+				'title'    => __( 'Style Options', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'title',
+				'id'       => 'field_style_options',
+			),
+			array(
+				'title'    => __( 'Class', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'class',
+				'default'  => 'form-row-wide',
+				'type'     => 'select',
+				'class'    => 'wc-enhanced-select',
+				'options'  => array(
+					'form-row-wide'  => __( 'Wide', 'custom-checkout-fields-for-woocommerce' ),
+					'form-row-first' => __( 'First', 'custom-checkout-fields-for-woocommerce' ),
+					'form-row-last'  => __( 'Last', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Label class', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'label_class',
+				'default'  => '',
+				'type'     => 'text',
+			),
+			array(
+				'title'    => __( 'Input class', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'input_class',
+				'default'  => '',
+				'type'     => 'text',
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_style_options',
+			),
+			array(
+				'title'    => __( 'Visibility Options', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'title',
+				'id'       => 'field_visibility_options',
+			),
+			array(
+				'title'    => __( 'Categories', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Show this field only if there is a product of selected category in cart. Leave blank to show for all products.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'categories_in',
+				'default'  => '',
+				'type'     => 'multiselect',
+				'class'    => 'chosen_select',
+				'options'  => $product_cats,
+			),
+			array(
+				'title'    => __( 'Tags', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Show this field only if there is a product of selected tag in cart. Leave blank to show for all products.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'tags_in',
+				'default'  => '',
+				'type'     => 'multiselect',
+				'class'    => 'chosen_select',
+				'options'  => $product_tags,
+			),
+			array(
+				'title'    => __( 'Products', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Show this field only if there is a selected product in cart. Leave blank to show for all products.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'products_in',
+				'default'  => '',
+				'type'     => 'multiselect',
+				'class'    => 'chosen_select',
+				'options'  => $products,
+			),
+			array(
+				'title'    => __( 'User roles', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Show this field only if visitor has selected user role. Leave blank to show for all users.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'user_roles_in',
+				'default'  => '',
+				'type'     => 'multiselect',
+				'class'    => 'chosen_select',
+				'options'  => $user_roles,
+			),
+			array(
+				'title'    => __( 'Min cart amount', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Show this field only if cart total is at least this amount. Ignored if set to zero.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'min_cart_amount',
+				'default'  => 0,
+				'type'     => 'number',
+				'custom_attributes' => array( 'min' => 0, 'step' => $price_step ),
+			),
+			array(
+				'title'    => __( 'Max cart amount', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Show this field only if cart total is not more than this amount. Ignored if set to zero.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'max_cart_amount',
+				'default'  => 0,
+				'type'     => 'number',
+				'custom_attributes' => array( 'min' => 0, 'step' => $price_step ),
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_visibility_options',
+			),
+			array(
+				'title'    => __( 'Select/Radio Type Options', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( $section_message, __( 'select/radio', 'custom-checkout-fields-for-woocommerce' ) ),
+				'type'     => 'title',
+				'id'       => 'field_type_select_options',
+			),
+			array(
+				'title'    => __( 'Options', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'One option per line', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_select_options',
+				'default'  => '',
+				'type'     => 'textarea',
+				'css'      => 'height:150px;',
+			),
+			array(
+				'title'    => __( 'Select: use "Select2"', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Use', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_select_select2',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
+				'desc'     => __( 'Select2: Min input', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Select2: Number of characters necessary to start a search.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'Ignored if set to zero.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_select_select2_min_input',
+				'default'  => 0,
+				'type'     => 'number',
+				'custom_attributes' => array( 'min' => 0 ),
+			),
+			array(
+				'desc'     => __( 'Select2: Max input', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Select2: Maximum number of characters that can be entered for an input.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'Ignored if set to zero.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_select_select2_max_input',
+				'default'  => 0,
+				'type'     => 'number',
+				'custom_attributes' => array( 'min' => 0 ),
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_type_select_options',
+			),
+			array(
+				'title'    => __( 'Checkbox Type Options', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( $section_message, __( 'checkbox', 'custom-checkout-fields-for-woocommerce' ) ),
+				'type'     => 'title',
+				'id'       => 'field_type_checkbox_options',
+			),
+			array(
+				'title'    => __( 'Value for ON', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_checkbox_yes',
+				'type'     => 'text',
+				'default'  => __( 'Yes', 'custom-checkout-fields-for-woocommerce' ),
+			),
+			array(
+				'title'    => __( 'Value for OFF', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_checkbox_no',
+				'type'     => 'text',
+				'default'  => __( 'No', 'custom-checkout-fields-for-woocommerce' ),
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_type_checkbox_options',
+			),
+			array(
+				'title'    => __( 'Datepicker/Weekpicker Type Options', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( $section_message, __( 'datepicker/weekpicker', 'custom-checkout-fields-for-woocommerce' ) ),
+				'type'     => 'title',
+				'id'       => 'field_type_datepicker_options',
+			),
+			array(
+				'title'    => __( 'Date format', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( __( 'Visit <a href="%s" target="_blank">documentation on date and time formatting</a> for valid date formats', 'custom-checkout-fields-for-woocommerce' ),
+					'https://codex.wordpress.org/Formatting_Date_and_Time' ),
+				'desc_tip' => __( 'Leave blank to use your current WordPress format', 'custom-checkout-fields-for-woocommerce' ) . ': ' . alg_wc_ccf_get_default_date_format(),
+				'id'       => 'type_datepicker_format',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'title'    => __( 'Min date', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'days', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_mindate',
+				'type'     => 'number',
+				'default'  => -365,
+			),
+			array(
+				'title'    => __( 'Max date', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'days', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_maxdate',
+				'type'     => 'number',
+				'default'  => 365,
+			),
+			array(
+				'title'    => __( 'Year selector', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Add', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_changeyear',
+				'type'     => 'checkbox',
+				'default'  => 'no',
+			),
+			array(
+				'desc'     => __( 'Year selector: year range', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'The range of years displayed in the year drop-down: either relative to today\'s year ("-nn:+nn"), relative to the currently selected year ("c-nn:c+nn"), absolute ("nnnn:nnnn"), or combinations of these formats ("nnnn:-nn"). Note that this option only affects what appears in the drop-down, to restrict which dates may be selected use the minDate and/or maxDate options.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_yearrange',
+				'type'     => 'text',
+				'default'  => 'c-10:c+10',
+			),
+			array(
+				'title'    => __( 'First week day', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_firstday',
+				'type'     => 'select',
+				'class'    => 'wc-enhanced-select',
+				'default'  => 0,
+				'options'  => array(
+					__( 'Sunday', 'custom-checkout-fields-for-woocommerce' ),
+					__( 'Monday', 'custom-checkout-fields-for-woocommerce' ),
+					__( 'Tuesday', 'custom-checkout-fields-for-woocommerce' ),
+					__( 'Wednesday', 'custom-checkout-fields-for-woocommerce' ),
+					__( 'Thursday', 'custom-checkout-fields-for-woocommerce' ),
+					__( 'Friday', 'custom-checkout-fields-for-woocommerce' ),
+					__( 'Saturday', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_type_datepicker_options',
+			),
+			array(
+				'title'    => __( 'Timepicker Type Options', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( $section_message, __( 'timepicker', 'custom-checkout-fields-for-woocommerce' ) ),
+				'type'     => 'title',
+				'id'       => 'field_type_timepicker_options',
+			),
+			array(
+				'title'    => __( 'Time format', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( __( 'Visit <a href="%s" target="_blank">timepicker options page</a> for valid time formats', 'custom-checkout-fields-for-woocommerce' ),
+					'http://timepicker.co/options/' ),
+				'id'       => 'type_timepicker_format',
+				'type'     => 'text',
+				'default'  => 'hh:mm p',
+			),
+			array(
+				'title'    => __( 'Interval', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'minutes', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_timepicker_interval',
+				'type'     => 'number',
+				'default'  => 15,
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_type_timepicker_options',
+			),
+		);
+	}
+}
