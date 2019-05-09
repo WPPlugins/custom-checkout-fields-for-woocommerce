@@ -8,7 +8,7 @@
 
 jQuery(document).ready(function() {
 	/**
-	 * @todo    (feature) `mintime` and `maxtime`
+	 * @todo    [feature] `mintime` and `maxtime`
 	 */
 	jQuery("input[display='time']").each( function () {
 		jQuery(this).timepicker({

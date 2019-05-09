@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,25 +13,27 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
-	 * @todo    (now) (maybe) move current file to "settings" folder
-	 * @todo    (desc) `priority` - better description (i.e. list current (core) fields priorities)
-	 * @todo    (feature) (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
-	 * @todo    (feature) `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
-	 * @todo    (feature) (WC) `validate`
-	 * @todo    (feature) Visibility Options - by payment gateways
-	 * @todo    (feature) Visibility Options - by shipping method
-	 * @todo    (feature) Visibility Options - by users (i.e. not user roles)
-	 * @todo    (feature) Visibility Options - ... to *hide*
+	 * @todo    [dev] (now) (maybe) move current file to "settings" folder
+	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
+	 * @todo    [feature] (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
+	 * @todo    [feature] `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
+	 * @todo    [feature] (WC) `validate`
+	 * @todo    [feature] Visibility Options - by payment gateways
+	 * @todo    [feature] Visibility Options - by shipping method
+	 * @todo    [feature] Visibility Options - by users (i.e. not user roles)
+	 * @todo    [feature] Visibility Options - ... to *hide*
 	 */
 	function alg_get_wc_ccf_options() {
-		$section_message = __( 'Fill this section only if <strong>%s</strong> type is selected.', 'custom-checkout-fields-for-woocommerce' );
-		$price_step      = ( 0 == wc_get_price_decimals() ? 1 : str_pad( '0.', 1 + wc_get_price_decimals(), '0' ) . '1' );
-		$product_cats    = alg_wc_ccf_get_product_terms( 'product_cat' );
-		$product_tags    = alg_wc_ccf_get_product_terms( 'product_tag' );
-		$products        = alg_wc_ccf_get_products();
-		$user_roles      = alg_wc_ccf_get_user_roles();
+		$section_message    = __( 'Fill this section only if <strong>%s</strong> type is selected.', 'custom-checkout-fields-for-woocommerce' );
+		$price_step         = ( 0 == wc_get_price_decimals() ? 1 : str_pad( '0.', 1 + wc_get_price_decimals(), '0' ) . '1' );
+		$product_cats       = alg_wc_ccf_get_product_terms( 'product_cat' );
+		$product_tags       = alg_wc_ccf_get_product_terms( 'product_tag' );
+		$products           = alg_wc_ccf_get_products();
+		$user_roles         = alg_wc_ccf_get_user_roles();
+		$shipping_classes   = alg_wc_ccf_get_shipping_classes();
+
 		return array(
 			array(
 				'title'    => __( 'Field', 'custom-checkout-fields-for-woocommerce' ),
@@ -288,6 +290,15 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'default'  => 0,
 				'type'     => 'number',
 				'custom_attributes' => array( 'min' => 0, 'step' => $price_step ),
+			),
+			array(
+				'title'    => __( 'Product shipping classes', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Show this field only if there is a product with selected shipping classes in cart. Leave blank to show for all products.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'shipping_classes_in',
+				'default'  => '',
+				'type'     => 'multiselect',
+				'class'    => 'chosen_select',
+				'options'  => $shipping_classes,
 			),
 			array(
 				'type'     => 'sectionend',

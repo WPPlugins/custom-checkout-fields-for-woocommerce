@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -30,9 +30,10 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    (maybe) (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
-	 * @todo    (feature) default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
-	 * @todo    (feature) add option for "not pre-populate"
+	 * @todo    [dev] (maybe) (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
+	 * @todo    [feature] default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
+	 * @todo    [feature] add option for "not pre-populate"
+	 * @todo    [feature] add `translate` shortcode (for WPML / Polylang)
 	 */
 	function get_field( $field_nr ) {
 		$type = alg_wc_ccf_get_field_option( 'type', $field_nr, 'text' );
@@ -189,9 +190,27 @@ class Alg_WC_CCF_Frontend {
 	}
 
 	/**
+	 * check_shipping_classes.
+	 *
+	 * @version 1.1.0
+	 * @since   1.1.0
+	 */
+	function check_shipping_classes( $products, $shipping_classes ) {
+		foreach ( $products as $product_id ) {
+			if ( $product = wc_get_product( $product_id ) ) {
+				$shipping_class_id = ( 0 != ( $shipping_class_id = $product->get_shipping_class_id() ) ? $shipping_class_id : -1 );
+				if ( in_array( $shipping_class_id, $shipping_classes ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * is_visible.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 */
 	function is_visible( $i ) {
@@ -200,10 +219,11 @@ class Alg_WC_CCF_Frontend {
 			return true;
 		}
 		// Getting options
-		$categories_in = alg_wc_ccf_get_field_option( 'categories_in', $i, '' );
-		$tags_in       = alg_wc_ccf_get_field_option( 'tags_in', $i, '' );
-		$products_in   = alg_wc_ccf_get_field_option( 'products_in', $i, '' );
-		if ( ! empty( $categories_in ) || ! empty( $tags_in ) || ! empty( $products_in ) ) {
+		$categories_in         = alg_wc_ccf_get_field_option( 'categories_in', $i, '' );
+		$tags_in               = alg_wc_ccf_get_field_option( 'tags_in', $i, '' );
+		$products_in           = alg_wc_ccf_get_field_option( 'products_in', $i, '' );
+		$shipping_classes_in   = alg_wc_ccf_get_field_option( 'shipping_classes_in', $i, '' );
+		if ( ! empty( $categories_in ) || ! empty( $tags_in ) || ! empty( $products_in ) || ! empty( $shipping_classes_in ) ) {
 			// Getting cart product ids
 			$products = array();
 			foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
@@ -224,6 +244,12 @@ class Alg_WC_CCF_Frontend {
 			// Checking products
 			if ( ! empty( $products_in ) ) {
 				if ( ! $this->check_products( $products, $products_in ) ) {
+					return false;
+				}
+			}
+			// Checking shipping classes
+			if ( ! empty( $shipping_classes_in ) ) {
+				if ( ! $this->check_shipping_classes( $products, $shipping_classes_in ) ) {
 					return false;
 				}
 			}
@@ -262,7 +288,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    (maybe) `'woocommerce_form_field_' . 'number'` etc. instead of `'woocommerce_form_field_' . 'text'`
+	 * @todo    [dev] (maybe) `'woocommerce_form_field_' . 'number'` etc. instead of `'woocommerce_form_field_' . 'text'`
 	 */
 	function woocommerce_form_field_type_convert( $field, $key, $args, $value ) {
 		if ( isset( $args['custom_attributes']['display'] ) && in_array( $args['custom_attributes']['display'], array( 'number', 'color', 'search', 'url', 'range' ) ) ) {
@@ -289,7 +315,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    (maybe) save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
+	 * @todo    [dev] (maybe) save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
 	 */
 	function update_custom_checkout_fields_order_meta( $order_id ) {
 		$fields_data = array();

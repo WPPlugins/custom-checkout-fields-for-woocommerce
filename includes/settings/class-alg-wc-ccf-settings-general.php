@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - General Section Settings
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -28,21 +28,21 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 	/**
 	 * message_replaced_values.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 */
 	function message_replaced_values( $values ) {
-		return sprintf( __( 'Replaced values: %s', 'custom-checkout-fields-for-woocommerce' ), '<code>' . implode( '</code>, <code>', $values ) . '</code>' );
+		return sprintf( __( 'Placeholders: %s', 'custom-checkout-fields-for-woocommerce' ), '<code>' . implode( '</code>, <code>', $values ) . '</code>' );
 	}
 
 	/**
-	 * get_section_settings.
+	 * get_settings.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
-	 * @todo    (feature) add optional different fields settings view (i.e. by option types, instead of by fields)
+	 * @todo    [feature] add optional different fields settings view (i.e. by option types, instead of by fields)
 	 */
-	function get_section_settings() {
+	function get_settings() {
 		$settings = array(
 			array(
 				'title'    => __( 'Custom Checkout Fields Options', 'custom-checkout-fields-for-woocommerce' ),
@@ -66,7 +66,7 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 				'type'     => 'number',
 				'desc'     => apply_filters( 'alg_wc_custom_checkout_fields', sprintf(
 					__( 'You will need %s plugin to add more than one custom field.', 'custom-checkout-fields-for-woocommerce' ),
-						'<a target="_blank" href="https://wpcodefactory.com/item/custom-checkout-fields-woocommerce/">' .
+						'<a target="_blank" href="https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/">' .
 							__( 'Custom Checkout Fields for WooCommerce Pro', 'custom-checkout-fields-for-woocommerce' ) .
 						'</a>' ), 'settings' ),
 				'custom_attributes' => apply_filters( 'alg_wc_custom_checkout_fields', array( 'min' => '1', 'max' => '1' ), 'settings_array' ),

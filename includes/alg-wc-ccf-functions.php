@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Functions
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -109,6 +109,27 @@ if ( ! function_exists( 'alg_wc_ccf_get_products' ) ) {
 	}
 }
 
+if ( ! function_exists( 'alg_wc_ccf_get_shipping_classes' ) ) {
+	/**
+	 * alg_wc_ccf_get_shipping_classes.
+	 *
+	 * @version 1.1.0
+	 * @since   1.1.0
+	 */
+	function alg_wc_ccf_get_shipping_classes() {
+		$shipping_classes = array();
+		if ( class_exists( 'WC_Shipping' ) ) {
+			$wc_shipping              = WC_Shipping::instance();
+			$shipping_classes_terms   = $wc_shipping->get_shipping_classes();
+			$shipping_classes         = array( -1 => __( 'No shipping class', 'woocommerce' ) );
+			foreach ( $shipping_classes_terms as $shipping_classes_term ) {
+				$shipping_classes[ $shipping_classes_term->term_id ] = $shipping_classes_term->name;
+			}
+		}
+		return $shipping_classes;
+	}
+}
+
 if ( ! function_exists( 'alg_wc_ccf_get_user_roles' ) ) {
 	/**
 	 * alg_wc_ccf_get_user_roles.
@@ -188,7 +209,7 @@ if ( ! function_exists( 'alg_wc_ccf_date_format_php_to_js' ) ) {
 	 * @since   1.0.0
 	 */
 	function alg_wc_ccf_date_format_php_to_js( $php_format ) {
-		$SYMBOLS_MATCHING = array(
+		$symbols_matching = array(
 			// Day
 			'd' => 'dd',
 			'D' => 'D',
@@ -236,7 +257,7 @@ if ( ! function_exists( 'alg_wc_ccf_date_format_php_to_js' ) ) {
 					$jqueryui_format .= "'";
 					$escaping = false;
 				}
-				$jqueryui_format .= ( isset( $SYMBOLS_MATCHING[ $char ] ) ) ? $SYMBOLS_MATCHING[ $char ] : $char;
+				$jqueryui_format .= ( isset( $symbols_matching[ $char ] ) ) ? $symbols_matching[ $char ] : $char;
 			}
 		}
 		return $jqueryui_format;

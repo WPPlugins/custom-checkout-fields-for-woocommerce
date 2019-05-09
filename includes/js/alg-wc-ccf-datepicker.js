@@ -8,8 +8,8 @@
 
 jQuery(document).ready(function() {
 	/**
-	 * @todo    (feature) `excludedays` and `excludemonths`
-	 * @todo    (feature) https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid
+	 * @todo    [feature] `excludedays` and `excludemonths`
+	 * @todo    [feature] https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid
 	 */
 	jQuery("input[display='date']").each( function () {
 		var mindate = jQuery(this).attr("mindate");

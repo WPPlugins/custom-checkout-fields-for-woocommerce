@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - All Products Section Settings - Field
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -27,12 +27,12 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 	}
 
 	/**
-	 * get_section_settings.
+	 * get_settings.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 */
-	function get_section_settings() {
+	function get_settings() {
 		$options  = alg_get_wc_ccf_options();
 		$settings = array();
 		foreach ( $options as $option ) {

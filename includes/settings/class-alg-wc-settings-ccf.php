@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Settings
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -18,6 +18,7 @@ class Alg_WC_Settings_CCF extends WC_Settings_Page {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 * @todo    [dev] `raw` values
 	 */
 	function __construct() {
 		$this->id    = ALG_WC_CCF_ID;
@@ -28,28 +29,59 @@ class Alg_WC_Settings_CCF extends WC_Settings_Page {
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 */
 	function get_settings() {
 		global $current_section;
-		return apply_filters( 'woocommerce_get_settings_' . $this->id . '_' . $current_section, array() );
+		return $this->add_wc_ccf_id( array_merge( apply_filters( 'woocommerce_get_settings_' . $this->id . '_' . $current_section, array() ), array(
+			array(
+				'title'     => __( 'Reset Settings', 'custom-checkout-fields-for-woocommerce' ),
+				'type'      => 'title',
+				'id'        => $current_section . '_' . 'reset_options',
+			),
+			array(
+				'title'     => __( 'Reset section settings', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'      => '<strong>' . __( 'Reset', 'custom-checkout-fields-for-woocommerce' ) . '</strong>',
+				'id'        => $current_section . '_' . 'reset',
+				'default'   => 'no',
+				'type'      => 'checkbox',
+			),
+			array(
+				'type'      => 'sectionend',
+				'id'        => $current_section . '_' . 'reset_options',
+			),
+		) ) );
+	}
+
+	/**
+	 * add_wc_ccf_id.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function add_wc_ccf_id( $settings ) {
+		$settings_with_id = array();
+		foreach ( $settings as $setting ) {
+			$setting['id'] = ALG_WC_CCF_ID . '_' . $setting['id'];
+			$settings_with_id[] = $setting;
+		}
+		return $settings_with_id;
 	}
 
 	/**
 	 * maybe_reset_settings.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 */
 	function maybe_reset_settings() {
 		global $current_section;
 		if ( 'yes' === alg_wc_ccf_get_option( $current_section . '_' . 'reset', 'no' ) ) {
 			foreach ( $this->get_settings() as $value ) {
-				if ( isset( $value['default'] ) && isset( $value['id'] ) ) {
-					delete_option( $value['id'] );
-					$autoload = isset( $value['autoload'] ) ? (bool) $value['autoload'] : true;
-					add_option( $value['id'], $value['default'], '', $autoload );
+				if ( isset( $value['id'] ) ) {
+					$id = explode( '[', $value['id'] );
+					delete_option( $id[0] );
 				}
 			}
 		}

@@ -1,15 +1,15 @@
 <?php
 /*
 Plugin Name: Custom Checkout Fields for WooCommerce
-Plugin URI: https://wpcodefactory.com/item/custom-checkout-fields-woocommerce/
+Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
 Description: Add custom fields to WooCommerce checkout page.
-Version: 1.0.0
+Version: 1.1.0
 Author: Algoritmika Ltd
 Author URI: http://www.algoritmika.com
 Text Domain: custom-checkout-fields-for-woocommerce
 Domain Path: /langs
-Copyright: © 2018 Algoritmika Ltd.
-WC tested up to: 3.3
+Copyright: © 2019 Algoritmika Ltd.
+WC tested up to: 3.6
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 */
@@ -38,7 +38,7 @@ if ( 'custom-checkout-fields-for-woocommerce.php' === basename( __FILE__ ) ) {
 
 // Constants
 if ( ! defined( 'ALG_WC_CCF_VERSION' ) ) {
-	define( 'ALG_WC_CCF_VERSION', '1.0.0' );
+	define( 'ALG_WC_CCF_VERSION', '1.1.0' );
 }
 if ( ! defined( 'ALG_WC_CCF_ID' ) ) {
 	define( 'ALG_WC_CCF_ID',      'alg_wc_ccf' );
@@ -77,10 +77,9 @@ if ( ! class_exists( 'Alg_WC_CCF' ) ) :
  * Main Alg_WC_CCF Class
  *
  * @class   Alg_WC_CCF
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
  */
-
 final class Alg_WC_CCF {
 
 	/**
@@ -109,10 +108,10 @@ final class Alg_WC_CCF {
 	/**
 	 * Alg_WC_CCF Constructor.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 * @access  public
-	 * @todo    (feature) settings reset (options and/or order meta) and maybe also `uninstall.php`
+	 * @todo    [feature] settings reset (options and/or order meta) and maybe also `uninstall.php`
 	 */
 	function __construct() {
 
@@ -122,17 +121,54 @@ final class Alg_WC_CCF {
 		// Include required files
 		$this->includes();
 
-		// Settings & Scripts
+		// Admin
 		if ( is_admin() ) {
-			add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
-			add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'action_links' ) );
+			$this->admin();
 		}
 	}
 
 	/**
-	 * Show action links on the plugin screen
+	 * Include required core files used in admin and on the frontend.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
+	 * @since   1.0.0
+	 */
+	function includes() {
+		// Functions
+		require_once( 'includes/alg-wc-ccf-functions.php' );
+		// Core
+		$this->core = require_once( 'includes/class-alg-wc-ccf-core.php' );
+	}
+
+	/**
+	 * admin.
+	 *
+	 * @version 1.1.0
+	 * @since   1.1.0
+	 */
+	function admin() {
+		// Action links
+		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'action_links' ) );
+		// Settings
+		add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
+		require_once( 'includes/alg-wc-ccf-options.php' );
+		require_once( 'includes/settings/class-alg-wc-ccf-settings-section.php' );
+		require_once( 'includes/settings/class-alg-wc-ccf-settings-field.php' );
+		$this->settings = array();
+		$this->settings['general'] = require_once( 'includes/settings/class-alg-wc-ccf-settings-general.php' );
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+			$this->settings[ 'field_' . $i ] = new Alg_WC_CCF_Settings_Field( $i );
+		}
+		// Version update
+		if ( alg_wc_ccf_get_option( 'version', '' ) !== ALG_WC_CCF_VERSION ) {
+			add_action( 'admin_init', array( $this, 'version_update' ) );
+		}
+	}
+
+	/**
+	 * Show action links on the plugin screen.
+	 *
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 * @param   mixed $links
 	 * @return  array
@@ -141,7 +177,7 @@ final class Alg_WC_CCF {
 		$custom_links = array();
 		$custom_links[] = '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=' . ALG_WC_CCF_ID ) . '">' . __( 'Settings', 'woocommerce' ) . '</a>';
 		if ( 'custom-checkout-fields-for-woocommerce.php' === basename( __FILE__ ) ) {
-			$custom_links[] = '<a target="_blank" href="https://wpcodefactory.com/item/custom-checkout-fields-woocommerce/">' .
+			$custom_links[] = '<a target="_blank" href="https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/">' .
 				__( 'Unlock All', 'custom-checkout-fields-for-woocommerce' ) .
 			'</a>';
 		}
@@ -149,47 +185,24 @@ final class Alg_WC_CCF {
 	}
 
 	/**
-	 * Include required core files used in admin and on the frontend.
-	 *
-	 * @version 1.0.0
-	 * @since   1.0.0
-	 */
-	function includes() {
-		// Functions
-		require_once( 'includes/alg-wc-ccf-functions.php' );
-		// Settings
-		require_once( 'includes/alg-wc-ccf-options.php' );
-		require_once( 'includes/settings/class-alg-wc-ccf-settings-section.php' );
-		$this->settings = array();
-		require_once( 'includes/settings/class-alg-wc-ccf-settings-field.php' );
-		$this->settings['general'] = require_once( 'includes/settings/class-alg-wc-ccf-settings-general.php' );
-		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
-			$this->settings[ 'field_' . $i ] = new Alg_WC_CCF_Settings_Field( $i );
-		}
-		if ( is_admin() && alg_wc_ccf_get_option( 'version', '' ) !== ALG_WC_CCF_VERSION ) {
-			foreach ( $this->settings as $section ) {
-				foreach ( $section->get_settings() as $value ) {
-					if ( isset( $value['default'] ) && isset( $value['id'] ) ) {
-						$autoload = isset( $value['autoload'] ) ? (bool) $value['autoload'] : true;
-						add_option( $value['id'], $value['default'], '', $autoload );
-					}
-				}
-			}
-			update_option( ALG_WC_CCF_ID . '_' . 'version', ALG_WC_CCF_VERSION );
-		}
-		// Core
-		require_once( 'includes/class-alg-wc-ccf-core.php' );
-	}
-
-	/**
 	 * Add Custom Checkout Fields settings tab to WooCommerce settings.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 */
 	function add_woocommerce_settings_tab( $settings ) {
-		$settings[] = include( 'includes/settings/class-alg-wc-settings-ccf.php' );
+		$settings[] = require_once( 'includes/settings/class-alg-wc-settings-ccf.php' );
 		return $settings;
+	}
+
+	/**
+	 * version_update.
+	 *
+	 * @version 1.1.0
+	 * @since   1.1.0
+	 */
+	function version_update() {
+		update_option( ALG_WC_CCF_ID . '_' . 'version', ALG_WC_CCF_VERSION );
 	}
 
 	/**

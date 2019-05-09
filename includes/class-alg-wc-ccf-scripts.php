@@ -28,7 +28,7 @@ class Alg_WC_CCF_Scripts {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` locally
+	 * @todo    [dev] (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` locally
 	 */
 	function enqueue_frontend_scripts() {
 		if ( ! is_checkout() ) {

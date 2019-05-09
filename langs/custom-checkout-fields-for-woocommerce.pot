@@ -1,0 +1,625 @@
+#: custom-checkout-fields-for-woocommerce.php:178
+msgid "Settings"
+msgstr ""
+
+#: custom-checkout-fields-for-woocommerce.php:181
+msgid "Unlock All"
+msgstr ""
+
+#: includes/alg-wc-ccf-functions.php:124
+msgid "No shipping class"
+msgstr ""
+
+#: includes/alg-wc-ccf-functions.php:146
+msgid "Guest"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:29
+#, php-format
+msgid "Fill this section only if <strong>%s</strong> type is selected."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:39
+#: includes/settings/class-alg-wc-ccf-settings-field.php:24
+msgid "Field"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:40
+msgid "Meta key:"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:45
+msgid "Enable/disable field"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:46 includes/alg-wc-ccf-options.php:189
+#: includes/settings/class-alg-wc-ccf-settings-general.php:152
+msgid "Enable"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:52
+msgid "Type"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:58
+msgid "Text"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:59
+msgid "Textarea"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:60
+msgid "Number"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:61
+msgid "Checkbox"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:62
+msgid "Datepicker"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:63
+msgid "Weekpicker"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:64
+msgid "Timepicker"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:65
+msgid "Select"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:66
+msgid "Radio"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:67
+msgid "Password"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:68
+msgid "Country"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:69
+msgid "State"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:70
+msgid "Email"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:71
+msgid "Phone"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:72
+msgid "Color"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:73
+msgid "Search"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:74
+msgid "URL"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:75
+msgid "Range"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:79
+msgid "Label"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:85
+msgid "Placeholder"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:91
+msgid "Default value"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:92
+msgid "Enter default field value here. Use 1 or 0 for the checkbox type."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:98
+msgid "Description"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:104 includes/alg-wc-ccf-options.php:105
+msgid "Required"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:111
+msgid "Customer meta fields"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:112 includes/alg-wc-ccf-options.php:403
+#: includes/settings/class-alg-wc-ccf-settings-general.php:86
+#: includes/settings/class-alg-wc-ccf-settings-general.php:93
+#: includes/settings/class-alg-wc-ccf-settings-general.php:118
+msgid "Add"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:122
+msgid "Position Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:127
+msgid "Section"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:133
+msgid "Billing"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:134
+msgid "Shipping"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:135
+msgid "Account"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:136
+msgid "Order notes"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:140
+msgid "Priority (i.e. order)"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:141
+msgid "If set to zero - field will be added to the end of the section."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:151
+msgid "Input Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:156
+msgid "Max length"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:157
+msgid ""
+"Maximum number of character for an input field. E.g. for <strong>Text</"
+"strong> type."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:164
+msgid "Min value"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:165
+msgid ""
+"Minimum value for an input field. E.g. for <strong>Number/Range</strong> "
+"type."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:166 includes/alg-wc-ccf-options.php:174
+#: includes/alg-wc-ccf-options.php:182
+msgid "Leave blank to disable."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:172
+msgid "Max value"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:173
+msgid ""
+"Maximum value for an input field. E.g. for <strong>Number/Range</strong> "
+"type."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:180
+msgid "Step"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:181
+msgid ""
+"Legal number intervals for an input field. E.g. for <strong>Number/Range</"
+"strong> type."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:188
+msgid "Autofocus"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:195
+msgid "Autocomplete"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:205
+msgid "Style Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:210
+msgid "Class"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:216
+msgid "Wide"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:217
+msgid "First"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:218
+msgid "Last"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:222
+msgid "Label class"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:228
+msgid "Input class"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:238
+msgid "Visibility Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:243
+msgid "Categories"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:244
+msgid ""
+"Show this field only if there is a product of selected category in cart. "
+"Leave blank to show for all products."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:252
+msgid "Tags"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:253
+msgid ""
+"Show this field only if there is a product of selected tag in cart. Leave "
+"blank to show for all products."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:261
+msgid "Products"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:262
+msgid ""
+"Show this field only if there is a selected product in cart. Leave blank to "
+"show for all products."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:270
+msgid "User roles"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:271
+msgid ""
+"Show this field only if visitor has selected user role. Leave blank to show "
+"for all users."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:279
+msgid "Min cart amount"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:280
+msgid ""
+"Show this field only if cart total is at least this amount. Ignored if set "
+"to zero."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:287
+msgid "Max cart amount"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:288
+msgid ""
+"Show this field only if cart total is not more than this amount. Ignored if "
+"set to zero."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:295
+msgid "Product shipping classes"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:296
+msgid ""
+"Show this field only if there is a product with selected shipping classes in "
+"cart. Leave blank to show for all products."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:308
+msgid "Select/Radio Type Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:309
+msgid "select/radio"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:314
+msgid "Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:315
+msgid "One option per line"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:322
+msgid "Select: use \"Select2\""
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:323
+msgid "Use"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:329
+msgid "Select2: Min input"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:330
+msgid "Select2: Number of characters necessary to start a search."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:331 includes/alg-wc-ccf-options.php:340
+msgid "Ignored if set to zero."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:338
+msgid "Select2: Max input"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:339
+msgid "Select2: Maximum number of characters that can be entered for an input."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:351
+msgid "Checkbox Type Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:352
+msgid "checkbox"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:357
+msgid "Value for ON"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:360
+#: includes/class-alg-wc-ccf-frontend.php:308
+msgid "Yes"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:363
+msgid "Value for OFF"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:366
+#: includes/class-alg-wc-ccf-frontend.php:309
+msgid "No"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:373
+msgid "Datepicker/Weekpicker Type Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:374
+msgid "datepicker/weekpicker"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:379
+msgid "Date format"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:380
+#, php-format
+msgid ""
+"Visit <a href=\"%s\" target=\"_blank\">documentation on date and time "
+"formatting</a> for valid date formats"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:382
+msgid "Leave blank to use your current WordPress format"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:388
+msgid "Min date"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:389 includes/alg-wc-ccf-options.php:396
+msgid "days"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:395
+msgid "Max date"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:402
+msgid "Year selector"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:409
+msgid "Year selector: year range"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:410
+msgid ""
+"The range of years displayed in the year drop-down: either relative to "
+"today's year (\"-nn:+nn\"), relative to the currently selected year (\"c-nn:c"
+"+nn\"), absolute (\"nnnn:nnnn\"), or combinations of these formats (\"nnnn:-"
+"nn\"). Note that this option only affects what appears in the drop-down, to "
+"restrict which dates may be selected use the minDate and/or maxDate options."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:416
+msgid "First week day"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:422
+msgid "Sunday"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:423
+msgid "Monday"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:424
+msgid "Tuesday"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:425
+msgid "Wednesday"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:426
+msgid "Thursday"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:427
+msgid "Friday"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:428
+msgid "Saturday"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:436
+msgid "Timepicker Type Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:437
+msgid "timepicker"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:442
+msgid "Time format"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:443
+#, php-format
+msgid ""
+"Visit <a href=\"%s\" target=\"_blank\">timepicker options page</a> for valid "
+"time formats"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:450
+msgid "Interval"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:451
+msgid "minutes"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:24
+msgid "General"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:35
+#, php-format
+msgid "Placeholders: %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:48
+msgid "Custom Checkout Fields Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:53
+#: includes/settings/class-alg-wc-settings-ccf.php:25
+msgid "Custom Checkout Fields"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:54
+msgid "Enable plugin"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:55
+msgid "WooCommerce Custom Checkout Fields."
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:61
+msgid "Custom fields number"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:62
+msgid ""
+"Click \"Save changes\" after you set this number - new settings subsections "
+"will be added for each field."
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:68
+#, php-format
+msgid "You will need %s plugin to add more than one custom field."
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:70
+msgid "Custom Checkout Fields for WooCommerce Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:80
+msgid "General Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:85
+msgid "Add all fields to admin emails"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:92
+msgid "Add all fields to customers emails"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:99
+#: includes/settings/class-alg-wc-ccf-settings-general.php:124
+msgid "Before the fields"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:105
+#: includes/settings/class-alg-wc-ccf-settings-general.php:130
+msgid "Each field"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:111
+#: includes/settings/class-alg-wc-ccf-settings-general.php:136
+msgid "After the fields"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:117
+msgid ""
+"Add all fields to \"Order Received\" (i.e. \"Thank You\") and \"View Order\" "
+"pages"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:146
+msgid "Advanced Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:151
+msgid "Force fields sort by priority"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:153
+msgid ""
+"Enable this if you are having theme related issues with \"Priority (i.e. "
+"order)\" options."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:39
+msgid "Reset Settings"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:44
+msgid "Reset section settings"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:45
+msgid "Reset"
+msgstr ""
