@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.0.0
+ * @version 1.2.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -26,7 +26,7 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.0.0
+	 * @version 1.2.0
 	 * @since   1.0.0
 	 * @todo    [dev] (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` locally
 	 */
@@ -39,8 +39,10 @@ class Alg_WC_CCF_Scripts {
 			'datepicker' => false,
 			'weekpicker' => false,
 			'timepicker' => false,
+			'fees'       => false,
 		);
 		$select2_fields = array();
+		$fees_fields    = array();
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$field_type = alg_wc_ccf_get_field_option( 'type', $i, 'text' );
@@ -55,6 +57,11 @@ class Alg_WC_CCF_Scripts {
 					}
 				} elseif ( in_array( $field_type, array( 'datepicker', 'weekpicker', 'timepicker' ) ) ) {
 					$do_load[ $field_type ] = true;
+				}
+				// Fees
+				if ( 0 != alg_wc_ccf_get_field_option( 'fee_value', $i, 0 ) ) {
+					$do_load['fees'] = true;
+					$fees_fields[]   = alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i;
 				}
 			}
 		}
@@ -123,6 +130,19 @@ class Alg_WC_CCF_Scripts {
 				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/lib/timepicker/jquery.timepicker.min.css',
 				array(),
 				ALG_WC_CCF_VERSION
+			);
+		}
+		// Fees
+		if ( $do_load['fees'] ) {
+			wp_enqueue_script( 'alg-wc-ccf-fees',
+				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-fees.js',
+				array( 'jquery' ),
+				ALG_WC_CCF_VERSION,
+				true
+			);
+			wp_localize_script( 'alg-wc-ccf-fees',
+				'alg_wc_ccf_fees_fields',
+				'input[name="' . implode( '"], input[name="', $fees_fields ) . '"]'
 			);
 		}
 	}

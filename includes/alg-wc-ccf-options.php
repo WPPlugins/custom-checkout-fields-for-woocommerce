@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.1.0
+ * @version 1.2.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,9 +13,9 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.1.0
+	 * @version 1.2.0
 	 * @since   1.0.0
-	 * @todo    [dev] (now) (maybe) move current file to "settings" folder
+	 * @todo    [dev] (now) (maybe) move this file to "settings" folder
 	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
 	 * @todo    [feature] (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
 	 * @todo    [feature] `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
@@ -303,6 +303,49 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			array(
 				'type'     => 'sectionend',
 				'id'       => 'field_visibility_options',
+			),
+			array(
+				'title'    => __( 'Fee Options', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'In this optional section you can set fees that are added to the cart totals in case if custom field\'s value is not empty.', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'title',
+				'id'       => 'field_fee_options',
+			),
+			array(
+				'title'    => __( 'Fee value', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Can be positive or negative.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'Ignored if set to zero.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'fee_value',
+				'type'     => 'number',
+				'default'  => 0,
+				'custom_attributes' => array( 'step' => '0.000001' ),
+			),
+			array(
+				'title'    => __( 'Fee type', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'fee_type',
+				'type'     => 'select',
+				'default'  => 'fixed',
+				'options'  => array(
+					'fixed'   => __( 'Fixed', 'custom-checkout-fields-for-woocommerce' ),
+					'percent' => __( 'Percent', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Fee title', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Can be empty.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'fee_title',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'title'    => __( 'Is fee taxable', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Yes', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'fee_taxable',
+				'type'     => 'checkbox',
+				'default'  => 'yes',
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'field_fee_options',
 			),
 			array(
 				'title'    => __( 'Select/Radio Type Options', 'custom-checkout-fields-for-woocommerce' ),

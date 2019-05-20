@@ -141,7 +141,7 @@ msgstr ""
 msgid "Customer meta fields"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:112 includes/alg-wc-ccf-options.php:403
+#: includes/alg-wc-ccf-options.php:112 includes/alg-wc-ccf-options.php:446
 #: includes/settings/class-alg-wc-ccf-settings-general.php:86
 #: includes/settings/class-alg-wc-ccf-settings-general.php:93
 #: includes/settings/class-alg-wc-ccf-settings-general.php:118
@@ -340,119 +340,162 @@ msgid ""
 msgstr ""
 
 #: includes/alg-wc-ccf-options.php:308
-msgid "Select/Radio Type Options"
+msgid "Fee Options"
 msgstr ""
 
 #: includes/alg-wc-ccf-options.php:309
-msgid "select/radio"
+msgid ""
+"In this optional section you can set fees that are added to the cart totals "
+"in case if custom field's value is not empty."
 msgstr ""
 
 #: includes/alg-wc-ccf-options.php:314
-msgid "Options"
+msgid "Fee value"
 msgstr ""
 
 #: includes/alg-wc-ccf-options.php:315
-msgid "One option per line"
+msgid "Can be positive or negative."
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:322
-msgid "Select: use \"Select2\""
-msgstr ""
-
-#: includes/alg-wc-ccf-options.php:323
-msgid "Use"
-msgstr ""
-
-#: includes/alg-wc-ccf-options.php:329
-msgid "Select2: Min input"
-msgstr ""
-
-#: includes/alg-wc-ccf-options.php:330
-msgid "Select2: Number of characters necessary to start a search."
-msgstr ""
-
-#: includes/alg-wc-ccf-options.php:331 includes/alg-wc-ccf-options.php:340
+#: includes/alg-wc-ccf-options.php:316 includes/alg-wc-ccf-options.php:374
+#: includes/alg-wc-ccf-options.php:383
 msgid "Ignored if set to zero."
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:338
-msgid "Select2: Max input"
+#: includes/alg-wc-ccf-options.php:323
+msgid "Fee type"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:339
-msgid "Select2: Maximum number of characters that can be entered for an input."
+#: includes/alg-wc-ccf-options.php:328
+msgid "Fixed"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:351
-msgid "Checkbox Type Options"
+#: includes/alg-wc-ccf-options.php:329
+msgid "Percent"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:352
-msgid "checkbox"
+#: includes/alg-wc-ccf-options.php:333
+msgid "Fee title"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:357
-msgid "Value for ON"
+#: includes/alg-wc-ccf-options.php:334
+msgid "Can be empty."
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:360
-#: includes/class-alg-wc-ccf-frontend.php:308
+#: includes/alg-wc-ccf-options.php:340
+msgid "Is fee taxable"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:341 includes/alg-wc-ccf-options.php:403
+#: includes/class-alg-wc-ccf-frontend.php:362
 msgid "Yes"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:363
-msgid "Value for OFF"
+#: includes/alg-wc-ccf-options.php:351
+msgid "Select/Radio Type Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:352
+msgid "select/radio"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:357
+msgid "Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:358
+msgid "One option per line"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:365
+msgid "Select: use \"Select2\""
 msgstr ""
 
 #: includes/alg-wc-ccf-options.php:366
-#: includes/class-alg-wc-ccf-frontend.php:309
-msgid "No"
+msgid "Use"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:372
+msgid "Select2: Min input"
 msgstr ""
 
 #: includes/alg-wc-ccf-options.php:373
+msgid "Select2: Number of characters necessary to start a search."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:381
+msgid "Select2: Max input"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:382
+msgid "Select2: Maximum number of characters that can be entered for an input."
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:394
+msgid "Checkbox Type Options"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:395
+msgid "checkbox"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:400
+msgid "Value for ON"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:406
+msgid "Value for OFF"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:409
+#: includes/class-alg-wc-ccf-frontend.php:363
+msgid "No"
+msgstr ""
+
+#: includes/alg-wc-ccf-options.php:416
 msgid "Datepicker/Weekpicker Type Options"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:374
+#: includes/alg-wc-ccf-options.php:417
 msgid "datepicker/weekpicker"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:379
+#: includes/alg-wc-ccf-options.php:422
 msgid "Date format"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:380
+#: includes/alg-wc-ccf-options.php:423
 #, php-format
 msgid ""
 "Visit <a href=\"%s\" target=\"_blank\">documentation on date and time "
 "formatting</a> for valid date formats"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:382
+#: includes/alg-wc-ccf-options.php:425
 msgid "Leave blank to use your current WordPress format"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:388
+#: includes/alg-wc-ccf-options.php:431
 msgid "Min date"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:389 includes/alg-wc-ccf-options.php:396
+#: includes/alg-wc-ccf-options.php:432 includes/alg-wc-ccf-options.php:439
 msgid "days"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:395
+#: includes/alg-wc-ccf-options.php:438
 msgid "Max date"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:402
+#: includes/alg-wc-ccf-options.php:445
 msgid "Year selector"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:409
+#: includes/alg-wc-ccf-options.php:452
 msgid "Year selector: year range"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:410
+#: includes/alg-wc-ccf-options.php:453
 msgid ""
 "The range of years displayed in the year drop-down: either relative to "
 "today's year (\"-nn:+nn\"), relative to the currently selected year (\"c-nn:c"
@@ -461,62 +504,62 @@ msgid ""
 "restrict which dates may be selected use the minDate and/or maxDate options."
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:416
+#: includes/alg-wc-ccf-options.php:459
 msgid "First week day"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:422
+#: includes/alg-wc-ccf-options.php:465
 msgid "Sunday"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:423
+#: includes/alg-wc-ccf-options.php:466
 msgid "Monday"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:424
+#: includes/alg-wc-ccf-options.php:467
 msgid "Tuesday"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:425
+#: includes/alg-wc-ccf-options.php:468
 msgid "Wednesday"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:426
+#: includes/alg-wc-ccf-options.php:469
 msgid "Thursday"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:427
+#: includes/alg-wc-ccf-options.php:470
 msgid "Friday"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:428
+#: includes/alg-wc-ccf-options.php:471
 msgid "Saturday"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:436
+#: includes/alg-wc-ccf-options.php:479
 msgid "Timepicker Type Options"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:437
+#: includes/alg-wc-ccf-options.php:480
 msgid "timepicker"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:442
+#: includes/alg-wc-ccf-options.php:485
 msgid "Time format"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:443
+#: includes/alg-wc-ccf-options.php:486
 #, php-format
 msgid ""
 "Visit <a href=\"%s\" target=\"_blank\">timepicker options page</a> for valid "
 "time formats"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:450
+#: includes/alg-wc-ccf-options.php:493
 msgid "Interval"
 msgstr ""
 
-#: includes/alg-wc-ccf-options.php:451
+#: includes/alg-wc-ccf-options.php:494
 msgid "minutes"
 msgstr ""
 

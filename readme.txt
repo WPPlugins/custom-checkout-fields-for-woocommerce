@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -73,6 +73,13 @@ Add custom fields to WooCommerce checkout page.
 * Max cart amount
 * Product shipping classes
 
+= Fee Options =
+
+* Fee value
+* Fee type (fixed; percent)
+* Fee title
+* Is fee taxable
+
 = Feedback =
 
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
@@ -89,6 +96,9 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.2.0 - 20/05/2019 =
+* Dev - "Fee Options" added.
 
 = 1.1.0 - 09/05/2019 =
 * Fix - Plugin URI fixed.

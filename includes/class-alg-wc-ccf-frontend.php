@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.1.0
+ * @version 1.2.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -16,13 +16,67 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.0.0
+	 * @version 1.2.0
 	 * @since   1.0.0
 	 */
 	function __construct() {
 		add_filter( 'woocommerce_checkout_fields',            array( $this, 'add_custom_checkout_fields' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_form_field_' . 'text',       array( $this, 'woocommerce_form_field_type_convert' ), PHP_INT_MAX, 4 );
 		add_action( 'woocommerce_checkout_update_order_meta', array( $this, 'update_custom_checkout_fields_order_meta' ) );
+		add_action( 'woocommerce_cart_calculate_fees',        array( $this, 'add_fees' ), PHP_INT_MAX );
+	}
+
+	/**
+	 * add_fees.
+	 *
+	 * @version 1.2.0
+	 * @since   1.2.0
+	 * @todo    [dev] check why `get_cart_contents_total()` returns wrong value (e.g. `100` -> `99.99`)
+	 * @todo    [feature] (maybe) customizable `tax_class`
+	 */
+	function add_fees( $cart ) {
+		$fees_to_add = array();
+		// Gather fees
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				$fee_value = alg_wc_ccf_get_field_option( 'fee_value', $i, 0 );
+				if ( 0 != $fee_value ) {
+					$field_id = alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i;
+					// Post data
+					if ( isset( $post_data ) || isset( $_REQUEST['post_data'] ) ) {
+						if ( ! isset( $post_data ) ) {
+							$post_data = array();
+							parse_str( $_REQUEST['post_data'], $post_data );
+						}
+						if ( empty( $post_data[ $field_id ] ) ) {
+							continue;
+						}
+					} elseif ( empty( $_REQUEST[ $field_id ] ) ) {
+						continue;
+					}
+					// Gathering data
+					$fee_type    = alg_wc_ccf_get_field_option( 'fee_type',    $i, 'fixed' );
+					$fee_title   = alg_wc_ccf_get_field_option( 'fee_title',   $i, '' );
+					$fee_taxable = alg_wc_ccf_get_field_option( 'fee_taxable', $i, 'yes' );
+					if ( 'percent' === $fee_type ) {
+						$fee_value = $cart->get_cart_contents_total() * $fee_value / 100;
+					}
+					// Adding fee
+					$fees_to_add[] = array(
+						'name'      => $fee_title,
+						'amount'    => $fee_value,
+						'taxable'   => ( isset( $taxable ) ? ( 'yes' === $taxable ) : true ),
+						'tax_class' => 'standard',
+					);
+				}
+			}
+		}
+		// Add fees
+		if ( ! empty( $fees_to_add ) ) {
+			foreach ( $fees_to_add as $fee_to_add ) {
+				$cart->add_fee( $fee_to_add['name'], $fee_to_add['amount'], $fee_to_add['taxable'], $fee_to_add['tax_class'] );
+			}
+		}
 	}
 
 	/**
