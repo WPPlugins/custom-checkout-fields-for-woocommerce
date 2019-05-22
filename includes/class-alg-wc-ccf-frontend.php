@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.2.0
+ * @version 1.2.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -29,9 +29,10 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * add_fees.
 	 *
-	 * @version 1.2.0
+	 * @version 1.2.1
 	 * @since   1.2.0
 	 * @todo    [dev] check why `get_cart_contents_total()` returns wrong value (e.g. `100` -> `99.99`)
+	 * @todo    [feature] (maybe) percent fee: optionally add taxes to `$total` (i.e. `get_subtotal_tax()`, `get_cart_contents_tax()`, `get_shipping_tax()`)
 	 * @todo    [feature] (maybe) customizable `tax_class`
 	 */
 	function add_fees( $cart ) {
@@ -59,7 +60,14 @@ class Alg_WC_CCF_Frontend {
 					$fee_title   = alg_wc_ccf_get_field_option( 'fee_title',   $i, '' );
 					$fee_taxable = alg_wc_ccf_get_field_option( 'fee_taxable', $i, 'yes' );
 					if ( 'percent' === $fee_type ) {
-						$fee_value = $cart->get_cart_contents_total() * $fee_value / 100;
+						// Getting cart total
+						$total = ( 'subtotal' === alg_wc_ccf_get_field_option( 'fee_percent_total', $i, 'cart_contents_total' ) ?
+							$cart->get_subtotal() : $cart->get_cart_contents_total() );
+						if ( 'yes' === alg_wc_ccf_get_field_option( 'fee_percent_shipping', $i, 'no' ) ) {
+							$total += $cart->get_shipping_total();
+						}
+						// Calculating final fee amount
+						$fee_value = $total * $fee_value / 100;
 					}
 					// Adding fee
 					$fees_to_add[] = array(
@@ -262,9 +270,31 @@ class Alg_WC_CCF_Frontend {
 	}
 
 	/**
+	 * check_product_option.
+	 *
+	 * @version 1.2.1
+	 * @since   1.2.1
+	 */
+	function check_product_option( $products, $option, $option_value ) {
+		$is_product_in_cart = false;
+		foreach ( $products as $product_id ) {
+			if ( $product = wc_get_product( $product_id ) ) {
+				if ( ( 'virtual' === $option && $product->is_virtual() ) || ( 'downloadable' === $option && $product->is_downloadable() ) ) {
+					$is_product_in_cart = true;
+					break;
+				}
+			}
+		}
+		if ( ( 'require' === $option_value && ! $is_product_in_cart ) || ( 'exclude' === $option_value && $is_product_in_cart ) ) {
+			return false;
+		}
+		return true;
+	}
+
+	/**
 	 * is_visible.
 	 *
-	 * @version 1.1.0
+	 * @version 1.2.1
 	 * @since   1.0.0
 	 */
 	function is_visible( $i ) {
@@ -277,7 +307,9 @@ class Alg_WC_CCF_Frontend {
 		$tags_in               = alg_wc_ccf_get_field_option( 'tags_in', $i, '' );
 		$products_in           = alg_wc_ccf_get_field_option( 'products_in', $i, '' );
 		$shipping_classes_in   = alg_wc_ccf_get_field_option( 'shipping_classes_in', $i, '' );
-		if ( ! empty( $categories_in ) || ! empty( $tags_in ) || ! empty( $products_in ) || ! empty( $shipping_classes_in ) ) {
+		$virtual_products      = alg_wc_ccf_get_field_option( 'virtual_products', $i, '' );
+		$downloadable_products = alg_wc_ccf_get_field_option( 'downloadable_products', $i, '' );
+		if ( ! empty( $categories_in ) || ! empty( $tags_in ) || ! empty( $products_in ) || ! empty( $shipping_classes_in ) || '' != $virtual_products || '' != $downloadable_products ) {
 			// Getting cart product ids
 			$products = array();
 			foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
@@ -304,6 +336,18 @@ class Alg_WC_CCF_Frontend {
 			// Checking shipping classes
 			if ( ! empty( $shipping_classes_in ) ) {
 				if ( ! $this->check_shipping_classes( $products, $shipping_classes_in ) ) {
+					return false;
+				}
+			}
+			// Checking virtual products
+			if ( '' != $virtual_products ) {
+				if ( ! $this->check_product_option( $products, 'virtual', $virtual_products ) ) {
+					return false;
+				}
+			}
+			// Checking downloadable products
+			if ( '' != $downloadable_products ) {
+				if ( ! $this->check_product_option( $products, 'downloadable', $downloadable_products ) ) {
 					return false;
 				}
 			}

@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -72,6 +72,8 @@ Add custom fields to WooCommerce checkout page.
 * Min cart amount
 * Max cart amount
 * Product shipping classes
+* Virtual products
+* Downloadable products
 
 = Fee Options =
 
@@ -96,6 +98,12 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.2.1 - 22/05/2019 =
+* Dev - Visibility Options - "Virtual products" option added.
+* Dev - Visibility Options - "Downloadable products" option added.
+* Dev - Fee Options - "Percent fee: Cart total" option added.
+* Dev - Fee Options - "Percent fee: Add shipping" option added.
 
 = 1.2.0 - 20/05/2019 =
 * Dev - "Fee Options" added.

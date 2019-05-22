@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.2.0
+ * @version 1.2.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,7 +13,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.2.0
+	 * @version 1.2.1
 	 * @since   1.0.0
 	 * @todo    [dev] (now) (maybe) move this file to "settings" folder
 	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
@@ -301,6 +301,30 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'options'  => $shipping_classes,
 			),
 			array(
+				'title'    => __( 'Virtual products', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'virtual_products',
+				'default'  => '',
+				'type'     => 'select',
+				'class'    => 'chosen_select',
+				'options'  => array(
+					''        => __( 'Always show the field', 'custom-checkout-fields-for-woocommerce' ),
+					'require' => __( 'Show the field only if there are at least one virtual product in the cart', 'custom-checkout-fields-for-woocommerce' ),
+					'exclude' => __( 'Hide the field if there are at least one virtual product in the cart', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Downloadable products', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'downloadable_products',
+				'default'  => '',
+				'type'     => 'select',
+				'class'    => 'chosen_select',
+				'options'  => array(
+					''        => __( 'Always show the field', 'custom-checkout-fields-for-woocommerce' ),
+					'require' => __( 'Show the field only if there are at least one downloadable product in the cart', 'custom-checkout-fields-for-woocommerce' ),
+					'exclude' => __( 'Hide the field if there are at least one downloadable product in the cart', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
 				'type'     => 'sectionend',
 				'id'       => 'field_visibility_options',
 			),
@@ -328,6 +352,26 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 					'fixed'   => __( 'Fixed', 'custom-checkout-fields-for-woocommerce' ),
 					'percent' => __( 'Percent', 'custom-checkout-fields-for-woocommerce' ),
 				),
+			),
+			array(
+				'title'    => __( 'Percent fee: Cart total', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Used only if "Percent" is selected in "Fee type".', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'fee_percent_total',
+				'type'     => 'select',
+				'default'  => 'cart_contents_total',
+				'options'  => array(
+					'subtotal'            => __( 'Subtotal before discounts', 'custom-checkout-fields-for-woocommerce' ),
+					'cart_contents_total' => __( 'Subtotal after discounts', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Percent fee: Add shipping', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Adds shipping cost to cart total.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'Used only if "Percent" is selected in "Fee type".', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Add', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'fee_percent_shipping',
+				'type'     => 'checkbox',
+				'default'  => 'no',
 			),
 			array(
 				'title'    => __( 'Fee title', 'custom-checkout-fields-for-woocommerce' ),
