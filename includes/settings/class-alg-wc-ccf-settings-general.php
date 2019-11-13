@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - General Section Settings
  *
- * @version 1.1.0
+ * @version 1.3.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -38,7 +38,7 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.1.0
+	 * @version 1.3.0
 	 * @since   1.0.0
 	 * @todo    [feature] add optional different fields settings view (i.e. by option types, instead of by fields)
 	 */
@@ -64,12 +64,10 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 				'id'       => 'total_number',
 				'default'  => 1,
 				'type'     => 'number',
-				'desc'     => apply_filters( 'alg_wc_custom_checkout_fields', sprintf(
-					__( 'You will need %s plugin to add more than one custom field.', 'custom-checkout-fields-for-woocommerce' ),
-						'<a target="_blank" href="https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/">' .
-							__( 'Custom Checkout Fields for WooCommerce Pro', 'custom-checkout-fields-for-woocommerce' ) .
-						'</a>' ), 'settings' ),
-				'custom_attributes' => apply_filters( 'alg_wc_custom_checkout_fields', array( 'min' => '1', 'max' => '1' ), 'settings_array' ),
+				'desc'     => apply_filters( 'alg_wc_ccf_settings', '<br>' . sprintf( 'You will need %s plugin to add more than one custom field.',
+					'<a target="_blank" href="https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/">' . 'Custom Checkout Fields for WooCommerce Pro' . '</a>' ),
+					'button' ),
+				'custom_attributes' => apply_filters( 'alg_wc_ccf_settings', array( 'min' => '1', 'max' => '1' ), 'atts' ),
 				'css'      => 'width:100px;',
 			),
 			array(

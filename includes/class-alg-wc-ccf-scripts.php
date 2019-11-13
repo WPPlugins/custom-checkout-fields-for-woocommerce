@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.2.0
+ * @version 1.3.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -26,7 +26,7 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.2.0
+	 * @version 1.3.0
 	 * @since   1.0.0
 	 * @todo    [dev] (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` locally
 	 */
@@ -43,7 +43,7 @@ class Alg_WC_CCF_Scripts {
 		);
 		$select2_fields = array();
 		$fees_fields    = array();
-		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$field_type = alg_wc_ccf_get_field_option( 'type', $i, 'text' );
 				if ( 'select' === $field_type ) {

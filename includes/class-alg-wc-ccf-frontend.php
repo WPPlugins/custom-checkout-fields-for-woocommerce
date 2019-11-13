@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.2.1
+ * @version 1.3.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -29,7 +29,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * add_fees.
 	 *
-	 * @version 1.2.1
+	 * @version 1.3.0
 	 * @since   1.2.0
 	 * @todo    [dev] check why `get_cart_contents_total()` returns wrong value (e.g. `100` -> `99.99`)
 	 * @todo    [feature] (maybe) percent fee: optionally add taxes to `$total` (i.e. `get_subtotal_tax()`, `get_cart_contents_tax()`, `get_shipping_tax()`)
@@ -38,7 +38,7 @@ class Alg_WC_CCF_Frontend {
 	function add_fees( $cart ) {
 		$fees_to_add = array();
 		// Gather fees
-		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$fee_value = alg_wc_ccf_get_field_option( 'fee_value', $i, 0 );
 				if ( 0 != $fee_value ) {
@@ -162,11 +162,11 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * add_custom_checkout_fields.
 	 *
-	 * @version 1.0.0
+	 * @version 1.3.0
 	 * @since   1.0.0
 	 */
 	function add_custom_checkout_fields( $fields ) {
-		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				if ( ! $this->is_visible( $i ) ) {
 					continue;
@@ -411,13 +411,13 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * update_custom_checkout_fields_order_meta.
 	 *
-	 * @version 1.0.0
+	 * @version 1.3.0
 	 * @since   1.0.0
 	 * @todo    [dev] (maybe) save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
 	 */
 	function update_custom_checkout_fields_order_meta( $order_id ) {
 		$fields_data = array();
-		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$section     = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
 				$type        = alg_wc_ccf_get_field_option( 'type', $i, 'text' );

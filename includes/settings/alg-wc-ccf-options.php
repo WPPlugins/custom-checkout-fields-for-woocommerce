@@ -15,7 +15,6 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	 *
 	 * @version 1.2.1
 	 * @since   1.0.0
-	 * @todo    [dev] (now) (maybe) move this file to "settings" folder
 	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
 	 * @todo    [feature] (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
 	 * @todo    [feature] `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)

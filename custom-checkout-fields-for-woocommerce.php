@@ -3,13 +3,13 @@
 Plugin Name: Custom Checkout Fields for WooCommerce
 Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
 Description: Add custom fields to WooCommerce checkout page.
-Version: 1.2.1
+Version: 1.3.0
 Author: Algoritmika Ltd
-Author URI: http://www.algoritmika.com
+Author URI: https://www.algoritmika.com
 Text Domain: custom-checkout-fields-for-woocommerce
 Domain Path: /langs
 Copyright: © 2019 Algoritmika Ltd.
-WC tested up to: 3.6
+WC tested up to: 3.8
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 */
@@ -38,7 +38,7 @@ if ( 'custom-checkout-fields-for-woocommerce.php' === basename( __FILE__ ) ) {
 
 // Constants
 if ( ! defined( 'ALG_WC_CCF_VERSION' ) ) {
-	define( 'ALG_WC_CCF_VERSION', '1.2.1' );
+	define( 'ALG_WC_CCF_VERSION', '1.3.0' );
 }
 if ( ! defined( 'ALG_WC_CCF_ID' ) ) {
 	define( 'ALG_WC_CCF_ID',      'alg_wc_ccf' );
@@ -77,7 +77,7 @@ if ( ! class_exists( 'Alg_WC_CCF' ) ) :
  * Main Alg_WC_CCF Class
  *
  * @class   Alg_WC_CCF
- * @version 1.1.0
+ * @version 1.3.0
  * @since   1.0.0
  */
 final class Alg_WC_CCF {
@@ -108,15 +108,20 @@ final class Alg_WC_CCF {
 	/**
 	 * Alg_WC_CCF Constructor.
 	 *
-	 * @version 1.1.0
+	 * @version 1.3.0
 	 * @since   1.0.0
 	 * @access  public
-	 * @todo    [feature] settings reset (options and/or order meta) and maybe also `uninstall.php`
+	 * @todo    [feature] settings reset (options and/or order meta)
 	 */
 	function __construct() {
 
 		// Set up localisation
 		load_plugin_textdomain( 'custom-checkout-fields-for-woocommerce', false, dirname( plugin_basename( __FILE__ ) ) . '/langs/' );
+
+		// Pro
+		if ( 'custom-checkout-fields-for-woocommerce-pro.php' === basename( __FILE__ ) ) {
+			require_once( 'includes/pro/class-alg-wc-ccf-pro.php' );
+		}
 
 		// Include required files
 		$this->includes();
@@ -143,7 +148,7 @@ final class Alg_WC_CCF {
 	/**
 	 * admin.
 	 *
-	 * @version 1.1.0
+	 * @version 1.3.0
 	 * @since   1.1.0
 	 */
 	function admin() {
@@ -151,12 +156,12 @@ final class Alg_WC_CCF {
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'action_links' ) );
 		// Settings
 		add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
-		require_once( 'includes/alg-wc-ccf-options.php' );
+		require_once( 'includes/settings/alg-wc-ccf-options.php' );
 		require_once( 'includes/settings/class-alg-wc-ccf-settings-section.php' );
 		require_once( 'includes/settings/class-alg-wc-ccf-settings-field.php' );
 		$this->settings = array();
 		$this->settings['general'] = require_once( 'includes/settings/class-alg-wc-ccf-settings-general.php' );
-		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			$this->settings[ 'field_' . $i ] = new Alg_WC_CCF_Settings_Field( $i );
 		}
 		// Version update

@@ -2,8 +2,8 @@
 Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
-Tested up to: 5.2
-Stable tag: 1.2.1
+Tested up to: 5.3
+Stable tag: 1.3.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -98,6 +98,13 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.3.0 - 13/11/2019 =
+* Dev - Admin settings restyled.
+* Dev - Code refactoring.
+* Langs - `es_ES` translation added.
+* Tested up to: 5.3.
+* WC tested up to: 3.8.
 
 = 1.2.1 - 22/05/2019 =
 * Dev - Visibility Options - "Virtual products" option added.

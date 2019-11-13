@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Compatibility Class
  *
- * @version 1.0.0
+ * @version 1.3.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -45,11 +45,11 @@ class Alg_WC_CCF_Compatibility {
 	/**
 	 * add_custom_fields_to_store_exporter.
 	 *
-	 * @version 1.0.0
+	 * @version 1.3.0
 	 * @since   1.0.0
 	 */
 	function add_custom_fields_to_store_exporter( $fields ) {
-		for ( $i = 1; $i <= apply_filters( 'alg_wc_custom_checkout_fields', 1, 'total_fields' ); $i++ ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
 				$fields[] = array(
