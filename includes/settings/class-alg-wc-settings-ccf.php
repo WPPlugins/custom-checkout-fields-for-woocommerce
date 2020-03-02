@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Settings
  *
- * @version 1.1.0
+ * @version 1.4.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -16,7 +16,7 @@ class Alg_WC_Settings_CCF extends WC_Settings_Page {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.0.0
+	 * @version 1.4.0
 	 * @since   1.0.0
 	 * @todo    [dev] `raw` values
 	 */
@@ -24,12 +24,20 @@ class Alg_WC_Settings_CCF extends WC_Settings_Page {
 		$this->id    = ALG_WC_CCF_ID;
 		$this->label = __( 'Custom Checkout Fields', 'custom-checkout-fields-for-woocommerce' );
 		parent::__construct();
+		// Sections
+		require_once( 'alg-wc-ccf-options.php' );
+		require_once( 'class-alg-wc-ccf-settings-section.php' );
+		require_once( 'class-alg-wc-ccf-settings-field.php' );
+		require_once( 'class-alg-wc-ccf-settings-general.php' );
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			new Alg_WC_CCF_Settings_Field( $i );
+		}
 	}
 
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.1.0
+	 * @version 1.4.0
 	 * @since   1.0.0
 	 */
 	function get_settings() {
@@ -43,6 +51,7 @@ class Alg_WC_Settings_CCF extends WC_Settings_Page {
 			array(
 				'title'     => __( 'Reset section settings', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'      => '<strong>' . __( 'Reset', 'custom-checkout-fields-for-woocommerce' ) . '</strong>',
+				'desc_tip'  => __( 'Check the box and save changes to reset.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'        => $current_section . '_' . 'reset',
 				'default'   => 'no',
 				'type'      => 'checkbox',

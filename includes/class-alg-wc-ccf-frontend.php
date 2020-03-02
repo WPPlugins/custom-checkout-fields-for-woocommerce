@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.3.0
+ * @version 1.4.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -16,14 +16,68 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.2.0
+	 * @version 1.4.0
 	 * @since   1.0.0
 	 */
 	function __construct() {
-		add_filter( 'woocommerce_checkout_fields',            array( $this, 'add_custom_checkout_fields' ), PHP_INT_MAX );
-		add_filter( 'woocommerce_form_field_' . 'text',       array( $this, 'woocommerce_form_field_type_convert' ), PHP_INT_MAX, 4 );
-		add_action( 'woocommerce_checkout_update_order_meta', array( $this, 'update_custom_checkout_fields_order_meta' ) );
-		add_action( 'woocommerce_cart_calculate_fees',        array( $this, 'add_fees' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_checkout_fields',                array( $this, 'add_custom_checkout_fields' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_form_field_' . 'text',           array( $this, 'woocommerce_form_field_type_convert' ), PHP_INT_MAX, 4 );
+		add_action( 'woocommerce_checkout_update_order_meta',     array( $this, 'update_custom_checkout_fields_order_meta' ) );
+		add_action( 'woocommerce_cart_calculate_fees',            array( $this, 'add_fees' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_get_country_locale',             array( $this, 'get_country_locale' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_country_locale_field_selectors', array( $this, 'country_locale_field_selectors' ), PHP_INT_MAX );
+	}
+
+	/**
+	 * country_locale_field_selectors.
+	 *
+	 * @version 1.4.0
+	 * @since   1.4.0
+	 */
+	function country_locale_field_selectors( $locale_fields ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				$countries = alg_wc_ccf_get_field_option( 'countries', $i, array() );
+				if ( ! empty( $countries ) ) {
+					$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
+					$field   = ALG_WC_CCF_KEY . '_' . $i;
+					$locale_fields[ $field ] = "#{$section}_{$field}_field";
+				}
+			}
+		}
+		return $locale_fields;
+	}
+
+	/**
+	 * get_country_locale.
+	 *
+	 * @version 1.4.0
+	 * @since   1.4.0
+	 * @todo    [dev] (important) maybe rewrite `show` action part, e.g. see `woocommerce_get_country_locale_default` filter
+	 */
+	function get_country_locale( $country_locale ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				$countries = alg_wc_ccf_get_field_option( 'countries', $i, array() );
+				if ( ! empty( $countries ) ) {
+					if ( 'show' === alg_wc_ccf_get_field_option( 'countries_action', $i, 'hide' ) ) {
+						$all_countries = WC()->countries->get_countries();
+						$countries     = array_diff( array_keys( $all_countries ), $countries );
+					}
+					foreach ( $countries as $country ) {
+						if ( ! isset( $country_locale[ $country ] ) ) {
+							$country_locale[ $country ] = array();
+						}
+						$field = ALG_WC_CCF_KEY . '_' . $i;
+						$country_locale[ $country ][ $field ] = array(
+							'required' => false,
+							'hidden'   => true,
+						);
+					}
+				}
+			}
+		}
+		return $country_locale;
 	}
 
 	/**

@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.2.1
+ * @version 1.4.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,7 +13,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.2.1
+	 * @version 1.4.0
 	 * @since   1.0.0
 	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
 	 * @todo    [feature] (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
@@ -321,6 +321,27 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 					''        => __( 'Always show the field', 'custom-checkout-fields-for-woocommerce' ),
 					'require' => __( 'Show the field only if there are at least one downloadable product in the cart', 'custom-checkout-fields-for-woocommerce' ),
 					'exclude' => __( 'Hide the field if there are at least one downloadable product in the cart', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Countries', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => '<a href="#" class="button" id="alg-wc-ccf-select-all-countries">' . __( 'Select all countries', 'custom-checkout-fields-for-woocommerce' ) . '</a>' . ' ' .
+					'<a href="#" class="button" id="alg-wc-ccf-deselect-all-countries">' . __( 'Deselect all countries', 'custom-checkout-fields-for-woocommerce' ) . '</a>',
+				'id'       => 'countries',
+				'default'  => array(),
+				'type'     => 'multiselect',
+				'class'    => 'chosen_select alg-wc-ccf-countries',
+				'options'  => WC()->countries->get_countries(),
+			),
+			array(
+				'desc'     => __( 'Countries action', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'countries_action',
+				'default'  => 'hide',
+				'type'     => 'select',
+				'class'    => 'chosen_select',
+				'options'  => array(
+					'hide' => __( 'Hide in selected countries', 'custom-checkout-fields-for-woocommerce' ),
+					'show' => __( 'Show in selected countries only', 'custom-checkout-fields-for-woocommerce' ),
 				),
 			),
 			array(

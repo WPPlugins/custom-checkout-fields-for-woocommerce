@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.3
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -74,6 +74,7 @@ Add custom fields to WooCommerce checkout page.
 * Product shipping classes
 * Virtual products
 * Downloadable products
+* Countries
 
 = Fee Options =
 
@@ -85,7 +86,7 @@ Add custom fields to WooCommerce checkout page.
 = Feedback =
 
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
-* Please visit [Custom Checkout Fields for WooCommerce plugin page](https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/).
+* [Visit plugin site](https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/).
 
 == Installation ==
 
@@ -98,6 +99,12 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.4.0 - 02/03/2020 =
+* Dev - Visibility Options - "Countries" ("Hide" or "Show") options added.
+* Dev - Admin settings descriptions updated.
+* Dev - Code refactoring.
+* WC tested up to: 3.9.
 
 = 1.3.0 - 13/11/2019 =
 * Dev - Admin settings restyled.
