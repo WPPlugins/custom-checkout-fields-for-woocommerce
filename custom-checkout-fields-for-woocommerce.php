@@ -3,13 +3,13 @@
 Plugin Name: Custom Checkout Fields for WooCommerce
 Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
 Description: Add custom fields to WooCommerce checkout page.
-Version: 1.4.0
+Version: 1.4.1
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: custom-checkout-fields-for-woocommerce
 Domain Path: /langs
 Copyright: © 2020 Algoritmika Ltd.
-WC tested up to: 3.9
+WC tested up to: 4.3
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 // Constants
 if ( ! defined( 'ALG_WC_CCF_VERSION' ) ) {
-	define( 'ALG_WC_CCF_VERSION', '1.4.0' );
+	define( 'ALG_WC_CCF_VERSION', '1.4.1' );
 }
 if ( ! defined( 'ALG_WC_CCF_ID' ) ) {
 	define( 'ALG_WC_CCF_ID',      'alg_wc_ccf' );
@@ -57,7 +57,7 @@ if ( ! class_exists( 'Alg_WC_CCF' ) ) :
  * Main Alg_WC_CCF Class
  *
  * @class   Alg_WC_CCF
- * @version 1.4.0
+ * @version 1.4.1
  * @since   1.0.0
  */
 final class Alg_WC_CCF {
@@ -168,7 +168,7 @@ final class Alg_WC_CCF {
 	/**
 	 * Show action links on the plugin screen.
 	 *
-	 * @version 1.1.0
+	 * @version 1.4.1
 	 * @since   1.0.0
 	 * @param   mixed $links
 	 * @return  array
@@ -177,9 +177,8 @@ final class Alg_WC_CCF {
 		$custom_links = array();
 		$custom_links[] = '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=' . ALG_WC_CCF_ID ) . '">' . __( 'Settings', 'woocommerce' ) . '</a>';
 		if ( 'custom-checkout-fields-for-woocommerce.php' === basename( __FILE__ ) ) {
-			$custom_links[] = '<a target="_blank" href="https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/">' .
-				__( 'Unlock All', 'custom-checkout-fields-for-woocommerce' ) .
-			'</a>';
+			$custom_links[] = '<a target="_blank" style="font-weight: bold; color: green;" href="https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/">' .
+				__( 'Go Pro', 'custom-checkout-fields-for-woocommerce' ) . '</a>';
 		}
 		return array_merge( $custom_links, $links );
 	}

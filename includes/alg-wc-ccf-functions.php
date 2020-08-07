@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Functions
  *
- * @version 1.1.0
+ * @version 1.4.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -261,5 +261,27 @@ if ( ! function_exists( 'alg_wc_ccf_date_format_php_to_js' ) ) {
 			}
 		}
 		return $jqueryui_format;
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_select2_i18n_options' ) ) {
+	/**
+	 * alg_wc_ccf_get_select2_i18n_options.
+	 *
+	 * @version 1.4.1
+	 * @since   1.4.1
+	 * @todo    [dev] (maybe) `i18n_ajax_error` (JS: `errorLoading`)
+	 * @todo    [dev] (maybe) `i18n_selection_too_long_1`, `i18n_selection_too_long_n` (JS: `maximumSelected`) (for multi-select)
+	 */
+	function alg_wc_ccf_get_select2_i18n_options() {
+		return array(
+			'i18n_no_matches'           => _x( 'No matches found', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_input_too_short_1'    => _x( 'Please enter 1 or more characters', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_input_too_short_n'    => _x( 'Please enter %qty% or more characters', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_input_too_long_1'     => _x( 'Please delete 1 character', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_input_too_long_n'     => _x( 'Please delete %qty% characters', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_load_more'            => _x( 'Loading more results&hellip;', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_searching'            => _x( 'Searching&hellip;', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
+		);
 	}
 }

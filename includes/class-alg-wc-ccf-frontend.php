@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.4.0
+ * @version 1.4.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -150,6 +150,7 @@ class Alg_WC_CCF_Frontend {
 	 * @todo    [feature] default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
 	 * @todo    [feature] add option for "not pre-populate"
 	 * @todo    [feature] add `translate` shortcode (for WPML / Polylang)
+	 * @todo    [feature] (maybe) select: multi-select
 	 */
 	function get_field( $field_nr ) {
 		$type = alg_wc_ccf_get_field_option( 'type', $field_nr, 'text' );
@@ -216,7 +217,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * add_custom_checkout_fields.
 	 *
-	 * @version 1.3.0
+	 * @version 1.4.1
 	 * @since   1.0.0
 	 */
 	function add_custom_checkout_fields( $fields ) {
@@ -232,8 +233,8 @@ class Alg_WC_CCF_Frontend {
 		if ( 'yes' === alg_wc_ccf_get_option( 'force_sort_by_priority', 'no' ) ) {
 			$field_sets = array( 'billing', 'shipping', 'account', 'order' );
 			foreach ( $field_sets as $field_set ) {
-				if ( isset( $checkout_fields[ $field_set ] ) ) {
-					uasort( $checkout_fields[ $field_set ], array( $this, 'sort_by_priority' ) );
+				if ( isset( $fields[ $field_set ] ) ) {
+					uasort( $fields[ $field_set ], array( $this, 'sort_by_priority' ) );
 				}
 			}
 		}
@@ -243,12 +244,12 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * sort_by_priority.
 	 *
-	 * @version 1.0.0
+	 * @version 1.4.1
 	 * @since   1.0.0
 	 */
 	function sort_by_priority( $a, $b ) {
-		$a = ( isset( $a['priority'] ) ? $a['priority'] : 0 );
-		$b = ( isset( $b['priority'] ) ? $b['priority'] : 0 );
+		$a = ( ! empty( $a['priority'] ) ? $a['priority'] : 0 );
+		$b = ( ! empty( $b['priority'] ) ? $b['priority'] : 0 );
 		if ( $a == $b ) {
 			return 0;
 		}

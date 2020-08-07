@@ -2,8 +2,8 @@
 Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
-Tested up to: 5.3
-Stable tag: 1.4.0
+Tested up to: 5.4
+Stable tag: 1.4.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -23,7 +23,7 @@ Add custom fields to WooCommerce checkout page.
 * Datepicker
 * Weekpicker
 * Timepicker
-* Select
+* Select (including Select2)
 * Radio
 * Password
 * Country
@@ -99,6 +99,12 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.4.1 - 07/08/2020 =
+* Fix - Advanced - Force fields sort by priority - Option fixed.
+* Dev - Select/Radio Type Options - Select2 - "Custom text" options added.
+* WC tested up to: 4.3.
+* Tested up to: 5.4.
 
 = 1.4.0 - 02/03/2020 =
 * Dev - Visibility Options - "Countries" ("Hide" or "Show") options added.

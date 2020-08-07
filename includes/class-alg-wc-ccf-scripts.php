@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.4.0
+ * @version 1.4.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -44,7 +44,7 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.3.0
+	 * @version 1.4.1
 	 * @since   1.0.0
 	 * @todo    [dev] (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` locally
 	 */
@@ -67,11 +67,19 @@ class Alg_WC_CCF_Scripts {
 				if ( 'select' === $field_type ) {
 					if ( 'yes' === alg_wc_ccf_get_field_option( 'type_select_select2', $i, 'no' ) ) {
 						$do_load['select2'] = true;
-						$select2_fields[] = array(
+						$is_i18n            = ( 'yes' === alg_wc_ccf_get_field_option( 'type_select_select2_is_i18n', $i, 'no' ) );
+						$select2_field      = array(
 							'field_id'           => alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i,
 							'minimumInputLength' => alg_wc_ccf_get_field_option( 'type_select_select2_min_input', $i, 0 ),
 							'maximumInputLength' => alg_wc_ccf_get_field_option( 'type_select_select2_max_input', $i, 0 ),
+							'is_i18n'            => $is_i18n,
 						);
+						if ( $is_i18n ) {
+							foreach ( alg_wc_ccf_get_select2_i18n_options() as $i18n_key => $i18n_value ) {
+								$select2_field[ $i18n_key ] = alg_wc_ccf_get_field_option( "type_select_select2_{$i18n_key}", $i, $i18n_value );
+							}
+						}
+						$select2_fields[] = $select2_field;
 					}
 				} elseif ( in_array( $field_type, array( 'datepicker', 'weekpicker', 'timepicker' ) ) ) {
 					$do_load[ $field_type ] = true;

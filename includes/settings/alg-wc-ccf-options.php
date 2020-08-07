@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.4.0
+ * @version 1.4.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,8 +13,10 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.4.0
+	 * @version 1.4.1
 	 * @since   1.0.0
+	 * @todo    [dev] Select2: Custom text: better descriptions
+	 * @todo    [dev] (next) store all in array, i.e. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1`
 	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
 	 * @todo    [feature] (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
 	 * @todo    [feature] `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
@@ -25,7 +27,8 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	 * @todo    [feature] Visibility Options - ... to *hide*
 	 */
 	function alg_get_wc_ccf_options() {
-		$section_message    = __( 'Fill this section only if <strong>%s</strong> type is selected.', 'custom-checkout-fields-for-woocommerce' );
+
+		$section_message    = __( 'Fill this section only if %s type is selected.', 'custom-checkout-fields-for-woocommerce' );
 		$price_step         = ( 0 == wc_get_price_decimals() ? 1 : str_pad( '0.', 1 + wc_get_price_decimals(), '0' ) . '1' );
 		$product_cats       = alg_wc_ccf_get_product_terms( 'product_cat' );
 		$product_tags       = alg_wc_ccf_get_product_terms( 'product_tag' );
@@ -33,7 +36,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 		$user_roles         = alg_wc_ccf_get_user_roles();
 		$shipping_classes   = alg_wc_ccf_get_shipping_classes();
 
-		return array(
+		$options = array(
 			array(
 				'title'    => __( 'Field', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'     => '<em>' . __( 'Meta key:', 'custom-checkout-fields-for-woocommerce' ),
@@ -413,7 +416,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			),
 			array(
 				'title'    => __( 'Select/Radio Type Options', 'custom-checkout-fields-for-woocommerce' ),
-				'desc'     => sprintf( $section_message, __( 'select/radio', 'custom-checkout-fields-for-woocommerce' ) ),
+				'desc'     => sprintf( $section_message, '<strong>' . __( 'select/radio', 'custom-checkout-fields-for-woocommerce' ) . '</strong>' ),
 				'type'     => 'title',
 				'id'       => 'field_type_select_options',
 			),
@@ -451,12 +454,31 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'custom_attributes' => array( 'min' => 0 ),
 			),
 			array(
+				'desc'     => __( 'Select2: Custom text', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Custom text, e.g. translations.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_select_select2_is_i18n',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+		);
+		foreach ( alg_wc_ccf_get_select2_i18n_options() as $i18n_key => $i18n_value ) {
+			$options = array_merge( $options, array(
+				array(
+					'id'       => "type_select_select2_{$i18n_key}",
+					'desc_tip' => str_replace( array( 'i18n_', '_' ), array( '', ' ' ), $i18n_key ),
+					'default'  => $i18n_value,
+					'type'     => 'text',
+				),
+			) );
+		}
+		$options = array_merge( $options, array(
+			array(
 				'type'     => 'sectionend',
 				'id'       => 'field_type_select_options',
 			),
 			array(
 				'title'    => __( 'Checkbox Type Options', 'custom-checkout-fields-for-woocommerce' ),
-				'desc'     => sprintf( $section_message, __( 'checkbox', 'custom-checkout-fields-for-woocommerce' ) ),
+				'desc'     => sprintf( $section_message, '<strong>' . __( 'checkbox', 'custom-checkout-fields-for-woocommerce' ) . '</strong>' ),
 				'type'     => 'title',
 				'id'       => 'field_type_checkbox_options',
 			),
@@ -478,7 +500,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			),
 			array(
 				'title'    => __( 'Datepicker/Weekpicker Type Options', 'custom-checkout-fields-for-woocommerce' ),
-				'desc'     => sprintf( $section_message, __( 'datepicker/weekpicker', 'custom-checkout-fields-for-woocommerce' ) ),
+				'desc'     => sprintf( $section_message, '<strong>' . __( 'datepicker/weekpicker', 'custom-checkout-fields-for-woocommerce' ) . '</strong>' ),
 				'type'     => 'title',
 				'id'       => 'field_type_datepicker_options',
 			),
@@ -541,7 +563,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			),
 			array(
 				'title'    => __( 'Timepicker Type Options', 'custom-checkout-fields-for-woocommerce' ),
-				'desc'     => sprintf( $section_message, __( 'timepicker', 'custom-checkout-fields-for-woocommerce' ) ),
+				'desc'     => sprintf( $section_message, '<strong>' . __( 'timepicker', 'custom-checkout-fields-for-woocommerce' ) . '</strong>' ),
 				'type'     => 'title',
 				'id'       => 'field_type_timepicker_options',
 			),
@@ -564,6 +586,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'type'     => 'sectionend',
 				'id'       => 'field_type_timepicker_options',
 			),
-		);
+		) );
+		return $options;
 	}
 }
