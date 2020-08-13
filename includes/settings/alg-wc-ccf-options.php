@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.4.1
+ * @version 1.4.2
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,7 +13,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.4.1
+	 * @version 1.4.2
 	 * @since   1.0.0
 	 * @todo    [dev] Select2: Custom text: better descriptions
 	 * @todo    [dev] (next) store all in array, i.e. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1`
@@ -555,6 +555,43 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 					__( 'Thursday', 'custom-checkout-fields-for-woocommerce' ),
 					__( 'Friday', 'custom-checkout-fields-for-woocommerce' ),
 					__( 'Saturday', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Exclude days', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_excludedays',
+				'type'     => 'multiselect',
+				'class'    => 'wc-enhanced-select',
+				'default'  => array(),
+				'options'  => array(
+					'1' => __( 'Sunday', 'custom-checkout-fields-for-woocommerce' ),
+					'2' => __( 'Monday', 'custom-checkout-fields-for-woocommerce' ),
+					'3' => __( 'Tuesday', 'custom-checkout-fields-for-woocommerce' ),
+					'4' => __( 'Wednesday', 'custom-checkout-fields-for-woocommerce' ),
+					'5' => __( 'Thursday', 'custom-checkout-fields-for-woocommerce' ),
+					'6' => __( 'Friday', 'custom-checkout-fields-for-woocommerce' ),
+					'7' => __( 'Saturday', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Exclude months', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_excludemonths',
+				'type'     => 'multiselect',
+				'class'    => 'wc-enhanced-select',
+				'default'  => array(),
+				'options'  => array(
+					'1'  => __( 'January', 'custom-checkout-fields-for-woocommerce' ),
+					'2'  => __( 'February', 'custom-checkout-fields-for-woocommerce' ),
+					'3'  => __( 'March', 'custom-checkout-fields-for-woocommerce' ),
+					'4'  => __( 'April', 'custom-checkout-fields-for-woocommerce' ),
+					'5'  => __( 'May', 'custom-checkout-fields-for-woocommerce' ),
+					'6'  => __( 'June', 'custom-checkout-fields-for-woocommerce' ),
+					'7'  => __( 'July', 'custom-checkout-fields-for-woocommerce' ),
+					'8'  => __( 'August', 'custom-checkout-fields-for-woocommerce' ),
+					'9'  => __( 'September', 'custom-checkout-fields-for-woocommerce' ),
+					'10' => __( 'October', 'custom-checkout-fields-for-woocommerce' ),
+					'11' => __( 'November', 'custom-checkout-fields-for-woocommerce' ),
+					'12' => __( 'December', 'custom-checkout-fields-for-woocommerce' ),
 				),
 			),
 			array(

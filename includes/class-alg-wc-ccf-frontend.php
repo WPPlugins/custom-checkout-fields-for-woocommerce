@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.4.1
+ * @version 1.4.2
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -144,7 +144,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.0.0
+	 * @version 1.4.2
 	 * @since   1.0.0
 	 * @todo    [dev] (maybe) (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
 	 * @todo    [feature] default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
@@ -157,22 +157,28 @@ class Alg_WC_CCF_Frontend {
 		$custom_attributes = array();
 		if ( in_array( $type, array( 'datepicker', 'weekpicker', 'timepicker', 'number', 'color', 'search', 'url', 'range' ) ) ) {
 			if ( 'datepicker' === $type || 'weekpicker' === $type ) {
-				$custom_attributes['display']        = ( 'datepicker' === $type ) ? 'date' : 'week';
-				$custom_attributes['dateformat']     = alg_wc_ccf_date_format_php_to_js(
+				$custom_attributes['display']           = ( 'datepicker' === $type ) ? 'date' : 'week';
+				$custom_attributes['dateformat']        = alg_wc_ccf_date_format_php_to_js(
 					( '' == ( $date_format = alg_wc_ccf_get_field_option( 'type_datepicker_format', $field_nr, '' ) ) ? alg_wc_ccf_get_default_date_format() : $date_format ) );
-				$custom_attributes['mindate']        = ( 0 == ( $mindate = alg_wc_ccf_get_field_option( 'type_datepicker_mindate',  $field_nr, -365 ) ) ? 'zero' : $mindate );
-				$custom_attributes['maxdate']        = ( 0 == ( $maxdate = alg_wc_ccf_get_field_option( 'type_datepicker_maxdate',  $field_nr,  365 ) ) ? 'zero' : $maxdate );
-				$custom_attributes['firstday']       = alg_wc_ccf_get_field_option( 'type_datepicker_firstday', $field_nr, 0 );
+				$custom_attributes['mindate']           = ( 0 == ( $mindate = alg_wc_ccf_get_field_option( 'type_datepicker_mindate',  $field_nr, -365 ) ) ? 'zero' : $mindate );
+				$custom_attributes['maxdate']           = ( 0 == ( $maxdate = alg_wc_ccf_get_field_option( 'type_datepicker_maxdate',  $field_nr,  365 ) ) ? 'zero' : $maxdate );
+				$custom_attributes['firstday']          = alg_wc_ccf_get_field_option( 'type_datepicker_firstday', $field_nr, 0 );
 				if ( 'yes' === alg_wc_ccf_get_field_option( 'type_datepicker_changeyear', $field_nr, 'no' ) ) {
-					$custom_attributes['changeyear'] = 1;
-					$custom_attributes['yearrange']  = alg_wc_ccf_get_field_option( 'type_datepicker_yearrange', $field_nr, 'c-10:c+10' );
+					$custom_attributes['changeyear']    = 1;
+					$custom_attributes['yearrange']     = alg_wc_ccf_get_field_option( 'type_datepicker_yearrange', $field_nr, 'c-10:c+10' );
+				}
+				if ( array() != ( $excludedays = alg_wc_ccf_get_field_option( 'type_datepicker_excludedays', $field_nr, array() ) ) ) {
+					$custom_attributes['excludedays']   = implode( ',', $excludedays );
+				}
+				if ( array() != ( $excludemonths = alg_wc_ccf_get_field_option( 'type_datepicker_excludemonths', $field_nr, array() ) ) ) {
+					$custom_attributes['excludemonths'] = implode( ',', $excludemonths );
 				}
 			} elseif ( 'timepicker' === $type ) {
-				$custom_attributes['display']        = 'time';
-				$custom_attributes['timeformat']     = alg_wc_ccf_get_field_option( 'type_timepicker_format', $field_nr, 'hh:mm p' );
-				$custom_attributes['interval']       = alg_wc_ccf_get_field_option( 'type_timepicker_interval', $field_nr, 15 );
+				$custom_attributes['display']           = 'time';
+				$custom_attributes['timeformat']        = alg_wc_ccf_get_field_option( 'type_timepicker_format', $field_nr, 'hh:mm p' );
+				$custom_attributes['interval']          = alg_wc_ccf_get_field_option( 'type_timepicker_interval', $field_nr, 15 );
 			} else { // 'number', 'color', 'search', 'url', 'range'
-				$custom_attributes['display']        = $type;
+				$custom_attributes['display']           = $type;
 			}
 			$type = 'text';
 		}

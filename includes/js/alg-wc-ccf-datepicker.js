@@ -1,7 +1,7 @@
 /**
  * alg-wc-ccf-datepicker.js
  *
- * @version 1.0.0
+ * @version 1.4.2
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -10,10 +10,9 @@ jQuery( document ).ready( function() {
 	/**
 	 * Datepicker.
 	 *
-	 * @version 1.0.0
+	 * @version 1.4.2
 	 * @since   1.0.0
-	 * @todo    [feature] `excludedays` and `excludemonths`
-	 * @todo    [feature] https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid
+	 * @todo    (maybe) hide weekends with CSS: https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid
 	 */
 	jQuery( "input[display='date']" ).each( function() {
 		var mindate = jQuery( this ).attr( "mindate" );
@@ -36,7 +35,7 @@ jQuery( document ).ready( function() {
 		function maybe_exclude_dates( date ) {
 			var exclude_days = jQuery( this ).attr( "excludedays" );
 			if ( typeof exclude_days !== typeof undefined && false !== exclude_days ) {
-				var day = date.getDay();
+				var day = date.getDay() + 1;
 				for ( var i = 0; i < exclude_days.length; i++ ) {
 					if ( day == exclude_days[i] ) {
 						return [false];
