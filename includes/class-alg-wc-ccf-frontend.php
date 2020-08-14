@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.4.2
+ * @version 1.4.3
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -144,7 +144,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.4.2
+	 * @version 1.4.3
 	 * @since   1.0.0
 	 * @todo    [dev] (maybe) (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
 	 * @todo    [feature] default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
@@ -173,6 +173,7 @@ class Alg_WC_CCF_Frontend {
 				if ( array() != ( $excludemonths = alg_wc_ccf_get_field_option( 'type_datepicker_excludemonths', $field_nr, array() ) ) ) {
 					$custom_attributes['excludemonths'] = implode( ',', $excludemonths );
 				}
+				$custom_attributes['addon']             = ( 'yes' === alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon', $field_nr, 'no' ) ? 'time' : '' );
 			} elseif ( 'timepicker' === $type ) {
 				$custom_attributes['display']           = 'time';
 				$custom_attributes['timeformat']        = alg_wc_ccf_get_field_option( 'type_timepicker_format', $field_nr, 'hh:mm p' );

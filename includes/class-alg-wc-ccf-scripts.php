@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.4.1
+ * @version 1.4.3
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -44,7 +44,7 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.4.1
+	 * @version 1.4.3
 	 * @since   1.0.0
 	 * @todo    [dev] (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` locally
 	 */
@@ -53,11 +53,12 @@ class Alg_WC_CCF_Scripts {
 			return;
 		}
 		$do_load = array(
-			'select2'    => false,
-			'datepicker' => false,
-			'weekpicker' => false,
-			'timepicker' => false,
-			'fees'       => false,
+			'select2'                     => false,
+			'datepicker'                  => false,
+			'datepicker_timepicker_addon' => false,
+			'weekpicker'                  => false,
+			'timepicker'                  => false,
+			'fees'                        => false,
 		);
 		$select2_fields = array();
 		$fees_fields    = array();
@@ -83,6 +84,9 @@ class Alg_WC_CCF_Scripts {
 					}
 				} elseif ( in_array( $field_type, array( 'datepicker', 'weekpicker', 'timepicker' ) ) ) {
 					$do_load[ $field_type ] = true;
+					if ( 'datepicker' === $field_type && 'yes' === alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon', $i, 'no' ) ) {
+						$do_load['datepicker_timepicker_addon'] = true;
+					}
 				}
 				// Fees
 				if ( 0 != alg_wc_ccf_get_field_option( 'fee_value', $i, 0 ) ) {
@@ -125,6 +129,20 @@ class Alg_WC_CCF_Scripts {
 					ALG_WC_CCF_VERSION,
 					true
 				);
+				// Datepicker - Timepicker addon
+				if ( $do_load['datepicker_timepicker_addon'] ) {
+					wp_enqueue_script( 'alg-wc-ccf-datepicker-timepicker-addon',
+						'//cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js',
+						array( 'jquery' ),
+						ALG_WC_CCF_VERSION,
+						true
+					);
+					wp_enqueue_style( 'alg-wc-ccf-datepicker-timepicker-addon',
+						'//cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css',
+						array(),
+						ALG_WC_CCF_VERSION
+					);
+				}
 			}
 			// Weekpicker script
 			if ( $do_load['weekpicker'] ) {

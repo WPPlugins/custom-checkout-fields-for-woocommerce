@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.4.2
+ * @version 1.4.3
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,8 +13,9 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.4.2
+	 * @version 1.4.3
 	 * @since   1.0.0
+	 * @todo    (maybe) standard HTML date/time picker(s)
 	 * @todo    [dev] Select2: Custom text: better descriptions
 	 * @todo    [dev] (next) store all in array, i.e. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1`
 	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
@@ -558,7 +559,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				),
 			),
 			array(
-				'title'    => __( 'Exclude days', 'custom-checkout-fields-for-woocommerce' ),
+				'title'    => __( 'Datepicker', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Exclude days', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'type_datepicker_excludedays',
 				'type'     => 'multiselect',
 				'class'    => 'wc-enhanced-select',
@@ -574,7 +575,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				),
 			),
 			array(
-				'title'    => __( 'Exclude months', 'custom-checkout-fields-for-woocommerce' ),
+				'title'    => __( 'Datepicker', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Exclude months', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'type_datepicker_excludemonths',
 				'type'     => 'multiselect',
 				'class'    => 'wc-enhanced-select',
@@ -593,6 +594,13 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 					'11' => __( 'November', 'custom-checkout-fields-for-woocommerce' ),
 					'12' => __( 'December', 'custom-checkout-fields-for-woocommerce' ),
 				),
+			),
+			array(
+				'title'    => __( 'Datepicker', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Timepicker addon', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Enable', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_timepicker_addon',
+				'type'     => 'checkbox',
+				'default'  => 'no',
 			),
 			array(
 				'type'     => 'sectionend',

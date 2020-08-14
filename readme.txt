@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.5
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,6 +99,11 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.4.3 - 14/08/2020 =
+* Fix - Weekpicker - JS errors fixed.
+* Dev - Datepicker/Weekpicker Type Options - "Datepicker: Timepicker addon" option added.
+* Dev - Datepicker/Weekpicker Type Options - Settings titles updated for "Exclude days" and "Exclude months" options (titles start with "Datepicker: ..." now).
 
 = 1.4.2 - 13/08/2020 =
 * Dev - Datepicker/Weekpicker Type Options - "Exclude days" option added.
