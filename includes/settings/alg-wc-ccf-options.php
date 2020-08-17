@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.4.3
+ * @version 1.4.4
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,7 +13,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.4.3
+	 * @version 1.4.4
 	 * @since   1.0.0
 	 * @todo    (maybe) standard HTML date/time picker(s)
 	 * @todo    [dev] Select2: Custom text: better descriptions
@@ -537,7 +537,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			),
 			array(
 				'desc'     => __( 'Year selector: year range', 'custom-checkout-fields-for-woocommerce' ),
-				'desc_tip' => __( 'The range of years displayed in the year drop-down: either relative to today\'s year ("-nn:+nn"), relative to the currently selected year ("c-nn:c+nn"), absolute ("nnnn:nnnn"), or combinations of these formats ("nnnn:-nn"). Note that this option only affects what appears in the drop-down, to restrict which dates may be selected use the minDate and/or maxDate options.', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'The range of years displayed in the year drop-down: either relative to today\'s year ("-nn:+nn"), relative to the currently selected year ("c-nn:c+nn"), absolute ("nnnn:nnnn"), or combinations of these formats ("nnnn:-nn"). Note that this option only affects what appears in the drop-down, to restrict which dates may be selected use the "Min date" and/or "Max date" options.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'type_datepicker_yearrange',
 				'type'     => 'text',
 				'default'  => 'c-10:c+10',
@@ -596,11 +596,33 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				),
 			),
 			array(
+				'title'    => __( 'Datepicker', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Exclude dates', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( __( 'In %s format, separated by comma. You can use wildcard (%s) in dates. E.g.: %s', 'custom-checkout-fields-for-woocommerce' ),
+						'<code>YYYY-MM-DD</code>', '<code>*</code>', '<code>****-12-25,****-01-01</code>' ),
+				'id'       => 'type_datepicker_excludedates',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
 				'title'    => __( 'Datepicker', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Timepicker addon', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'     => __( 'Enable', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'type_datepicker_timepicker_addon',
 				'type'     => 'checkbox',
 				'default'  => 'no',
+			),
+			array(
+				'desc'     => __( 'Timepicker addon', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Min time', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => sprintf( __( 'In %s format, e.g.: %s', 'custom-checkout-fields-for-woocommerce' ), 'HH:MM', '15:00' ),
+				'id'       => 'type_datepicker_timepicker_addon_mintime',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'desc'     => __( 'Timepicker addon', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Max time', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => sprintf( __( 'In %s format, e.g.: %s', 'custom-checkout-fields-for-woocommerce' ), 'HH:MM', '18:00' ),
+				'id'       => 'type_datepicker_timepicker_addon_maxtime',
+				'type'     => 'text',
+				'default'  => '',
 			),
 			array(
 				'type'     => 'sectionend',
@@ -626,6 +648,20 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'id'       => 'type_timepicker_interval',
 				'type'     => 'number',
 				'default'  => 15,
+			),
+			array(
+				'title'    => __( 'Min time', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( __( 'In %s format, e.g.: %s', 'custom-checkout-fields-for-woocommerce' ), '<code>HH:MM</code>', '<code>15:00</code>' ),
+				'id'       => 'type_timepicker_mintime',
+				'type'     => 'text',
+				'default'  => '',
+			),
+			array(
+				'title'    => __( 'Max time', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( __( 'In %s format, e.g.: %s', 'custom-checkout-fields-for-woocommerce' ), '<code>HH:MM</code>', '<code>18:00</code>' ),
+				'id'       => 'type_timepicker_maxtime',
+				'type'     => 'text',
+				'default'  => '',
 			),
 			array(
 				'type'     => 'sectionend',

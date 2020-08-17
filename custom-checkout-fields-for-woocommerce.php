@@ -3,7 +3,7 @@
 Plugin Name: Custom Checkout Fields for WooCommerce
 Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
 Description: Add custom fields to WooCommerce checkout page.
-Version: 1.4.3
+Version: 1.4.4
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: custom-checkout-fields-for-woocommerce
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 // Constants
 if ( ! defined( 'ALG_WC_CCF_VERSION' ) ) {
-	define( 'ALG_WC_CCF_VERSION', '1.4.3' );
+	define( 'ALG_WC_CCF_VERSION', '1.4.4' );
 }
 if ( ! defined( 'ALG_WC_CCF_ID' ) ) {
 	define( 'ALG_WC_CCF_ID',      'alg_wc_ccf' );

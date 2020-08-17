@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.4.3
+ * @version 1.4.4
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -144,8 +144,9 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.4.3
+	 * @version 1.4.4
 	 * @since   1.0.0
+	 * @todo    [next] code refactoring: do we really need to check for `array() != $excludedays` etc.
 	 * @todo    [dev] (maybe) (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
 	 * @todo    [feature] default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
 	 * @todo    [feature] add option for "not pre-populate"
@@ -173,11 +174,24 @@ class Alg_WC_CCF_Frontend {
 				if ( array() != ( $excludemonths = alg_wc_ccf_get_field_option( 'type_datepicker_excludemonths', $field_nr, array() ) ) ) {
 					$custom_attributes['excludemonths'] = implode( ',', $excludemonths );
 				}
-				$custom_attributes['addon']             = ( 'yes' === alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon', $field_nr, 'no' ) ? 'time' : '' );
+				if ( '' != ( $excludedates = alg_wc_ccf_get_field_option( 'type_datepicker_excludedates', $field_nr, '' ) ) ) {
+					$custom_attributes['excludedates']  = $excludedates;
+				}
+				if ( 'yes' === alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon', $field_nr, 'no' ) ) {
+					$custom_attributes['addon']         = 'time';
+					if ( '' != ( $mintime = alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon_mintime', $field_nr, '' ) ) ) {
+						$custom_attributes['mintime']   = $mintime;
+					}
+					if ( '' != ( $maxtime = alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon_maxtime', $field_nr, '' ) ) ) {
+						$custom_attributes['maxtime']   = $maxtime;
+					}
+				}
 			} elseif ( 'timepicker' === $type ) {
 				$custom_attributes['display']           = 'time';
 				$custom_attributes['timeformat']        = alg_wc_ccf_get_field_option( 'type_timepicker_format', $field_nr, 'hh:mm p' );
 				$custom_attributes['interval']          = alg_wc_ccf_get_field_option( 'type_timepicker_interval', $field_nr, 15 );
+				$custom_attributes['mintime']           = alg_wc_ccf_get_field_option( 'type_timepicker_mintime', $field_nr, '' );
+				$custom_attributes['maxtime']           = alg_wc_ccf_get_field_option( 'type_timepicker_maxtime', $field_nr, '' );
 			} else { // 'number', 'color', 'search', 'url', 'range'
 				$custom_attributes['display']           = $type;
 			}

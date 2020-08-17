@@ -207,6 +207,7 @@ if ( ! function_exists( 'alg_wc_ccf_date_format_php_to_js' ) ) {
 	 * @see     http://stackoverflow.com/questions/16702398/convert-a-php-date-format-to-a-jqueryui-datepicker-date-format
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 * @todo    [maybe] time
 	 */
 	function alg_wc_ccf_date_format_php_to_js( $php_format ) {
 		$symbols_matching = array(

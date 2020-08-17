@@ -14,48 +14,48 @@ msgstr ""
 msgid "Guest"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:278
+#: includes/alg-wc-ccf-functions.php:279
 msgctxt "enhanced select"
 msgid "No matches found"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:279
+#: includes/alg-wc-ccf-functions.php:280
 msgctxt "enhanced select"
 msgid "Please enter 1 or more characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:280
+#: includes/alg-wc-ccf-functions.php:281
 msgctxt "enhanced select"
 msgid "Please enter %qty% or more characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:281
+#: includes/alg-wc-ccf-functions.php:282
 msgctxt "enhanced select"
 msgid "Please delete 1 character"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:282
+#: includes/alg-wc-ccf-functions.php:283
 msgctxt "enhanced select"
 msgid "Please delete %qty% characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:283
+#: includes/alg-wc-ccf-functions.php:284
 msgctxt "enhanced select"
 msgid "Loading more results&hellip;"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:284
+#: includes/alg-wc-ccf-functions.php:285
 msgctxt "enhanced select"
 msgid "Searching&hellip;"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:468
+#: includes/class-alg-wc-ccf-frontend.php:482
 #: includes/settings/alg-wc-ccf-options.php:409
 #: includes/settings/alg-wc-ccf-options.php:490
 msgid "Yes"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:469
+#: includes/class-alg-wc-ccf-frontend.php:483
 #: includes/settings/alg-wc-ccf-options.php:496
 msgid "No"
 msgstr ""
@@ -85,7 +85,7 @@ msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:49
 #: includes/settings/alg-wc-ccf-options.php:192
-#: includes/settings/alg-wc-ccf-options.php:600
+#: includes/settings/alg-wc-ccf-options.php:608
 #: includes/settings/class-alg-wc-ccf-settings-general.php:150
 msgid "Enable"
 msgstr ""
@@ -114,6 +114,7 @@ msgstr ""
 #: includes/settings/alg-wc-ccf-options.php:562
 #: includes/settings/alg-wc-ccf-options.php:578
 #: includes/settings/alg-wc-ccf-options.php:599
+#: includes/settings/alg-wc-ccf-options.php:607
 msgid "Datepicker"
 msgstr ""
 
@@ -643,7 +644,8 @@ msgid ""
 "today's year (\"-nn:+nn\"), relative to the currently selected year (\"c-nn:c"
 "+nn\"), absolute (\"nnnn:nnnn\"), or combinations of these formats (\"nnnn:-"
 "nn\"). Note that this option only affects what appears in the drop-down, to "
-"restrict which dates may be selected use the minDate and/or maxDate options."
+"restrict which dates may be selected use the \"Min date\" and/or \"Max date"
+"\" options."
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:546
@@ -742,33 +744,64 @@ msgid "December"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:599
+msgid "Exclude dates"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:600
+#, php-format
+msgid ""
+"In %s format, separated by comma. You can use wildcard (%s) in dates. E.g.: "
+"%s"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:607
+#: includes/settings/alg-wc-ccf-options.php:614
+#: includes/settings/alg-wc-ccf-options.php:621
 msgid "Timepicker addon"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:610
+#: includes/settings/alg-wc-ccf-options.php:614
+#: includes/settings/alg-wc-ccf-options.php:653
+msgid "Min time"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:615
+#: includes/settings/alg-wc-ccf-options.php:622
+#: includes/settings/alg-wc-ccf-options.php:654
+#: includes/settings/alg-wc-ccf-options.php:661
+#, php-format
+msgid "In %s format, e.g.: %s"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:621
+#: includes/settings/alg-wc-ccf-options.php:660
+msgid "Max time"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:632
 msgid "Timepicker Type Options"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:611
+#: includes/settings/alg-wc-ccf-options.php:633
 msgid "timepicker"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:616
+#: includes/settings/alg-wc-ccf-options.php:638
 msgid "Time format"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:617
+#: includes/settings/alg-wc-ccf-options.php:639
 #, php-format
 msgid ""
 "Visit <a href=\"%s\" target=\"_blank\">timepicker options page</a> for valid "
 "time formats"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:624
+#: includes/settings/alg-wc-ccf-options.php:646
 msgid "Interval"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:625
+#: includes/settings/alg-wc-ccf-options.php:647
 msgid "minutes"
 msgstr ""
 
