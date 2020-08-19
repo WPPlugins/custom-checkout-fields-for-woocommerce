@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.4.3
+ * @version 1.4.5
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -16,10 +16,12 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.4.0
+	 * @version 1.4.5
 	 * @since   1.0.0
+	 * @see     https://javascript-minifier.com/
 	 */
 	function __construct() {
+		$this->min_suffix = ( defined( 'WP_DEBUG' ) && true === WP_DEBUG ? '' : '.min' );
 		add_action( 'wp_enqueue_scripts',    array( $this, 'enqueue_frontend_scripts' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
 	}
@@ -27,13 +29,13 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_admin_scripts.
 	 *
-	 * @version 1.4.0
+	 * @version 1.4.5
 	 * @since   1.4.0
 	 */
 	function enqueue_admin_scripts() {
 		if ( isset( $_GET['page'], $_GET['tab'], $_GET['section'] ) && 'wc-settings' == $_GET['page'] && 'alg_wc_ccf' == $_GET['tab'] && 'field_' == substr( $_GET['section'], 0, 6 ) ) {
 			wp_enqueue_script( 'alg-wc-ccf-admin',
-				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-admin.js',
+				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-admin' . $this->min_suffix . '.js',
 				array( 'jquery' ),
 				ALG_WC_CCF_VERSION,
 				true
@@ -44,9 +46,9 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.4.3
+	 * @version 1.4.5
 	 * @since   1.0.0
-	 * @todo    [dev] (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` locally
+	 * @todo    [dev] (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` etc. locally
 	 */
 	function enqueue_frontend_scripts() {
 		if ( ! is_checkout() ) {
@@ -98,7 +100,7 @@ class Alg_WC_CCF_Scripts {
 		// Select2
 		if ( $do_load['select2'] ) {
 			wp_enqueue_script( 'alg-wc-ccf-select2',
-				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-select2.js',
+				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-select2' . $this->min_suffix . '.js',
 				array( 'jquery' ),
 				ALG_WC_CCF_VERSION,
 				true
@@ -124,7 +126,7 @@ class Alg_WC_CCF_Scripts {
 			// Datepicker script
 			if ( $do_load['datepicker'] ) {
 				wp_enqueue_script( 'alg-wc-ccf-datepicker',
-					alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-datepicker.js',
+					alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-datepicker' . $this->min_suffix . '.js',
 					array( 'jquery' ),
 					ALG_WC_CCF_VERSION,
 					true
@@ -147,7 +149,7 @@ class Alg_WC_CCF_Scripts {
 			// Weekpicker script
 			if ( $do_load['weekpicker'] ) {
 				wp_enqueue_script( 'alg-wc-ccf-weekpicker',
-					alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-weekpicker.js',
+					alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-weekpicker' . $this->min_suffix . '.js',
 					array( 'jquery' ),
 					ALG_WC_CCF_VERSION,
 					true
@@ -164,7 +166,7 @@ class Alg_WC_CCF_Scripts {
 				true
 			);
 			wp_enqueue_script( 'alg-wc-ccf-timepicker',
-				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-timepicker.js',
+				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-timepicker' . $this->min_suffix . '.js',
 				array( 'jquery' ),
 				ALG_WC_CCF_VERSION,
 				true
@@ -179,7 +181,7 @@ class Alg_WC_CCF_Scripts {
 		// Fees
 		if ( $do_load['fees'] ) {
 			wp_enqueue_script( 'alg-wc-ccf-fees',
-				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-fees.js',
+				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-fees' . $this->min_suffix . '.js',
 				array( 'jquery' ),
 				ALG_WC_CCF_VERSION,
 				true

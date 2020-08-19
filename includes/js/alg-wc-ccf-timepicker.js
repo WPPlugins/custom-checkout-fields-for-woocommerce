@@ -12,7 +12,6 @@ jQuery( document ).ready( function() {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    [next] minify
 	 */
 	jQuery( "input[display='time']" ).each( function() {
 		jQuery( this ).timepicker( {

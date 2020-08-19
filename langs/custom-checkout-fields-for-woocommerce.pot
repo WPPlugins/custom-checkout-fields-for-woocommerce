@@ -49,13 +49,13 @@ msgctxt "enhanced select"
 msgid "Searching&hellip;"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:482
+#: includes/class-alg-wc-ccf-frontend.php:483
 #: includes/settings/alg-wc-ccf-options.php:409
 #: includes/settings/alg-wc-ccf-options.php:490
 msgid "Yes"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:483
+#: includes/class-alg-wc-ccf-frontend.php:484
 #: includes/settings/alg-wc-ccf-options.php:496
 msgid "No"
 msgstr ""
@@ -595,6 +595,7 @@ msgid "Value for OFF"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:503
+#: includes/settings/alg-wc-ccf-options.php:653
 msgid "Datepicker/Weekpicker Type Options"
 msgstr ""
 
@@ -756,52 +757,73 @@ msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:607
 #: includes/settings/alg-wc-ccf-options.php:614
-#: includes/settings/alg-wc-ccf-options.php:621
+#: includes/settings/alg-wc-ccf-options.php:625
+#: includes/settings/alg-wc-ccf-options.php:632
+#: includes/settings/alg-wc-ccf-options.php:654
 msgid "Timepicker addon"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:614
-#: includes/settings/alg-wc-ccf-options.php:653
-msgid "Min time"
+#: includes/settings/alg-wc-ccf-options.php:619
+#: includes/settings/alg-wc-ccf-options.php:649
+#: includes/settings/alg-wc-ccf-options.php:654
+msgid "Time format"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:615
-#: includes/settings/alg-wc-ccf-options.php:622
-#: includes/settings/alg-wc-ccf-options.php:654
-#: includes/settings/alg-wc-ccf-options.php:661
+#, php-format
+msgid ""
+"Visit <a href=\"%s\" target=\"_blank\">timepicker addon options page</a> for "
+"valid time formats"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:617
+#: includes/settings/alg-wc-ccf-options.php:652
+#, php-format
+msgid ""
+"Please note that time formatting here differs from the formatting in \"%s\" "
+"option."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:618
+#: includes/settings/alg-wc-ccf-options.php:643
+msgid "Timepicker Type Options"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:625
+#: includes/settings/alg-wc-ccf-options.php:667
+msgid "Min time"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-options.php:626
+#: includes/settings/alg-wc-ccf-options.php:633
+#: includes/settings/alg-wc-ccf-options.php:668
+#: includes/settings/alg-wc-ccf-options.php:675
 #, php-format
 msgid "In %s format, e.g.: %s"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:621
-#: includes/settings/alg-wc-ccf-options.php:660
+#: includes/settings/alg-wc-ccf-options.php:632
+#: includes/settings/alg-wc-ccf-options.php:674
 msgid "Max time"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:632
-msgid "Timepicker Type Options"
-msgstr ""
-
-#: includes/settings/alg-wc-ccf-options.php:633
+#: includes/settings/alg-wc-ccf-options.php:644
 msgid "timepicker"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:638
-msgid "Time format"
-msgstr ""
-
-#: includes/settings/alg-wc-ccf-options.php:639
+#: includes/settings/alg-wc-ccf-options.php:650
 #, php-format
 msgid ""
 "Visit <a href=\"%s\" target=\"_blank\">timepicker options page</a> for valid "
 "time formats"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:646
+#: includes/settings/alg-wc-ccf-options.php:660
 msgid "Interval"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:647
+#: includes/settings/alg-wc-ccf-options.php:661
 msgid "minutes"
 msgstr ""
 

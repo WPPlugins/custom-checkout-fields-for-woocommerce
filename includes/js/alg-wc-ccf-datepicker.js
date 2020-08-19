@@ -1,7 +1,7 @@
 /**
  * alg-wc-ccf-datepicker.js
  *
- * @version 1.4.4
+ * @version 1.4.5
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -10,9 +10,9 @@ jQuery( document ).ready( function() {
 	/**
 	 * Datepicker.
 	 *
-	 * @version 1.4.4
+	 * @version 1.4.5
 	 * @since   1.0.0
-	 * @todo    [next] minify
+	 * @see     Timepicker addon: https://github.com/trentrichardson/jQuery-Timepicker-Addon
 	 * @todo    [next] timepicker addon: check JS notice: "Error parsing the date/time string: Missing number at position 0"
 	 * @todo    [maybe] hide weekends with CSS: https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid
 	 */
@@ -44,6 +44,7 @@ jQuery( document ).ready( function() {
 			if ( typeof maxtime !== typeof undefined ) {
 				atts['maxTime'] = maxtime;
 			}
+			atts['timeFormat'] = jQuery( this ).attr( "timeformat" );
 			jQuery( this ).datetimepicker( atts );
 		} else {
 			jQuery( this ).datepicker( atts );

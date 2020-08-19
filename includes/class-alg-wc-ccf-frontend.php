@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.4.4
+ * @version 1.4.5
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -144,7 +144,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.4.4
+	 * @version 1.4.5
 	 * @since   1.0.0
 	 * @todo    [next] code refactoring: do we really need to check for `array() != $excludedays` etc.
 	 * @todo    [dev] (maybe) (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
@@ -185,6 +185,7 @@ class Alg_WC_CCF_Frontend {
 					if ( '' != ( $maxtime = alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon_maxtime', $field_nr, '' ) ) ) {
 						$custom_attributes['maxtime']   = $maxtime;
 					}
+					$custom_attributes['timeformat']    = alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon_timeformat', $field_nr, 'HH:mm' );
 				}
 			} elseif ( 'timepicker' === $type ) {
 				$custom_attributes['display']           = 'time';

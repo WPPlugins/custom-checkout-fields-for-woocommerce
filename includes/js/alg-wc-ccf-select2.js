@@ -12,7 +12,6 @@ jQuery( document ).ready( function() {
 	 *
 	 * @version 1.4.1
 	 * @since   1.0.0
-	 * @todo    [dev] (next) minify (same to all js files)
 	 * @todo    [dev] (maybe) use `selectWoo` instead of `select2` (optionally)
 	 * @todo    [dev] (maybe) load full translation files (optionally)
 	 */

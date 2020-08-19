@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.4.4
+ * @version 1.4.5
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,11 +13,11 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.4.4
+	 * @version 1.4.5
 	 * @since   1.0.0
 	 * @todo    (maybe) standard HTML date/time picker(s)
 	 * @todo    [dev] Select2: Custom text: better descriptions
-	 * @todo    [dev] (next) store all in array, i.e. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1`
+	 * @todo    [next] store all in array, e.g. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1`
 	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
 	 * @todo    [feature] (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
 	 * @todo    [feature] `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
@@ -611,6 +611,17 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'default'  => 'no',
 			),
 			array(
+				'desc'     => __( 'Timepicker addon', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Time format', 'custom-checkout-fields-for-woocommerce' ) .
+					'<br>' . sprintf( __( 'Visit <a href="%s" target="_blank">timepicker addon options page</a> for valid time formats', 'custom-checkout-fields-for-woocommerce' ),
+						'https://trentrichardson.com/examples/timepicker/#tp-formatting' ),
+				'desc_tip' => sprintf( __( 'Please note that time formatting here differs from the formatting in "%s" option.', 'custom-checkout-fields-for-woocommerce' ),
+					__( 'Timepicker Type Options', 'custom-checkout-fields-for-woocommerce' ) . ' > ' .
+						__( 'Time format', 'custom-checkout-fields-for-woocommerce' ) ),
+				'id'       => 'type_datepicker_timepicker_addon_timeformat',
+				'type'     => 'text',
+				'default'  => 'HH:mm',
+			),
+			array(
 				'desc'     => __( 'Timepicker addon', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Min time', 'custom-checkout-fields-for-woocommerce' ),
 				'desc_tip' => sprintf( __( 'In %s format, e.g.: %s', 'custom-checkout-fields-for-woocommerce' ), 'HH:MM', '15:00' ),
 				'id'       => 'type_datepicker_timepicker_addon_mintime',
@@ -638,6 +649,9 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'title'    => __( 'Time format', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'     => sprintf( __( 'Visit <a href="%s" target="_blank">timepicker options page</a> for valid time formats', 'custom-checkout-fields-for-woocommerce' ),
 					'http://timepicker.co/options/' ),
+				'desc_tip' => sprintf( __( 'Please note that time formatting here differs from the formatting in "%s" option.', 'custom-checkout-fields-for-woocommerce' ),
+					__( 'Datepicker/Weekpicker Type Options', 'custom-checkout-fields-for-woocommerce' ) . ' > ' .
+						__( 'Timepicker addon', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Time format', 'custom-checkout-fields-for-woocommerce' ) ),
 				'id'       => 'type_timepicker_format',
 				'type'     => 'text',
 				'default'  => 'hh:mm p',
