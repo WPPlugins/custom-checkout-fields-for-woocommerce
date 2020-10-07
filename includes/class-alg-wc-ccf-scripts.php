@@ -18,7 +18,6 @@ class Alg_WC_CCF_Scripts {
 	 *
 	 * @version 1.4.5
 	 * @since   1.0.0
-	 * @see     https://javascript-minifier.com/
 	 */
 	function __construct() {
 		$this->min_suffix = ( defined( 'WP_DEBUG' ) && true === WP_DEBUG ? '' : '.min' );

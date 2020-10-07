@@ -13,7 +13,6 @@ jQuery( document ).ready( function() {
 	 * @version 1.4.5
 	 * @since   1.0.0
 	 * @see     Timepicker addon: https://github.com/trentrichardson/jQuery-Timepicker-Addon
-	 * @todo    [next] timepicker addon: check JS notice: "Error parsing the date/time string: Missing number at position 0"
 	 * @todo    [maybe] hide weekends with CSS: https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid
 	 */
 	jQuery( "input[display='date']" ).each( function() {
