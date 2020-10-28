@@ -56,7 +56,7 @@ class Alg_WC_CCF_Customer_Details {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    [dev] (maybe) remove this, as I'm not sure it's doing anything at all
+	 * @todo    [maybe] remove this, as I'm not sure it's doing anything at all
 	 */
 	function add_default_checkout_custom_fields( $default_value, $field_key ) {
 		if ( is_user_logged_in() ) {

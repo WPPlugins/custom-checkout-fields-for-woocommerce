@@ -53,7 +53,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.4.0
 	 * @since   1.4.0
-	 * @todo    [dev] (important) maybe rewrite `show` action part, e.g. see `woocommerce_get_country_locale_default` filter
+	 * @todo    [later] (important) maybe rewrite `show` action part, e.g. see `woocommerce_get_country_locale_default` filter
 	 */
 	function get_country_locale( $country_locale ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
@@ -85,7 +85,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.3.0
 	 * @since   1.2.0
-	 * @todo    [dev] check why `get_cart_contents_total()` returns wrong value (e.g. `100` -> `99.99`)
+	 * @todo    [later] check why `get_cart_contents_total()` returns wrong value (e.g. `100` -> `99.99`)
 	 * @todo    [feature] (maybe) percent fee: optionally add taxes to `$total` (i.e. `get_subtotal_tax()`, `get_cart_contents_tax()`, `get_shipping_tax()`)
 	 * @todo    [feature] (maybe) customizable `tax_class`
 	 */
@@ -147,7 +147,7 @@ class Alg_WC_CCF_Frontend {
 	 * @version 1.4.5
 	 * @since   1.0.0
 	 * @todo    [next] code refactoring: do we really need to check for `array() != $excludedays` etc.
-	 * @todo    [dev] (maybe) (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
+	 * @todo    [maybe] (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
 	 * @todo    [feature] default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
 	 * @todo    [feature] add option for "not pre-populate"
 	 * @todo    [feature] add `translate` shortcode (for WPML / Polylang)
@@ -463,7 +463,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    [dev] (maybe) `'woocommerce_form_field_' . 'number'` etc. instead of `'woocommerce_form_field_' . 'text'`
+	 * @todo    [maybe] `'woocommerce_form_field_' . 'number'` etc. instead of `'woocommerce_form_field_' . 'text'`
 	 */
 	function woocommerce_form_field_type_convert( $field, $key, $args, $value ) {
 		if ( isset( $args['custom_attributes']['display'] ) && in_array( $args['custom_attributes']['display'], array( 'number', 'color', 'search', 'url', 'range' ) ) ) {
@@ -490,7 +490,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.3.0
 	 * @since   1.0.0
-	 * @todo    [dev] (maybe) save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
+	 * @todo    [maybe] save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
 	 */
 	function update_custom_checkout_fields_order_meta( $order_id ) {
 		$fields_data = array();

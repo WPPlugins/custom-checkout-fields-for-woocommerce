@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.4.5
+ * @version 1.4.7
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -45,9 +45,9 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.4.5
+	 * @version 1.4.7
 	 * @since   1.0.0
-	 * @todo    [dev] (maybe) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` etc. locally
+	 * @todo    [maybe] store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` etc. locally
 	 */
 	function enqueue_frontend_scripts() {
 		if ( ! is_checkout() ) {
@@ -66,6 +66,7 @@ class Alg_WC_CCF_Scripts {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$field_type = alg_wc_ccf_get_field_option( 'type', $i, 'text' );
+				// Select / datepicker, weekpicker, timepicker
 				if ( 'select' === $field_type ) {
 					if ( 'yes' === alg_wc_ccf_get_field_option( 'type_select_select2', $i, 'no' ) ) {
 						$do_load['select2'] = true;
@@ -74,6 +75,7 @@ class Alg_WC_CCF_Scripts {
 							'field_id'           => alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i,
 							'minimumInputLength' => alg_wc_ccf_get_field_option( 'type_select_select2_min_input', $i, 0 ),
 							'maximumInputLength' => alg_wc_ccf_get_field_option( 'type_select_select2_max_input', $i, 0 ),
+							'is_tagging'         => ( 'yes' === alg_wc_ccf_get_field_option( 'type_select_select2_is_tagging', $i, 'no' ) ),
 							'is_i18n'            => $is_i18n,
 						);
 						if ( $is_i18n ) {

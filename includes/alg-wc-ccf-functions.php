@@ -65,7 +65,7 @@ if ( ! function_exists( 'alg_wc_ccf_get_product_terms' ) ) {
 	 * @since   1.0.0
 	 */
 	function alg_wc_ccf_get_product_terms( $taxonomy = 'product_cat' ) {
-		$product_terms = array();
+		$product_terms  = array();
 		$_product_terms = get_terms( $taxonomy, 'orderby=name&hide_empty=0' );
 		if ( ! empty( $_product_terms ) && ! is_wp_error( $_product_terms ) ){
 			foreach ( $_product_terms as $_product_term ) {
@@ -271,8 +271,8 @@ if ( ! function_exists( 'alg_wc_ccf_get_select2_i18n_options' ) ) {
 	 *
 	 * @version 1.4.1
 	 * @since   1.4.1
-	 * @todo    [dev] (maybe) `i18n_ajax_error` (JS: `errorLoading`)
-	 * @todo    [dev] (maybe) `i18n_selection_too_long_1`, `i18n_selection_too_long_n` (JS: `maximumSelected`) (for multi-select)
+	 * @todo    [maybe] `i18n_ajax_error` (JS: `errorLoading`)
+	 * @todo    [maybe] `i18n_selection_too_long_1`, `i18n_selection_too_long_n` (JS: `maximumSelected`) (for multi-select)
 	 */
 	function alg_wc_ccf_get_select2_i18n_options() {
 		return array(

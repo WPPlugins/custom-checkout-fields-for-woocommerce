@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.4.5
+ * @version 1.4.7
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,12 +13,15 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.4.5
+	 * @version 1.4.7
 	 * @since   1.0.0
-	 * @todo    (maybe) standard HTML date/time picker(s)
-	 * @todo    [dev] Select2: Custom text: better descriptions
-	 * @todo    [next] store all in array, e.g. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1`
-	 * @todo    [dev] (desc) `priority` - better description (i.e. list current (core) fields priorities)
+	 * @todo    [next] [!] store all in array, e.g. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1`
+	 * @todo    [next] type: `datalist` (https://www.w3schools.com/tags/tag_datalist.asp)
+	 * @todo    [next] editable `select` option with jquery (https://stackoverflow.com/questions/5650457/html-select-form-with-option-to-enter-custom-value) (i.e. instead of `is_tagging` in `select2` (https://select2.org/tagging))?
+	 * @todo    [next] Visibility Options - by value of another field?
+	 * @todo    [later] Select2: Custom text: better descriptions
+	 * @todo    [later] (desc) `priority` - better description (i.e. list current (core) fields priorities)
+	 * @todo    [maybe] standard HTML date/time picker(s)
 	 * @todo    [feature] (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
 	 * @todo    [feature] `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
 	 * @todo    [feature] (WC) `validate`
@@ -453,6 +456,13 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'default'  => 0,
 				'type'     => 'number',
 				'custom_attributes' => array( 'min' => 0 ),
+			),
+			array(
+				'desc'     => __( 'Select2: Text input by user', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'In addition to a prepopulated menu of options, Select2 can dynamically create new options from text input by the user in the search box.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_select_select2_is_tagging',
+				'default'  => 'no',
+				'type'     => 'checkbox',
 			),
 			array(
 				'desc'     => __( 'Select2: Custom text', 'custom-checkout-fields-for-woocommerce' ),

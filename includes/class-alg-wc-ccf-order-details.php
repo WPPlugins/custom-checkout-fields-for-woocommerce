@@ -156,7 +156,7 @@ class Alg_WC_CCF_Order_Details {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    [dev] (maybe) somehow use `$this->add_woocommerce_admin_fields()` instead of `$this->add_custom_fields_to_order_display()` (otherwise these fields are not editable)
+	 * @todo    [maybe] somehow use `$this->add_woocommerce_admin_fields()` instead of `$this->add_custom_fields_to_order_display()` (otherwise these fields are not editable)
 	 */
 	function add_custom_order_and_account_fields_to_admin_order_display( $order ) {
 		$templates = array(

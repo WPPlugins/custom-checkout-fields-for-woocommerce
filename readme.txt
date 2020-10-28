@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.5
-Stable tag: 1.4.6
+Stable tag: 1.4.7
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,6 +99,10 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.4.7 - 28/10/2020 =
+* Dev - Select/Radio Type Options - Select2 - "Text input by user" option added.
+* WC tested up to: 4.6.
 
 = 1.4.6 - 07/10/2020 =
 * Dev - Using another algorithm for JS minification now.

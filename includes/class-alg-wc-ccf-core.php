@@ -18,7 +18,7 @@ class Alg_WC_CCF_Core {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    [dev] (maybe) text domain: remove 'woocommerce' *everywhere*
+	 * @todo    [maybe] text domain: remove 'woocommerce' *everywhere*
 	 */
 	function __construct() {
 		if ( 'yes' === alg_wc_ccf_get_option( 'enabled', 'yes' ) ) {

@@ -1,7 +1,7 @@
 /**
  * alg-wc-ccf-select2.js
  *
- * @version 1.4.1
+ * @version 1.4.7
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -10,10 +10,10 @@ jQuery( document ).ready( function() {
 	/**
 	 * Select2.
 	 *
-	 * @version 1.4.1
+	 * @version 1.4.7
 	 * @since   1.0.0
-	 * @todo    [dev] (maybe) use `selectWoo` instead of `select2` (optionally)
-	 * @todo    [dev] (maybe) load full translation files (optionally)
+	 * @todo    [maybe] use `selectWoo` instead of `select2` (optionally)
+	 * @todo    [maybe] load full translation files (optionally)
 	 */
 	for ( var i = 0, len = alg_wc_ccf_select2.fields.length; i < len; i++ ) {
 		var alg_wc_ccf_select2_field = alg_wc_ccf_select2.fields[i];
@@ -21,6 +21,9 @@ jQuery( document ).ready( function() {
 			minimumInputLength: alg_wc_ccf_select2_field.minimumInputLength,
 			maximumInputLength: alg_wc_ccf_select2_field.maximumInputLength,
 		};
+		if ( alg_wc_ccf_select2_field.is_tagging ) {
+			atts.tags = true;
+		}
 		if ( alg_wc_ccf_select2_field.is_i18n ) {
 			atts.language = {
 					errorLoading: function() {

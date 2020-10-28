@@ -18,7 +18,7 @@ class Alg_WC_CCF_Compatibility {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
-	 * @todo    [dev] (test) "WooCommerce – Store Exporter" - test if it's still working
+	 * @todo    [later] (test) "WooCommerce – Store Exporter" - test if it's still working
 	 */
 	function __construct() {
 		// "WooCommerce – Store Exporter" plugin - https://wordpress.org/plugins/woocommerce-exporter/

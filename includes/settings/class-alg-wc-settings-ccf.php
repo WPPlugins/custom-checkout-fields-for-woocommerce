@@ -18,7 +18,7 @@ class Alg_WC_Settings_CCF extends WC_Settings_Page {
 	 *
 	 * @version 1.4.0
 	 * @since   1.0.0
-	 * @todo    [dev] `raw` values
+	 * @todo    [later] `raw` values
 	 */
 	function __construct() {
 		$this->id    = ALG_WC_CCF_ID;
