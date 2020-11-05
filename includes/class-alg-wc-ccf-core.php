@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Core Class
  *
- * @version 1.0.0
+ * @version 1.4.8
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -16,7 +16,7 @@ class Alg_WC_CCF_Core {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.0.0
+	 * @version 1.4.8
 	 * @since   1.0.0
 	 * @todo    [maybe] text domain: remove 'woocommerce' *everywhere*
 	 */
@@ -26,6 +26,7 @@ class Alg_WC_CCF_Core {
 			require_once( 'class-alg-wc-ccf-scripts.php' );
 			require_once( 'class-alg-wc-ccf-customer-details.php' );
 			require_once( 'class-alg-wc-ccf-order-details.php' );
+			require_once( 'class-alg-wc-ccf-shortcodes.php' );
 			require_once( 'class-alg-wc-ccf-compatibility.php' );
 		}
 	}

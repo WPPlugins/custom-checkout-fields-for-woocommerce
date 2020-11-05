@@ -3,7 +3,7 @@
 Plugin Name: Custom Checkout Fields for WooCommerce
 Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
 Description: Add custom fields to WooCommerce checkout page.
-Version: 1.4.7
+Version: 1.4.8
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: custom-checkout-fields-for-woocommerce
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 // Constants
 if ( ! defined( 'ALG_WC_CCF_VERSION' ) ) {
-	define( 'ALG_WC_CCF_VERSION', '1.4.7' );
+	define( 'ALG_WC_CCF_VERSION', '1.4.8' );
 }
 if ( ! defined( 'ALG_WC_CCF_ID' ) ) {
 	define( 'ALG_WC_CCF_ID',      'alg_wc_ccf' );
@@ -43,11 +43,21 @@ if ( ! function_exists( 'alg_wc_ccf_get_field_option' ) ) {
 	/**
 	 * alg_wc_ccf_get_field_option.
 	 *
-	 * @version 1.0.0
+	 * @version 1.4.8
 	 * @since   1.0.0
+	 * @todo    [maybe] add more fields to `do_shortcode()`, e.g. `type_select_options`, `type_select_select2_i18n_no_matches` etc.?
 	 */
 	function alg_wc_ccf_get_field_option( $option, $field_nr, $default = false ) {
-		return alg_wc_ccf_get_option( $option . '_' . $field_nr, $default );
+		$result = alg_wc_ccf_get_option( $option . '_' . $field_nr, $default );
+		return ( in_array( $option, array(
+				'label',
+				'placeholder',
+				'default',
+				'description',
+				'fee_title',
+				'type_checkbox_yes',
+				'type_checkbox_no',
+			) ) ? do_shortcode( $result ) : $result );
 	}
 }
 

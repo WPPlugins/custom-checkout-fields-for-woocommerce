@@ -146,11 +146,11 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.4.5
 	 * @since   1.0.0
+	 * @todo    [now] use `$field['placeholder']` instead of `alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' )`?
 	 * @todo    [next] code refactoring: do we really need to check for `array() != $excludedays` etc.
 	 * @todo    [maybe] (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
 	 * @todo    [feature] default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
 	 * @todo    [feature] add option for "not pre-populate"
-	 * @todo    [feature] add `translate` shortcode (for WPML / Polylang)
 	 * @todo    [feature] (maybe) select: multi-select
 	 */
 	function get_field( $field_nr ) {

@@ -1,8 +1,8 @@
-#: custom-checkout-fields-for-woocommerce.php:178
+#: custom-checkout-fields-for-woocommerce.php:188
 msgid "Settings"
 msgstr ""
 
-#: custom-checkout-fields-for-woocommerce.php:181
+#: custom-checkout-fields-for-woocommerce.php:191
 msgid "Go Pro"
 msgstr ""
 
