@@ -2,8 +2,8 @@
 Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
-Tested up to: 5.5
-Stable tag: 1.4.8
+Tested up to: 5.6
+Stable tag: 1.4.9
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,6 +99,11 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.4.9 - 16/12/2020 =
+* Dev - Frontend - Order meta - Checking if field `is_visible()` before adding it to order meta. This solves the issue with hidden (e.g. via "Visibility Options > Products") "checkbox" type fields.
+* Tested up to: 5.6.
+* WC tested up to: 4.8.
 
 = 1.4.8 - 05/11/2020 =
 * Dev - `[alg_wc_ccf_translate]` shortcode added (for WPML / Polylang).

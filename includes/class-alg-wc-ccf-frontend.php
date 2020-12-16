@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.4.5
+ * @version 1.4.9
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -488,7 +488,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * update_custom_checkout_fields_order_meta.
 	 *
-	 * @version 1.3.0
+	 * @version 1.4.9
 	 * @since   1.0.0
 	 * @todo    [maybe] save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
 	 */
@@ -499,7 +499,7 @@ class Alg_WC_CCF_Frontend {
 				$section     = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
 				$type        = alg_wc_ccf_get_field_option( 'type', $i, 'text' );
 				$option_name = $section . '_' . ALG_WC_CCF_KEY . '_' . $i;
-				if ( isset( $_POST[ $option_name ] ) || 'checkbox' === $type ) {
+				if ( isset( $_POST[ $option_name ] ) || ( 'checkbox' === $type && $this->is_visible( $i ) ) ) {
 					$value = ( 'checkbox' === $type ? $this->get_checkbox_display_value( isset( $_POST[ $option_name ] ), $i ) : wc_clean( $_POST[ $option_name ] ) );
 					$value_meta_key = '_' . $option_name;
 					update_post_meta( $order_id, $value_meta_key, $value );
