@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Functions
  *
- * @version 1.4.1
+ * @version 1.5.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -283,6 +283,26 @@ if ( ! function_exists( 'alg_wc_ccf_get_select2_i18n_options' ) ) {
 			'i18n_input_too_long_n'     => _x( 'Please delete %qty% characters', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
 			'i18n_load_more'            => _x( 'Loading more results&hellip;', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
 			'i18n_searching'            => _x( 'Searching&hellip;', 'enhanced select', 'custom-checkout-fields-for-woocommerce' ),
+		);
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_datepicker_timepicker_addon_i18n_options' ) ) {
+	/**
+	 * alg_wc_ccf_get_datepicker_timepicker_addon_i18n_options.
+	 *
+	 * @version 1.5.0
+	 * @since   1.5.0
+	 * @see     https://trentrichardson.com/examples/timepicker/#tp-options
+	 * @todo    [next] [!] add more options
+	 */
+	function alg_wc_ccf_get_datepicker_timepicker_addon_i18n_options() {
+		return array(
+			'i18n_current' => __( 'Now', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_close'   => __( 'Done', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_time'    => __( 'Time', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_hour'    => __( 'Hour', 'custom-checkout-fields-for-woocommerce' ),
+			'i18n_minute'  => __( 'Minute', 'custom-checkout-fields-for-woocommerce' ),
 		);
 	}
 }

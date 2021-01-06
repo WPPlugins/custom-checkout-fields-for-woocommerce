@@ -1,7 +1,7 @@
 /**
  * alg-wc-ccf-datepicker.js
  *
- * @version 1.4.5
+ * @version 1.5.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -10,9 +10,14 @@ jQuery( document ).ready( function() {
 	/**
 	 * Datepicker.
 	 *
-	 * @version 1.4.5
+	 * @version 1.5.0
 	 * @since   1.0.0
-	 * @see     Timepicker addon: https://github.com/trentrichardson/jQuery-Timepicker-Addon
+	 * @see     https://jqueryui.com/datepicker/
+	 * @see     https://api.jqueryui.com/datepicker/
+	 * @see     timepicker addon: https://github.com/trentrichardson/jQuery-Timepicker-Addon
+	 * @see     timepicker addon: https://trentrichardson.com/examples/timepicker/
+	 * @todo    [next] datepicker: localization
+	 * @todo    [next] timepicker addon: use `wp_localize_script()` instead of custom HTML attributes
 	 * @todo    [maybe] hide weekends with CSS: https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid
 	 */
 	jQuery( "input[display='date']" ).each( function() {
@@ -44,6 +49,26 @@ jQuery( document ).ready( function() {
 				atts['maxTime'] = maxtime;
 			}
 			atts['timeFormat'] = jQuery( this ).attr( "timeformat" );
+			var i18n_current = jQuery( this ).attr( "i18n_current" );
+			var i18n_close   = jQuery( this ).attr( "i18n_close" );
+			var i18n_time    = jQuery( this ).attr( "i18n_time" );
+			var i18n_hour    = jQuery( this ).attr( "i18n_hour" );
+			var i18n_minute  = jQuery( this ).attr( "i18n_minute" );
+			if ( typeof i18n_current !== typeof undefined ) {
+				atts['currentText'] = i18n_current;
+			}
+			if ( typeof i18n_close !== typeof undefined ) {
+				atts['closeText'] = i18n_close;
+			}
+			if ( typeof i18n_time !== typeof undefined ) {
+				atts['timeText'] = i18n_time;
+			}
+			if ( typeof i18n_hour !== typeof undefined ) {
+				atts['hourText'] = i18n_hour;
+			}
+			if ( typeof i18n_minute !== typeof undefined ) {
+				atts['minuteText'] = i18n_minute;
+			}
 			jQuery( this ).datetimepicker( atts );
 		} else {
 			jQuery( this ).datepicker( atts );

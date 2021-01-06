@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.6
-Stable tag: 1.4.9
+Stable tag: 1.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,6 +99,11 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.5.0 - 06/01/2020 =
+* Dev - Datepicker/Weekpicker Type Options - Datepicker: Timepicker addon - "Custom text" options added.
+* Developers - `alg_wc_ccf_get_field_option` filter added.
+* Dev - Localization - `load_plugin_textdomain` moved to the to `init` action.
 
 = 1.4.9 - 16/12/2020 =
 * Dev - Frontend - Order meta - Checking if field `is_visible()` before adding it to order meta. This solves the issue with hidden (e.g. via "Visibility Options > Products") "checkbox" type fields.

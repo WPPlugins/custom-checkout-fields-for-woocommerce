@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.4.7
+ * @version 1.5.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -13,22 +13,24 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.4.7
+	 * @version 1.5.0
 	 * @since   1.0.0
-	 * @todo    [next] [!] store all in array, e.g. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1`
+	 * @todo    [next] [!] add new "Localization" section?
+	 * @todo    [next] [!] restyle: e.g. select2: from desc to title?
+	 * @todo    [next] [!] store all in array, e.g. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1` || move from options to custom post types
 	 * @todo    [next] type: `datalist` (https://www.w3schools.com/tags/tag_datalist.asp)
 	 * @todo    [next] editable `select` option with jquery (https://stackoverflow.com/questions/5650457/html-select-form-with-option-to-enter-custom-value) (i.e. instead of `is_tagging` in `select2` (https://select2.org/tagging))?
 	 * @todo    [next] Visibility Options - by value of another field?
 	 * @todo    [later] Select2: Custom text: better descriptions
 	 * @todo    [later] (desc) `priority` - better description (i.e. list current (core) fields priorities)
 	 * @todo    [maybe] standard HTML date/time picker(s)
-	 * @todo    [feature] (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
-	 * @todo    [feature] `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
-	 * @todo    [feature] (WC) `validate`
-	 * @todo    [feature] Visibility Options - by payment gateways
-	 * @todo    [feature] Visibility Options - by shipping method
-	 * @todo    [feature] Visibility Options - by users (i.e. not user roles)
-	 * @todo    [feature] Visibility Options - ... to *hide*
+	 * @todo    [later] (feature) (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
+	 * @todo    [later] (feature) `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
+	 * @todo    [later] (feature) (WC) `validate`
+	 * @todo    [later] (feature) Visibility Options - by payment gateways
+	 * @todo    [later] (feature) Visibility Options - by shipping method
+	 * @todo    [later] (feature) Visibility Options - by users (i.e. not user roles)
+	 * @todo    [later] (feature) Visibility Options - ... to *hide*
 	 */
 	function alg_get_wc_ccf_options() {
 
@@ -645,6 +647,25 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'type'     => 'text',
 				'default'  => '',
 			),
+			array(
+				'desc'     => __( 'Timepicker addon', 'custom-checkout-fields-for-woocommerce' ) . ': ' . __( 'Custom text', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Custom text, e.g. translations.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'type_datepicker_timepicker_addon_is_i18n',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+		) );
+		foreach ( alg_wc_ccf_get_datepicker_timepicker_addon_i18n_options() as $i18n_key => $i18n_value ) {
+			$options = array_merge( $options, array(
+				array(
+					'id'       => "type_datepicker_timepicker_addon_{$i18n_key}",
+					'desc_tip' => str_replace( array( 'i18n_', '_' ), array( '', ' ' ), $i18n_key ),
+					'default'  => $i18n_value,
+					'type'     => 'text',
+				),
+			) );
+		}
+		$options = array_merge( $options, array(
 			array(
 				'type'     => 'sectionend',
 				'id'       => 'field_type_datepicker_options',

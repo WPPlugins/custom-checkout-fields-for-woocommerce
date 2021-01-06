@@ -3,12 +3,12 @@
 Plugin Name: Custom Checkout Fields for WooCommerce
 Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
 Description: Add custom fields to WooCommerce checkout page.
-Version: 1.4.9
+Version: 1.5.0
 Author: Algoritmika Ltd
 Author URI: https://algoritmika.com
 Text Domain: custom-checkout-fields-for-woocommerce
 Domain Path: /langs
-Copyright: © 2020 Algoritmika Ltd.
+Copyright: © 2021 Algoritmika Ltd.
 WC tested up to: 4.8
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 // Constants
 if ( ! defined( 'ALG_WC_CCF_VERSION' ) ) {
-	define( 'ALG_WC_CCF_VERSION', '1.4.9' );
+	define( 'ALG_WC_CCF_VERSION', '1.5.0' );
 }
 if ( ! defined( 'ALG_WC_CCF_ID' ) ) {
 	define( 'ALG_WC_CCF_ID',      'alg_wc_ccf' );
@@ -43,21 +43,25 @@ if ( ! function_exists( 'alg_wc_ccf_get_field_option' ) ) {
 	/**
 	 * alg_wc_ccf_get_field_option.
 	 *
-	 * @version 1.4.8
+	 * @version 1.5.0
 	 * @since   1.0.0
+	 * @todo    [next] move this to `alg-wc-ccf-functions.php` (and also `alg_wc_ccf_get_option()` function)
 	 * @todo    [maybe] add more fields to `do_shortcode()`, e.g. `type_select_options`, `type_select_select2_i18n_no_matches` etc.?
 	 */
-	function alg_wc_ccf_get_field_option( $option, $field_nr, $default = false ) {
+	function alg_wc_ccf_get_field_option( $option, $field_nr, $default = false, $context = '' ) {
 		$result = alg_wc_ccf_get_option( $option . '_' . $field_nr, $default );
-		return ( in_array( $option, array(
-				'label',
-				'placeholder',
-				'default',
-				'description',
-				'fee_title',
-				'type_checkbox_yes',
-				'type_checkbox_no',
-			) ) ? do_shortcode( $result ) : $result );
+		if ( in_array( $option, array(
+			'label',
+			'placeholder',
+			'default',
+			'description',
+			'fee_title',
+			'type_checkbox_yes',
+			'type_checkbox_no',
+		) ) ) {
+			$result = do_shortcode( $result );
+		}
+		return apply_filters( 'alg_wc_ccf_get_field_option', $result, $option, $field_nr, $default, $context );
 	}
 }
 
@@ -67,7 +71,7 @@ if ( ! class_exists( 'Alg_WC_CCF' ) ) :
  * Main Alg_WC_CCF Class
  *
  * @class   Alg_WC_CCF
- * @version 1.4.1
+ * @version 1.5.0
  * @since   1.0.0
  */
 final class Alg_WC_CCF {
@@ -98,10 +102,10 @@ final class Alg_WC_CCF {
 	/**
 	 * Alg_WC_CCF Constructor.
 	 *
-	 * @version 1.4.0
+	 * @version 1.5.0
 	 * @since   1.0.0
 	 * @access  public
-	 * @todo    [feature] settings reset (options and/or order meta)
+	 * @todo    [later] (feature) settings reset (options and/or order meta)
 	 */
 	function __construct() {
 
@@ -114,7 +118,7 @@ final class Alg_WC_CCF {
 		}
 
 		// Set up localisation
-		load_plugin_textdomain( 'custom-checkout-fields-for-woocommerce', false, dirname( plugin_basename( __FILE__ ) ) . '/langs/' );
+		add_action( 'init', array( $this, 'localize' ) );
 
 		// Pro
 		if ( 'custom-checkout-fields-for-woocommerce-pro.php' === basename( __FILE__ ) ) {
@@ -143,6 +147,16 @@ final class Alg_WC_CCF {
 				( is_multisite() && array_key_exists( $plugin, ( array ) get_site_option( 'active_sitewide_plugins', array() ) ) )
 			)
 		);
+	}
+
+	/**
+	 * localize.
+	 *
+	 * @version 1.5.0
+	 * @since   1.5.0
+	 */
+	function localize() {
+		load_plugin_textdomain( 'custom-checkout-fields-for-woocommerce', false, dirname( plugin_basename( __FILE__ ) ) . '/langs/' );
 	}
 
 	/**

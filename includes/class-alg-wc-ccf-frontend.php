@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.4.9
+ * @version 1.5.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -86,8 +86,8 @@ class Alg_WC_CCF_Frontend {
 	 * @version 1.3.0
 	 * @since   1.2.0
 	 * @todo    [later] check why `get_cart_contents_total()` returns wrong value (e.g. `100` -> `99.99`)
-	 * @todo    [feature] (maybe) percent fee: optionally add taxes to `$total` (i.e. `get_subtotal_tax()`, `get_cart_contents_tax()`, `get_shipping_tax()`)
-	 * @todo    [feature] (maybe) customizable `tax_class`
+	 * @todo    [maybe] (feature) percent fee: optionally add taxes to `$total` (i.e. `get_subtotal_tax()`, `get_cart_contents_tax()`, `get_shipping_tax()`)
+	 * @todo    [maybe] (feature) customizable `tax_class`
 	 */
 	function add_fees( $cart ) {
 		$fees_to_add = array();
@@ -144,14 +144,14 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.4.5
+	 * @version 1.5.0
 	 * @since   1.0.0
-	 * @todo    [now] use `$field['placeholder']` instead of `alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' )`?
+	 * @todo    [next] use `$field['placeholder']` instead of `alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' )`?
 	 * @todo    [next] code refactoring: do we really need to check for `array() != $excludedays` etc.
 	 * @todo    [maybe] (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
-	 * @todo    [feature] default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
-	 * @todo    [feature] add option for "not pre-populate"
-	 * @todo    [feature] (maybe) select: multi-select
+	 * @todo    [later] (feature) default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
+	 * @todo    [later] (feature) add option for "not pre-populate"
+	 * @todo    [maybe] (feature) select: multi-select
 	 */
 	function get_field( $field_nr ) {
 		$type = alg_wc_ccf_get_field_option( 'type', $field_nr, 'text' );
@@ -186,6 +186,11 @@ class Alg_WC_CCF_Frontend {
 						$custom_attributes['maxtime']   = $maxtime;
 					}
 					$custom_attributes['timeformat']    = alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon_timeformat', $field_nr, 'HH:mm' );
+					if ( 'yes' === alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon_is_i18n', $field_nr, 'no' ) ) {
+						foreach ( alg_wc_ccf_get_datepicker_timepicker_addon_i18n_options() as $i18n_key => $i18n_value ) {
+							$custom_attributes[ $i18n_key ] = alg_wc_ccf_get_field_option( "type_datepicker_timepicker_addon_{$i18n_key}", $field_nr, $i18n_value );
+						}
+					}
 				}
 			} elseif ( 'timepicker' === $type ) {
 				$custom_attributes['display']           = 'time';
@@ -488,8 +493,9 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * update_custom_checkout_fields_order_meta.
 	 *
-	 * @version 1.4.9
+	 * @version 1.5.0
 	 * @since   1.0.0
+	 * @todo    [maybe] customizable `$value_meta_key`?
 	 * @todo    [maybe] save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
 	 */
 	function update_custom_checkout_fields_order_meta( $order_id ) {
@@ -507,7 +513,7 @@ class Alg_WC_CCF_Frontend {
 						'section'              => $section,
 						'type'                 => $type,
 						'label'                => alg_wc_ccf_get_field_option( 'label', $i, '' ),
-						'type_select_options'  => alg_wc_ccf_get_field_option( 'type_select_options', $i, '' ),
+						'type_select_options'  => alg_wc_ccf_get_field_option( 'type_select_options', $i, '', 'update_order_meta' ),
 						'type_checkbox_no'     => $this->get_checkbox_display_value( false, $i ),
 						'type_checkbox_yes'    => $this->get_checkbox_display_value( true,  $i ),
 						'_key'                 => ALG_WC_CCF_KEY,

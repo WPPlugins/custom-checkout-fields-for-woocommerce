@@ -40,7 +40,7 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 	 *
 	 * @version 1.3.0
 	 * @since   1.0.0
-	 * @todo    [feature] add optional different fields settings view (i.e. by option types, instead of by fields)
+	 * @todo    [later] (feature) add optional different fields settings view (i.e. by option types, instead of by fields)
 	 */
 	function get_settings() {
 		$settings = array(

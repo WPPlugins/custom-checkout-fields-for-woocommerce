@@ -106,8 +106,7 @@ class Alg_WC_CCF_Scripts {
 				ALG_WC_CCF_VERSION,
 				true
 			);
-			wp_localize_script(
-				'alg-wc-ccf-select2',
+			wp_localize_script( 'alg-wc-ccf-select2',
 				'alg_wc_ccf_select2',
 				array(
 					'fields' => $select2_fields,
