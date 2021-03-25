@@ -2,8 +2,9 @@
 /**
  * Custom Checkout Fields for WooCommerce - General Section Settings
  *
- * @version 1.3.0
+ * @version 1.5.1
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
@@ -26,20 +27,22 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 	}
 
 	/**
-	 * message_replaced_values.
+	 * placeholders_desc.
 	 *
-	 * @version 1.1.0
+	 * @version 1.5.1
 	 * @since   1.0.0
 	 */
-	function message_replaced_values( $values ) {
+	function placeholders_desc( $values ) {
 		return sprintf( __( 'Placeholders: %s', 'custom-checkout-fields-for-woocommerce' ), '<code>' . implode( '</code>, <code>', $values ) . '</code>' );
 	}
 
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.3.0
+	 * @version 1.5.1
 	 * @since   1.0.0
+	 *
+	 * @todo    [next] (desc) `total_number`: better title?
 	 * @todo    [later] (feature) add optional different fields settings view (i.e. by option types, instead of by fields)
 	 */
 	function get_settings() {
@@ -52,23 +55,20 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 			array(
 				'title'    => __( 'Custom Checkout Fields', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'     => '<strong>' . __( 'Enable plugin', 'custom-checkout-fields-for-woocommerce' ) . '</strong>',
-				'desc_tip' => __( 'WooCommerce Custom Checkout Fields.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'enabled',
 				'default'  => 'yes',
 				'type'     => 'checkbox',
 			),
 			array(
 				'title'    => __( 'Custom fields number', 'custom-checkout-fields-for-woocommerce' ),
-				'desc_tip' => __( 'Click "Save changes" after you set this number - new settings subsections will be added for each field.',
-					'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( __( 'Click "%s" after you set this number - new settings sections will be displayed for each field.', 'custom-checkout-fields-for-woocommerce' ),
+						'<strong>' . __( 'Save changes', 'custom-checkout-fields-for-woocommerce' ) . '</strong>' ) .
+					apply_filters( 'alg_wc_ccf_settings', '<br>' . sprintf( 'You will need %s plugin to add more than one custom field.',
+						'<a target="_blank" href="https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/">' . 'Custom Checkout Fields for WooCommerce Pro' . '</a>' ) ),
 				'id'       => 'total_number',
 				'default'  => 1,
 				'type'     => 'number',
-				'desc'     => apply_filters( 'alg_wc_ccf_settings', '<br>' . sprintf( 'You will need %s plugin to add more than one custom field.',
-					'<a target="_blank" href="https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/">' . 'Custom Checkout Fields for WooCommerce Pro' . '</a>' ),
-					'button' ),
-				'custom_attributes' => apply_filters( 'alg_wc_ccf_settings', array( 'min' => '1', 'max' => '1' ), 'atts' ),
-				'css'      => 'width:100px;',
+				'custom_attributes' => apply_filters( 'alg_wc_ccf_settings', array( 'readonly' => 'readonly' ), 'atts' ),
 			),
 			array(
 				'type'     => 'sectionend',
@@ -100,7 +100,7 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 				'type'     => 'textarea',
 			),
 			array(
-				'desc'     => __( 'Each field', 'custom-checkout-fields-for-woocommerce' ) . '. ' . $this->message_replaced_values( array( '%label%', '%value%' ) ),
+				'desc'     => __( 'Each field', 'custom-checkout-fields-for-woocommerce' ) . '. ' . $this->placeholders_desc( array( '%label%', '%value%' ) ),
 				'id'       => 'emails_template_field',
 				'default'  => '<p><strong>%label%:</strong> %value%</p>',
 				'type'     => 'textarea',
@@ -125,7 +125,7 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 				'type'     => 'textarea',
 			),
 			array(
-				'desc'     => __( 'Each field', 'custom-checkout-fields-for-woocommerce' ) . '. ' . $this->message_replaced_values( array( '%label%', '%value%' ) ),
+				'desc'     => __( 'Each field', 'custom-checkout-fields-for-woocommerce' ) . '. ' . $this->placeholders_desc( array( '%label%', '%value%' ) ),
 				'id'       => 'order_received_template_field',
 				'default'  => '<p><strong>%label%:</strong> %value%</p>',
 				'type'     => 'textarea',

@@ -2,8 +2,8 @@
 Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
-Tested up to: 5.6
-Stable tag: 1.5.0
+Tested up to: 5.7
+Stable tag: 1.5.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -100,7 +100,13 @@ Add custom fields to WooCommerce checkout page.
 
 == Changelog ==
 
-= 1.5.0 - 06/01/2020 =
+= 1.5.1 - 25/03/2021 =
+* Dev - "Prepopulate default value" option added.
+* Dev - Admin settings restyled; descriptions updated; "Customer meta fields" option renamed to "User profile".
+* WC tested up to: 5.1.
+* Tested up to: 5.7.
+
+= 1.5.0 - 06/01/2021 =
 * Dev - Datepicker/Weekpicker Type Options - Datepicker: Timepicker addon - "Custom text" options added.
 * Developers - `alg_wc_ccf_get_field_option` filter added.
 * Dev - Localization - `load_plugin_textdomain` moved to the to `init` action.

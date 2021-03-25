@@ -4,6 +4,7 @@
  *
  * @version 1.5.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
@@ -18,6 +19,10 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.4.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [next] (dev) PHP validation? e.g. "min/max date" for datepicker?
+	 * @todo    [next] (feature) visibility based on other field / affect other field's visibility (including standard WC fields)
+	 * @todo    [next] (feature) add fields to "My Account"
 	 */
 	function __construct() {
 		add_filter( 'woocommerce_checkout_fields',                array( $this, 'add_custom_checkout_fields' ), PHP_INT_MAX );
@@ -53,6 +58,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.4.0
 	 * @since   1.4.0
+	 *
 	 * @todo    [later] (important) maybe rewrite `show` action part, e.g. see `woocommerce_get_country_locale_default` filter
 	 */
 	function get_country_locale( $country_locale ) {
@@ -85,6 +91,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.3.0
 	 * @since   1.2.0
+	 *
 	 * @todo    [later] check why `get_cart_contents_total()` returns wrong value (e.g. `100` -> `99.99`)
 	 * @todo    [maybe] (feature) percent fee: optionally add taxes to `$total` (i.e. `get_subtotal_tax()`, `get_cart_contents_tax()`, `get_shipping_tax()`)
 	 * @todo    [maybe] (feature) customizable `tax_class`
@@ -146,6 +153,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.5.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [next] use `$field['placeholder']` instead of `alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' )`?
 	 * @todo    [next] code refactoring: do we really need to check for `array() != $excludedays` etc.
 	 * @todo    [maybe] (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
@@ -468,6 +476,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [maybe] `'woocommerce_form_field_' . 'number'` etc. instead of `'woocommerce_form_field_' . 'text'`
 	 */
 	function woocommerce_form_field_type_convert( $field, $key, $args, $value ) {
@@ -495,6 +504,7 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.5.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [maybe] customizable `$value_meta_key`?
 	 * @todo    [maybe] save all options instead, i.e. `$field_data = alg_get_field_data( $i );`
 	 */

@@ -2,8 +2,9 @@
 /**
  * Custom Checkout Fields for WooCommerce - Customer Details Class
  *
- * @version 1.3.0
+ * @version 1.5.1
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
@@ -54,18 +55,21 @@ class Alg_WC_CCF_Customer_Details {
 	/**
 	 * add_default_checkout_custom_fields.
 	 *
-	 * @version 1.0.0
+	 * @version 1.5.1
 	 * @since   1.0.0
-	 * @todo    [maybe] remove this, as I'm not sure it's doing anything at all
 	 */
-	function add_default_checkout_custom_fields( $default_value, $field_key ) {
-		if ( is_user_logged_in() ) {
-			$current_user = wp_get_current_user();
-			if ( $meta = get_user_meta( $current_user->ID, $field_key, true ) ) {
-				return $meta;
-			}
+	function add_default_checkout_custom_fields( $default, $field_key ) {
+		// Maybe disable prepopulation
+		$i = explode( '_', $field_key );
+		$i = $i[ count( $i ) - 1 ];
+		if ( 'no' === alg_wc_ccf_get_field_option( 'default_prepopulate', $i, 'yes' ) ) {
+			return null;
 		}
-		return $default_value;
+		// If the value is empty, try to get it from user meta
+		if ( null === $default && is_user_logged_in() && ( $user = wp_get_current_user() ) && ( $meta = get_user_meta( $user->ID, $field_key, true ) ) ) {
+			return $meta;
+		}
+		return $default;
 	}
 
 }

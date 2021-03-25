@@ -2,8 +2,9 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.5.0
+ * @version 1.5.1
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
@@ -13,8 +14,11 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.5.0
+	 * @version 1.5.1
 	 * @since   1.0.0
+	 *
+	 * @todo    [next] (desc) `default_prepopulate`: better title and desc
+	 * @todo    [maybe] (desc) `customer_meta_fields`: better desc?
 	 * @todo    [next] [!] add new "Localization" section?
 	 * @todo    [next] [!] restyle: e.g. select2: from desc to title?
 	 * @todo    [next] [!] store all in array, e.g. `alg_wc_ccf_1[type]` instead of `alg_wc_ccf_type_1` || move from options to custom post types
@@ -103,6 +107,14 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'default'  => '',
 			),
 			array(
+				'title'    => __( 'Prepopulate default value', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'For logged in customers, pull data from their account.', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Enable', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'default_prepopulate',
+				'type'     => 'checkbox',
+				'default'  => 'yes',
+			),
+			array(
 				'title'    => __( 'Description', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'description',
 				'type'     => 'text',
@@ -116,8 +128,9 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'type'     => 'checkbox',
 			),
 			array(
-				'title'    => __( 'Customer meta fields', 'custom-checkout-fields-for-woocommerce' ),
+				'title'    => __( 'User profile', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'     => __( 'Add', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Adds the field to user profile pages.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'customer_meta_fields',
 				'default'  => 'yes',
 				'type'     => 'checkbox',
