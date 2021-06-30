@@ -3,6 +3,7 @@
  *
  * @version 1.5.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
@@ -12,10 +13,12 @@ jQuery( document ).ready( function() {
 	 *
 	 * @version 1.5.0
 	 * @since   1.0.0
+	 *
 	 * @see     https://jqueryui.com/datepicker/
 	 * @see     https://api.jqueryui.com/datepicker/
 	 * @see     timepicker addon: https://github.com/trentrichardson/jQuery-Timepicker-Addon
 	 * @see     timepicker addon: https://trentrichardson.com/examples/timepicker/
+	 *
 	 * @todo    [next] datepicker: localization
 	 * @todo    [next] timepicker addon: use `wp_localize_script()` instead of custom HTML attributes
 	 * @todo    [maybe] hide weekends with CSS: https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid

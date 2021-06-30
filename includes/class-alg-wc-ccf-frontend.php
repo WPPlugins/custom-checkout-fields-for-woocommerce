@@ -2,13 +2,13 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.5.0
+ * @version 1.6.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Alg_WC_CCF_Frontend' ) ) :
 
@@ -38,6 +38,8 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.4.0
 	 * @since   1.4.0
+	 *
+	 * @todo    [next] [!] (dev) `duplicate`: country locale
 	 */
 	function country_locale_field_selectors( $locale_fields ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
@@ -59,6 +61,7 @@ class Alg_WC_CCF_Frontend {
 	 * @version 1.4.0
 	 * @since   1.4.0
 	 *
+	 * @todo    [next] [!] (dev) `duplicate`: country locale
 	 * @todo    [later] (important) maybe rewrite `show` action part, e.g. see `woocommerce_get_country_locale_default` filter
 	 */
 	function get_country_locale( $country_locale ) {
@@ -89,7 +92,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * add_fees.
 	 *
-	 * @version 1.3.0
+	 * @version 1.6.0
 	 * @since   1.2.0
 	 *
 	 * @todo    [later] check why `get_cart_contents_total()` returns wrong value (e.g. `100` -> `99.99`)
@@ -103,40 +106,47 @@ class Alg_WC_CCF_Frontend {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$fee_value = alg_wc_ccf_get_field_option( 'fee_value', $i, 0 );
 				if ( 0 != $fee_value ) {
-					$field_id = alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i;
-					// Post data
-					if ( isset( $post_data ) || isset( $_REQUEST['post_data'] ) ) {
-						if ( ! isset( $post_data ) ) {
-							$post_data = array();
-							parse_str( $_REQUEST['post_data'], $post_data );
+					$do_add = false;
+					foreach ( $this->get_field_data( $i ) as $key => $data ) {
+						$field_id = alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . $key;
+						// Post data
+						if ( isset( $post_data ) || isset( $_REQUEST['post_data'] ) ) {
+							if ( ! isset( $post_data ) ) {
+								$post_data = array();
+								parse_str( $_REQUEST['post_data'], $post_data );
+							}
+							if ( ! empty( $post_data[ $field_id ] ) ) {
+								$do_add = true;
+								break;
+							}
+						} elseif ( ! empty( $_REQUEST[ $field_id ] ) ) {
+							$do_add = true;
+							break;
 						}
-						if ( empty( $post_data[ $field_id ] ) ) {
-							continue;
-						}
-					} elseif ( empty( $_REQUEST[ $field_id ] ) ) {
-						continue;
 					}
-					// Gathering data
-					$fee_type    = alg_wc_ccf_get_field_option( 'fee_type',    $i, 'fixed' );
-					$fee_title   = alg_wc_ccf_get_field_option( 'fee_title',   $i, '' );
-					$fee_taxable = alg_wc_ccf_get_field_option( 'fee_taxable', $i, 'yes' );
-					if ( 'percent' === $fee_type ) {
-						// Getting cart total
-						$total = ( 'subtotal' === alg_wc_ccf_get_field_option( 'fee_percent_total', $i, 'cart_contents_total' ) ?
-							$cart->get_subtotal() : $cart->get_cart_contents_total() );
-						if ( 'yes' === alg_wc_ccf_get_field_option( 'fee_percent_shipping', $i, 'no' ) ) {
-							$total += $cart->get_shipping_total();
+					if ( $do_add ) {
+						// Gathering data
+						$fee_type    = alg_wc_ccf_get_field_option( 'fee_type',    $i, 'fixed' );
+						$fee_title   = alg_wc_ccf_get_field_option( 'fee_title',   $i, '' );
+						$fee_taxable = alg_wc_ccf_get_field_option( 'fee_taxable', $i, 'yes' );
+						if ( 'percent' === $fee_type ) {
+							// Getting cart total
+							$total = ( 'subtotal' === alg_wc_ccf_get_field_option( 'fee_percent_total', $i, 'cart_contents_total' ) ?
+								$cart->get_subtotal() : $cart->get_cart_contents_total() );
+							if ( 'yes' === alg_wc_ccf_get_field_option( 'fee_percent_shipping', $i, 'no' ) ) {
+								$total += $cart->get_shipping_total();
+							}
+							// Calculating final fee amount
+							$fee_value = $total * $fee_value / 100;
 						}
-						// Calculating final fee amount
-						$fee_value = $total * $fee_value / 100;
+						// Adding fee
+						$fees_to_add[] = array(
+							'name'      => $fee_title,
+							'amount'    => $fee_value,
+							'taxable'   => ( isset( $taxable ) ? ( 'yes' === $taxable ) : true ),
+							'tax_class' => 'standard',
+						);
 					}
-					// Adding fee
-					$fees_to_add[] = array(
-						'name'      => $fee_title,
-						'amount'    => $fee_value,
-						'taxable'   => ( isset( $taxable ) ? ( 'yes' === $taxable ) : true ),
-						'tax_class' => 'standard',
-					);
 				}
 			}
 		}
@@ -151,9 +161,11 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.5.0
+	 * @version 1.6.0
 	 * @since   1.0.0
 	 *
+	 * @todo    [next] (dev) `duplicate`: do not display item number in `label_suffix` if there is only one item?
+	 * @todo    [next] (dev) recheck zero priority + duplicate
 	 * @todo    [next] use `$field['placeholder']` instead of `alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' )`?
 	 * @todo    [next] code refactoring: do we really need to check for `array() != $excludedays` etc.
 	 * @todo    [maybe] (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
@@ -161,7 +173,7 @@ class Alg_WC_CCF_Frontend {
 	 * @todo    [later] (feature) add option for "not pre-populate"
 	 * @todo    [maybe] (feature) select: multi-select
 	 */
-	function get_field( $field_nr ) {
+	function get_field( $field_nr, $data = false ) {
 		$type = alg_wc_ccf_get_field_option( 'type', $field_nr, 'text' );
 		$custom_attributes = array();
 		if ( in_array( $type, array( 'datepicker', 'weekpicker', 'timepicker', 'number', 'color', 'search', 'url', 'range' ) ) ) {
@@ -220,19 +232,21 @@ class Alg_WC_CCF_Frontend {
 		if ( '' !== ( $step = alg_wc_ccf_get_field_option( 'step', $field_nr, '' ) ) ) {
 			$custom_attributes['step'] = $step;
 		}
+		$is_fee = ( 0 != alg_wc_ccf_get_field_option( 'fee_value', $field_nr, 0 ) );
 		$field = array(
 			'type'              => $type,
-			'label'             => alg_wc_ccf_get_field_option( 'label', $field_nr, '' ),
+			'label'             => alg_wc_ccf_get_field_option( 'label', $field_nr, '' ) .
+				( ! empty( $data['label_suffix'] ) ? alg_wc_ccf_get_option( 'duplicate_label_glue', ': ' ) . $data['label_suffix'] : '' ),
 			'placeholder'       => alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' ),
 			'required'          => ( 'yes' === alg_wc_ccf_get_field_option( 'required', $field_nr, 'no' ) ),
 			'custom_attributes' => $custom_attributes,
 			'class'             => array( alg_wc_ccf_get_field_option( 'class', $field_nr, 'form-row-wide' ) ),
 			'default'           => alg_wc_ccf_get_field_option( 'default', $field_nr, '' ),
 			'description'       => alg_wc_ccf_get_field_option( 'description', $field_nr, '' ),
-			'priority'          => alg_wc_ccf_get_field_option( 'priority', $field_nr, 0 ),
+			'priority'          => alg_wc_ccf_get_field_option( 'priority', $field_nr, 200 ) + ( ! empty( $data['_priority'] ) ? $data['_priority'] : 0 ),
 			'maxlength'         => alg_wc_ccf_get_field_option( 'maxlength', $field_nr, 0 ),
 			'label_class'       => alg_wc_ccf_get_field_option( 'label_class', $field_nr, '' ),
-			'input_class'       => array( alg_wc_ccf_get_field_option( 'input_class', $field_nr, '' ) ),
+			'input_class'       => array( alg_wc_ccf_get_field_option( 'input_class', $field_nr, '' ), ( $is_fee ? 'alg_wc_ccf_fee' : '' ) ),
 			'autofocus'         => ( 'yes' === alg_wc_ccf_get_field_option( 'autofocus', $field_nr, 'no' ) ),
 			'autocomplete'      => alg_wc_ccf_get_field_option( 'autocomplete', $field_nr, 'no' ),
 		);
@@ -250,10 +264,56 @@ class Alg_WC_CCF_Frontend {
 	}
 
 	/**
+	 * get_field_data.
+	 *
+	 * @version 1.6.0
+	 * @since   1.6.0
+	 *
+	 * @todo    [next] (dev) redo into `get_fields()`?
+	 * @todo    [next] (dev) `duplicate`: maybe use `product_nr` and `product_item_nr` instead of `cart_item_key`?
+	 */
+	function get_field_data( $i ) {
+		$data      = array();
+		$duplicate = alg_wc_ccf_get_field_option( 'duplicate', $i, 'no' );
+		$key       = ALG_WC_CCF_KEY . '_' . $i;
+		if ( 'no' === $duplicate ) {
+			$data[ $key ] = array( 'key_suffix' => false, 'label_suffix' => false );
+		} else {
+			foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item_values ) {
+				$product_name = $cart_item_values['data']->get_name();
+				if ( 'each_product' === $duplicate ) {
+					$data[ $key . '_' . $cart_item_key ] = array(
+						'key_suffix'   => $cart_item_key,
+						'label_suffix' => str_replace(
+							'%product_title%',
+							$product_name,
+							alg_wc_ccf_get_option( 'duplicate_label_template_each_product', '%product_title%' )
+						),
+					);
+				} elseif ( 'each_product_item' === $duplicate ) {
+					for ( $m = 1; $m <= $cart_item_values['quantity']; $m++ ) {
+						$data[ $key . '_' . $cart_item_key . '_' . $m ] = array(
+							'key_suffix'   => $cart_item_key . '_' . $m,
+							'label_suffix' => str_replace(
+								array( '%product_title%', '%item_nr%' ),
+								array( $product_name, $m ),
+								alg_wc_ccf_get_option( 'duplicate_label_template_each_product_item', '%product_title% (%item_nr%)' )
+							),
+						);
+					}
+				}
+			}
+		}
+		return $data;
+	}
+
+	/**
 	 * add_custom_checkout_fields.
 	 *
-	 * @version 1.4.1
+	 * @version 1.6.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [next] (dev) `duplicate`: recheck if `priority` can be decimal?
 	 */
 	function add_custom_checkout_fields( $fields ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
@@ -261,8 +321,13 @@ class Alg_WC_CCF_Frontend {
 				if ( ! $this->is_visible( $i ) ) {
 					continue;
 				}
-				$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
-				$fields[ $section ][ $section . '_' . ALG_WC_CCF_KEY . '_' . $i ] = $this->get_field( $i );
+				$section  = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
+				$priority = 0;
+				foreach ( $this->get_field_data( $i ) as $key => $data ) {
+					$data['_priority'] = $priority;
+					$priority += 0.0001;
+					$fields[ $section ][ $section . '_' . $key ] = $this->get_field( $i, $data );
+				}
 			}
 		}
 		if ( 'yes' === alg_wc_ccf_get_option( 'force_sort_by_priority', 'no' ) ) {
@@ -384,8 +449,11 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * is_visible.
 	 *
-	 * @version 1.2.1
+	 * @version 1.6.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [maybe] (dev) `alg_wc_ccf_field_visible`: rename to `alg_wc_custom_checkout_fields_field_visible`?
+	 * @todo    [next] (dev) move this to `Alg_WC_CCF_Frontend_Visibility` class?
 	 */
 	function is_visible( $i ) {
 		if ( apply_filters( 'alg_wc_custom_checkout_fields_always_visible_on_empty_cart', false ) && WC()->cart->is_empty() ) {
@@ -468,7 +536,7 @@ class Alg_WC_CCF_Frontend {
 			}
 		}
 		// All passed
-		return true;
+		return apply_filters( 'alg_wc_ccf_field_visible', true, $i, $this );
 	}
 
 	/**
@@ -502,7 +570,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * update_custom_checkout_fields_order_meta.
 	 *
-	 * @version 1.5.0
+	 * @version 1.6.0
 	 * @since   1.0.0
 	 *
 	 * @todo    [maybe] customizable `$value_meta_key`?
@@ -514,25 +582,29 @@ class Alg_WC_CCF_Frontend {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$section     = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
 				$type        = alg_wc_ccf_get_field_option( 'type', $i, 'text' );
-				$option_name = $section . '_' . ALG_WC_CCF_KEY . '_' . $i;
-				if ( isset( $_POST[ $option_name ] ) || ( 'checkbox' === $type && $this->is_visible( $i ) ) ) {
-					$value = ( 'checkbox' === $type ? $this->get_checkbox_display_value( isset( $_POST[ $option_name ] ), $i ) : wc_clean( $_POST[ $option_name ] ) );
-					$value_meta_key = '_' . $option_name;
-					update_post_meta( $order_id, $value_meta_key, $value );
-					$field_data = array(
-						'section'              => $section,
-						'type'                 => $type,
-						'label'                => alg_wc_ccf_get_field_option( 'label', $i, '' ),
-						'type_select_options'  => alg_wc_ccf_get_field_option( 'type_select_options', $i, '', 'update_order_meta' ),
-						'type_checkbox_no'     => $this->get_checkbox_display_value( false, $i ),
-						'type_checkbox_yes'    => $this->get_checkbox_display_value( true,  $i ),
-						'_key'                 => ALG_WC_CCF_KEY,
-						'_value_meta_key'      => $value_meta_key,
-						'_field_nr'            => $i,
-						'_value'               => $value,
-						'_version'             => ALG_WC_CCF_VERSION,
-					);
-					$fields_data[] = $field_data;
+				foreach ( $this->get_field_data( $i ) as $key => $data ) {
+					$option_name = $section . '_' . $key;
+					if ( isset( $_POST[ $option_name ] ) || ( 'checkbox' === $type && $this->is_visible( $i ) ) ) {
+						$value = ( 'checkbox' === $type ? $this->get_checkbox_display_value( isset( $_POST[ $option_name ] ), $i ) : wc_clean( $_POST[ $option_name ] ) );
+						$value_meta_key = '_' . $option_name;
+						update_post_meta( $order_id, $value_meta_key, $value );
+						$field_data = array(
+							'section'              => $section,
+							'type'                 => $type,
+							'label'                => alg_wc_ccf_get_field_option( 'label', $i, '' ),
+							'type_select_options'  => alg_wc_ccf_get_field_option( 'type_select_options', $i, '', 'update_order_meta' ),
+							'type_checkbox_no'     => $this->get_checkbox_display_value( false, $i ),
+							'type_checkbox_yes'    => $this->get_checkbox_display_value( true,  $i ),
+							'_key'                 => ALG_WC_CCF_KEY,
+							'_value_meta_key'      => $value_meta_key,
+							'_field_nr'            => $i,
+							'_value'               => $value,
+							'_key_suffix'          => $data['key_suffix'],
+							'_label_suffix'        => $data['label_suffix'],
+							'_version'             => ALG_WC_CCF_VERSION,
+						);
+						$fields_data[] = $field_data;
+					}
 				}
 			}
 		}

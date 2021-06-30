@@ -2,21 +2,22 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.5.1
+ * @version 1.6.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.5.1
+	 * @version 1.6.0
 	 * @since   1.0.0
 	 *
+	 * @todo    [next] (dev) `placeholder`: make `text` (now is `textarea`)?
 	 * @todo    [next] (desc) `default_prepopulate`: better title and desc
 	 * @todo    [maybe] (desc) `customer_meta_fields`: better desc?
 	 * @todo    [next] [!] add new "Localization" section?
@@ -26,7 +27,8 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	 * @todo    [next] editable `select` option with jquery (https://stackoverflow.com/questions/5650457/html-select-form-with-option-to-enter-custom-value) (i.e. instead of `is_tagging` in `select2` (https://select2.org/tagging))?
 	 * @todo    [next] Visibility Options - by value of another field?
 	 * @todo    [later] Select2: Custom text: better descriptions
-	 * @todo    [later] (desc) `priority` - better description (i.e. list current (core) fields priorities)
+	 * @todo    [later] (desc) `priority`: better description (i.e. list more current (core) fields priorities)
+	 * @todo    [next] (dev) `priority`: `'custom_attributes' => array( 'min' => 0 )`?
 	 * @todo    [maybe] standard HTML date/time picker(s)
 	 * @todo    [later] (feature) (important) Visibility Options - Categories, Tags, Products - comma separated IDs instead of multiselect
 	 * @todo    [later] (feature) `pattern` attribute (https://www.w3schools.com/tags/att_input_pattern.asp)
@@ -85,6 +87,18 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 					'search'     => __( 'Search', 'custom-checkout-fields-for-woocommerce' ),
 					'url'        => __( 'URL', 'custom-checkout-fields-for-woocommerce' ),
 					'range'      => __( 'Range', 'custom-checkout-fields-for-woocommerce' ),
+				),
+			),
+			array(
+				'title'    => __( 'Duplicate', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'duplicate',
+				'default'  => 'no',
+				'type'     => 'select',
+				'class'    => 'wc-enhanced-select',
+				'options'  => array(
+					'no'                => __( 'Do not duplicate', 'custom-checkout-fields-for-woocommerce' ),
+					'each_product'      => __( 'For each product in cart', 'custom-checkout-fields-for-woocommerce' ),
+					'each_product_item' => __( 'For each product item in cart', 'custom-checkout-fields-for-woocommerce' ),
 				),
 			),
 			array(
@@ -159,9 +173,10 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			),
 			array(
 				'title'    => __( 'Priority (i.e. order)', 'custom-checkout-fields-for-woocommerce' ),
-				'desc_tip' => __( 'If set to zero - field will be added to the end of the section.', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Sets field position in the section.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'For example, "First name" field priority is 10, "Email address" field priority is 110.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'priority',
-				'default'  => 0,
+				'default'  => 200,
 				'type'     => 'number',
 			),
 			array(

@@ -2,12 +2,13 @@
 /**
  * Custom Checkout Fields for WooCommerce - All Products Section Settings - Field
  *
- * @version 1.1.0
+ * @version 1.6.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Alg_WC_CCF_Settings_Field' ) ) :
 

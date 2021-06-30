@@ -3,6 +3,7 @@
  *
  * @version 1.4.0
  * @since   1.4.0
+ *
  * @author  Algoritmika Ltd.
  */
 

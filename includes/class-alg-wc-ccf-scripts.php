@@ -2,12 +2,13 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.4.7
+ * @version 1.6.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Alg_WC_CCF_Scripts' ) ) :
 
@@ -45,9 +46,10 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.4.7
+	 * @version 1.6.0
 	 * @since   1.0.0
-	 * @todo    [maybe] store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` etc. locally
+	 *
+	 * @todo    [maybe] (dev) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` etc. locally?
 	 */
 	function enqueue_frontend_scripts() {
 		if ( ! is_checkout() ) {
@@ -185,10 +187,6 @@ class Alg_WC_CCF_Scripts {
 				array( 'jquery' ),
 				ALG_WC_CCF_VERSION,
 				true
-			);
-			wp_localize_script( 'alg-wc-ccf-fees',
-				'alg_wc_ccf_fees_fields',
-				'input[name="' . implode( '"], input[name="', $fees_fields ) . '"]'
 			);
 		}
 	}

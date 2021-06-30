@@ -3,6 +3,7 @@
  *
  * @version 1.4.7
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
@@ -12,6 +13,7 @@ jQuery( document ).ready( function() {
 	 *
 	 * @version 1.4.7
 	 * @since   1.0.0
+	 *
 	 * @todo    [maybe] use `selectWoo` instead of `select2` (optionally)
 	 * @todo    [maybe] load full translation files (optionally)
 	 */

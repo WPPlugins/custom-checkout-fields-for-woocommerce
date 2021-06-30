@@ -2,12 +2,13 @@
 /**
  * Custom Checkout Fields for WooCommerce - Compatibility Class
  *
- * @version 1.3.0
+ * @version 1.6.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Alg_WC_CCF_Compatibility' ) ) :
 
@@ -18,6 +19,7 @@ class Alg_WC_CCF_Compatibility {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [later] (test) "WooCommerce – Store Exporter" - test if it's still working
 	 */
 	function __construct() {
@@ -31,6 +33,8 @@ class Alg_WC_CCF_Compatibility {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [next] [!] (dev) `duplicate`: store exporter
 	 */
 	function add_custom_fields_to_store_exporter_order( $order, $order_id ) {
 		if ( ! ( $fields_data = alg_wc_ccf_get_order_fields_data( $order_id ) ) ) {
@@ -47,6 +51,8 @@ class Alg_WC_CCF_Compatibility {
 	 *
 	 * @version 1.3.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [next] [!] (dev) `duplicate`: store exporter
 	 */
 	function add_custom_fields_to_store_exporter( $fields ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
@@ -58,7 +64,7 @@ class Alg_WC_CCF_Compatibility {
 				);
 			}
 		}
-	    return $fields;
+		return $fields;
 	}
 }
 

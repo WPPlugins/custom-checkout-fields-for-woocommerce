@@ -2,12 +2,51 @@
 /**
  * Custom Checkout Fields for WooCommerce - Functions
  *
- * @version 1.5.0
+ * @version 1.6.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
+
+if ( ! function_exists( 'alg_wc_ccf_get_option' ) ) {
+	/**
+	 * alg_wc_ccf_get_option.
+	 *
+	 * @version 1.0.0
+	 * @since   1.0.0
+	 */
+	function alg_wc_ccf_get_option( $option, $default = false ) {
+		return get_option( ALG_WC_CCF_ID . '_' . $option, $default );
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_field_option' ) ) {
+	/**
+	 * alg_wc_ccf_get_field_option.
+	 *
+	 * @version 1.5.0
+	 * @since   1.0.0
+	 *
+	 * @todo    [maybe] add more fields to `do_shortcode()`, e.g. `type_select_options`, `type_select_select2_i18n_no_matches` etc.?
+	 */
+	function alg_wc_ccf_get_field_option( $option, $field_nr, $default = false, $context = '' ) {
+		$result = alg_wc_ccf_get_option( $option . '_' . $field_nr, $default );
+		if ( in_array( $option, array(
+			'label',
+			'placeholder',
+			'default',
+			'description',
+			'fee_title',
+			'type_checkbox_yes',
+			'type_checkbox_no',
+		) ) ) {
+			$result = do_shortcode( $result );
+		}
+		return apply_filters( 'alg_wc_ccf_get_field_option', $result, $option, $field_nr, $default, $context );
+	}
+}
 
 if ( ! function_exists( 'alg_wc_ccf_update_order_fields_data' ) ) {
 	/*
@@ -15,6 +54,7 @@ if ( ! function_exists( 'alg_wc_ccf_update_order_fields_data' ) ) {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @return  array
 	 */
 	function alg_wc_ccf_update_order_fields_data( $order_id, $fields_data ) {
@@ -28,6 +68,7 @@ if ( ! function_exists( 'alg_wc_ccf_get_order_fields_data' ) ) {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @return  array
 	 */
 	function alg_wc_ccf_get_order_fields_data( $order_id ) {
@@ -41,6 +82,7 @@ if ( ! function_exists( 'alg_wc_ccf_get_select_options' ) ) {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @return  array
 	 */
 	function alg_wc_ccf_get_select_options( $select_options_raw, $do_sanitize_keys = false ) {
@@ -160,6 +202,7 @@ if ( ! function_exists( 'alg_wc_ccf_is_user_role' ) ) {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @return  bool
 	 */
 	function alg_wc_ccf_is_user_role( $user_roles, $user_id = 0 ) {
@@ -203,10 +246,13 @@ if ( ! function_exists( 'alg_wc_ccf_date_format_php_to_js' ) ) {
 	 *
 	 * Matches each symbol of PHP date format standard with jQuery equivalent codeword.
 	 *
-	 * @author  Tristan Jahier
-	 * @see     http://stackoverflow.com/questions/16702398/convert-a-php-date-format-to-a-jqueryui-datepicker-date-format
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
+	 * @author  Tristan Jahier
+	 *
+	 * @see     http://stackoverflow.com/questions/16702398/convert-a-php-date-format-to-a-jqueryui-datepicker-date-format
+	 *
 	 * @todo    [maybe] time
 	 */
 	function alg_wc_ccf_date_format_php_to_js( $php_format ) {
@@ -271,6 +317,7 @@ if ( ! function_exists( 'alg_wc_ccf_get_select2_i18n_options' ) ) {
 	 *
 	 * @version 1.4.1
 	 * @since   1.4.1
+	 *
 	 * @todo    [maybe] `i18n_ajax_error` (JS: `errorLoading`)
 	 * @todo    [maybe] `i18n_selection_too_long_1`, `i18n_selection_too_long_n` (JS: `maximumSelected`) (for multi-select)
 	 */
@@ -293,7 +340,9 @@ if ( ! function_exists( 'alg_wc_ccf_get_datepicker_timepicker_addon_i18n_options
 	 *
 	 * @version 1.5.0
 	 * @since   1.5.0
+	 *
 	 * @see     https://trentrichardson.com/examples/timepicker/#tp-options
+	 *
 	 * @todo    [next] [!] add more options
 	 */
 	function alg_wc_ccf_get_datepicker_timepicker_addon_i18n_options() {

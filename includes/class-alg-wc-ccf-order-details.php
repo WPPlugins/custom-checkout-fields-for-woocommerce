@@ -2,12 +2,13 @@
 /**
  * Custom Checkout Fields for WooCommerce - Order Details Class
  *
- * @version 1.0.0
+ * @version 1.6.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Alg_WC_CCF_Order_Details' ) ) :
 
@@ -48,8 +49,10 @@ class Alg_WC_CCF_Order_Details {
 	/**
 	 * add_custom_fields_to_order_display.
 	 *
-	 * @version 1.0.0
+	 * @version 1.6.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [next] (dev) `if ( '' != $field_data['label'] || '' != $field_data['_value'] ) { ... }`?
 	 */
 	function add_custom_fields_to_order_display( $order, $section = '', $templates = array( 'before' => '', 'field' => '', 'after' => '' ) ) {
 		if ( ! ( $fields_data = alg_wc_ccf_get_order_fields_data( $this->get_order_id( $order ) ) ) ) {
@@ -62,7 +65,8 @@ class Alg_WC_CCF_Order_Details {
 			}
 			if ( '' != $field_data['label'] || '' != $field_data['_value'] ) {
 				$replaced_values = array(
-					'%label%' => $field_data['label'],
+					'%label%' => $field_data['label'] .
+						( ! empty( $field_data['_label_suffix'] ) ? alg_wc_ccf_get_option( 'duplicate_label_glue', ': ' ) . $field_data['_label_suffix'] : '' ),
 					'%value%' => $field_data['_value'],
 				);
 				$html .= str_replace( array_keys( $replaced_values ), $replaced_values, $templates['field'] );
@@ -76,7 +80,7 @@ class Alg_WC_CCF_Order_Details {
 	/**
 	 * add_woocommerce_admin_fields.
 	 *
-	 * @version 1.0.0
+	 * @version 1.6.0
 	 * @since   1.0.0
 	 */
 	function add_woocommerce_admin_fields( $fields, $section ) {
@@ -116,10 +120,11 @@ class Alg_WC_CCF_Order_Details {
 					$class   = 'short';
 					break;
 			}
-			$key = $field_data['_key'] . '_' . $field_data['_field_nr'];
+			$key = $field_data['_key'] . '_' . $field_data['_field_nr'] . ( ! empty( $field_data['_key_suffix'] ) ? '_' . $field_data['_key_suffix'] : '' );
 			$fields[ $key ] = array(
 				'type'          => $type,
-				'label'         => $field_data['label'],
+				'label'         => strip_tags( $field_data['label'] ) .
+					( ! empty( $field_data['_label_suffix'] ) ? alg_wc_ccf_get_option( 'duplicate_label_glue', ': ' ) . $field_data['_label_suffix'] : '' ),
 				'show'          => true,
 				'class'         => $class,
 				'wrapper_class' => 'form-field-wide',
@@ -156,6 +161,7 @@ class Alg_WC_CCF_Order_Details {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [maybe] somehow use `$this->add_woocommerce_admin_fields()` instead of `$this->add_custom_fields_to_order_display()` (otherwise these fields are not editable)
 	 */
 	function add_custom_order_and_account_fields_to_admin_order_display( $order ) {

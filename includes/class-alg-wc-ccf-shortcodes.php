@@ -2,12 +2,13 @@
 /**
  * Custom Checkout Fields for WooCommerce - Shortcodes Class
  *
- * @version 1.4.8
+ * @version 1.6.0
  * @since   1.4.8
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Alg_WC_CCF_Shortcodes' ) ) :
 

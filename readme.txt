@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.7
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,6 +99,16 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.6.0 - 30/06/2021 =
+* Fix - Fees - JS script fixed.
+* Dev - "Duplicate" option added.
+* Dev - Admin order details - Stripping tags from field labels now.
+* Dev - Position Options - Priority (i.e. order) - Default value updated to `200` (was `0`). Admin settings description updated.
+* Dev - Developers - `alg_wc_ccf_field_visible` filter added.
+* Dev - Plugin is initialized on `plugins_loaded` action now.
+* Dev - Code refactoring.
+* WC tested up to: 5.4.
 
 = 1.5.1 - 25/03/2021 =
 * Dev - "Prepopulate default value" option added.

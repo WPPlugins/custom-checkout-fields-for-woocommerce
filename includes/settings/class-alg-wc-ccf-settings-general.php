@@ -2,13 +2,13 @@
 /**
  * Custom Checkout Fields for WooCommerce - General Section Settings
  *
- * @version 1.5.1
+ * @version 1.6.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'Alg_WC_CCF_Settings_General' ) ) :
 
@@ -39,9 +39,10 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.5.1
+	 * @version 1.6.0
 	 * @since   1.0.0
 	 *
+	 * @todo    [next] (desc) Label template for duplicated fields: better descriptions
 	 * @todo    [next] (desc) `total_number`: better title?
 	 * @todo    [later] (feature) add optional different fields settings view (i.e. by option types, instead of by fields)
 	 */
@@ -152,6 +153,26 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 				'type'     => 'checkbox',
 				'id'       => 'force_sort_by_priority',
 				'default'  => 'no',
+			),
+			array(
+				'title'    => __( 'Label template for duplicated fields', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'For each product in cart', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'text',
+				'id'       => 'duplicate_label_template_each_product',
+				'default'  => '%product_title%',
+			),
+			array(
+				'desc'     => __( 'For each product item in cart', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'text',
+				'id'       => 'duplicate_label_template_each_product_item',
+				'default'  => '%product_title% (%item_nr%)',
+			),
+			array(
+				'desc'     => __( 'Glue', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'text',
+				'id'       => 'duplicate_label_glue',
+				'default'  => ': ',
+				'alg_wc_ccf_sanitize' => 'wp_kses_post',
 			),
 			array(
 				'type'     => 'sectionend',
