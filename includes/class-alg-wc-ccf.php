@@ -46,6 +46,7 @@ final class Alg_WC_CCF {
 	 *
 	 * @access  public
 	 *
+	 * @todo    [now] (desc) update readme, e.g. "duplicate", etc.
 	 * @todo    [later] (feature) settings reset (options and/or order meta)
 	 * @todo    [maybe] (dev) text domain: remove 'woocommerce' *everywhere*
 	 */

@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.6.0
+ * @version 1.6.1
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -14,7 +14,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.6.0
+	 * @version 1.6.1
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] (dev) `placeholder`: make `text` (now is `textarea`)?
@@ -557,15 +557,19 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			array(
 				'title'    => __( 'Min date', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'     => __( 'days', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Number of days.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'You can also use shortcodes here.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'type_datepicker_mindate',
-				'type'     => 'number',
+				'type'     => 'text',
 				'default'  => -365,
 			),
 			array(
 				'title'    => __( 'Max date', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'     => __( 'days', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Number of days.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					__( 'You can also use shortcodes here.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'type_datepicker_maxdate',
-				'type'     => 'number',
+				'type'     => 'text',
 				'default'  => 365,
 			),
 			array(

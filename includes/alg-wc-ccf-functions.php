@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Functions
  *
- * @version 1.6.0
+ * @version 1.6.1
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -26,7 +26,7 @@ if ( ! function_exists( 'alg_wc_ccf_get_field_option' ) ) {
 	/**
 	 * alg_wc_ccf_get_field_option.
 	 *
-	 * @version 1.5.0
+	 * @version 1.6.1
 	 * @since   1.0.0
 	 *
 	 * @todo    [maybe] add more fields to `do_shortcode()`, e.g. `type_select_options`, `type_select_select2_i18n_no_matches` etc.?
@@ -41,6 +41,8 @@ if ( ! function_exists( 'alg_wc_ccf_get_field_option' ) ) {
 			'fee_title',
 			'type_checkbox_yes',
 			'type_checkbox_no',
+			'type_datepicker_mindate',
+			'type_datepicker_maxdate',
 		) ) ) {
 			$result = do_shortcode( $result );
 		}
