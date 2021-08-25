@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.6.0
+ * @version 1.6.2
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -17,7 +17,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.4.0
+	 * @version 1.6.2
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] (dev) PHP validation? e.g. "min/max date" for datepicker?
@@ -31,6 +31,68 @@ class Alg_WC_CCF_Frontend {
 		add_action( 'woocommerce_cart_calculate_fees',            array( $this, 'add_fees' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_get_country_locale',             array( $this, 'get_country_locale' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_country_locale_field_selectors', array( $this, 'country_locale_field_selectors' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_default_address_fields',         array( $this, 'default_address_fields' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_billing_fields',                 array( $this, 'billing_address_fields' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_shipping_fields',                array( $this, 'shipping_address_fields' ), PHP_INT_MAX );
+	}
+
+	/**
+	 * billing_address_fields.
+	 *
+	 * @version 1.6.2
+	 * @since   1.6.2
+	 *
+	 * @todo    [next] [!] (dev) `duplicate`: country locale
+	 */
+	function billing_address_fields( $fields ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				if ( 'shipping' === alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) ) {
+					if ( isset( $fields[ 'billing_' . ALG_WC_CCF_KEY . '_' . $i ] ) ) {
+						unset( $fields[ 'billing_' . ALG_WC_CCF_KEY . '_' . $i ] );
+					}
+				}
+			}
+		}
+		return $fields;
+	}
+
+	/**
+	 * shipping_address_fields.
+	 *
+	 * @version 1.6.2
+	 * @since   1.6.2
+	 *
+	 * @todo    [next] [!] (dev) `duplicate`: country locale
+	 */
+	function shipping_address_fields( $fields ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				if ( 'billing' === alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) ) {
+					if ( isset( $fields[ 'shipping_' . ALG_WC_CCF_KEY . '_' . $i ] ) ) {
+						unset( $fields[ 'shipping_' . ALG_WC_CCF_KEY . '_' . $i ] );
+					}
+				}
+			}
+		}
+		return $fields;
+	}
+
+	/**
+	 * default_address_fields.
+	 *
+	 * @version 1.6.2
+	 * @since   1.6.2
+	 *
+	 * @todo    [next] [!] (dev) `duplicate`: country locale
+	 */
+	function default_address_fields( $fields ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				$fields[ ALG_WC_CCF_KEY . '_' . $i ] = $this->get_field( $i );
+			}
+		}
+		return $fields;
 	}
 
 	/**
@@ -310,7 +372,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * add_custom_checkout_fields.
 	 *
-	 * @version 1.6.0
+	 * @version 1.6.2
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] (dev) `duplicate`: recheck if `priority` can be decimal?
@@ -324,6 +386,9 @@ class Alg_WC_CCF_Frontend {
 				$section  = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
 				$priority = 0;
 				foreach ( $this->get_field_data( $i ) as $key => $data ) {
+					if ( isset( $fields[ $section ][ $section . '_' . $key ] ) ) {
+						continue;
+					}
 					$data['_priority'] = $priority;
 					$priority += 0.0001;
 					$fields[ $section ][ $section . '_' . $key ] = $this->get_field( $i, $data );

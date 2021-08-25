@@ -61,13 +61,13 @@ msgstr ""
 msgid "Minute"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:565
+#: includes/class-alg-wc-ccf-frontend.php:630
 #: includes/settings/alg-wc-ccf-options.php:442
 #: includes/settings/alg-wc-ccf-options.php:530
 msgid "Yes"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:566
+#: includes/class-alg-wc-ccf-frontend.php:631
 #: includes/settings/alg-wc-ccf-options.php:536
 msgid "No"
 msgstr ""

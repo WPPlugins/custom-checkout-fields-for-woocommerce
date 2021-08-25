@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.8
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,6 +99,10 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.6.2 - 25/08/2021 =
+* Fix - Visibility Options - Countries - Required/optional bug fixed.
+* WC tested up to: 5.6.
 
 = 1.6.1 - 30/07/2021 =
 * Dev - Shortcodes are now applied in "Datepicker > Min date" and "Datepicker > Max date" options (and field types changed from number to text).
