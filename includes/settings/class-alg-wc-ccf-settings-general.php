@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - General Section Settings
  *
- * @version 1.6.0
+ * @version 1.6.3
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -39,9 +39,11 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.6.0
+	 * @version 1.6.3
 	 * @since   1.0.0
 	 *
+	 * @todo    [now] (desc) `key`
+	 * @todo    [next] (dev) `hide_unrelated_type_options`: default to `yes`
 	 * @todo    [next] (desc) Label template for duplicated fields: better descriptions
 	 * @todo    [next] (desc) `total_number`: better title?
 	 * @todo    [later] (feature) add optional different fields settings view (i.e. by option types, instead of by fields)
@@ -173,6 +175,22 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 				'id'       => 'duplicate_label_glue',
 				'default'  => ': ',
 				'alg_wc_ccf_sanitize' => 'wp_kses_post',
+			),
+			array(
+				'title'    => __( 'Hide unrelated type options', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Enable', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'checkbox',
+				'id'       => 'hide_unrelated_type_options',
+				'default'  => 'no',
+			),
+			array(
+				'title'    => __( 'Fields ID', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( __( 'Will be used in all fields as the middle part of ID, wrapped in field section and number, e.g. %s.', 'custom-checkout-fields-for-woocommerce' ),
+					'<code>_billing_<span style="color:black;">' . ALG_WC_CCF_KEY . '</span>_1</code>' ),
+				'type'     => 'text',
+				'id'       => 'key',
+				'default'  => 'alg_wc_checkout_field',
+				'alg_wc_ccf_sanitize' => 'sanitize_key',
 			),
 			array(
 				'type'     => 'sectionend',

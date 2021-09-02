@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.6.0
+ * @version 1.6.3
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -29,11 +29,11 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_admin_scripts.
 	 *
-	 * @version 1.4.5
+	 * @version 1.6.3
 	 * @since   1.4.0
 	 */
 	function enqueue_admin_scripts() {
-		if ( isset( $_GET['page'], $_GET['tab'], $_GET['section'] ) && 'wc-settings' == $_GET['page'] && 'alg_wc_ccf' == $_GET['tab'] && 'field_' == substr( $_GET['section'], 0, 6 ) ) {
+		if ( isset( $_GET['page'], $_GET['tab'], $_GET['section'] ) && 'wc-settings' == $_GET['page'] && ALG_WC_CCF_ID == $_GET['tab'] && 'field_' == substr( $_GET['section'], 0, 6 ) ) {
 			wp_enqueue_script( 'alg-wc-ccf-admin',
 				alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-admin' . $this->min_suffix . '.js',
 				array( 'jquery' ),

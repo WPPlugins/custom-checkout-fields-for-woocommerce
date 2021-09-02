@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.6.2
+ * @version 1.6.3
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -17,11 +17,10 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.6.2
+	 * @version 1.6.3
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] (dev) PHP validation? e.g. "min/max date" for datepicker?
-	 * @todo    [next] (feature) visibility based on other field / affect other field's visibility (including standard WC fields)
 	 * @todo    [next] (feature) add fields to "My Account"
 	 */
 	function __construct() {
@@ -34,6 +33,34 @@ class Alg_WC_CCF_Frontend {
 		add_filter( 'woocommerce_default_address_fields',         array( $this, 'default_address_fields' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_billing_fields',                 array( $this, 'billing_address_fields' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_shipping_fields',                array( $this, 'shipping_address_fields' ), PHP_INT_MAX );
+		add_filter( 'wp_footer',                                  array( $this, 'visibility_by_field' ), PHP_INT_MAX );
+	}
+
+	/**
+	 * visibility_by_field.
+	 *
+	 * @version 1.6.3
+	 * @since   1.6.3
+	 *
+	 * @todo    [now] (dev) recheck `change input`?
+	 * @todo    [now] (dev) move this to a JS file
+	 */
+	function visibility_by_field() {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				if ( '' !== ( $visibility_by_field = alg_wc_ccf_get_field_option( 'visibility_by_field', $i, '' ) ) ) {
+					?><script>
+						jQuery( document ).ready( function() {
+							jQuery( '#<?php echo $visibility_by_field; ?>' ).on( 'change input', function() {
+								var value = ( jQuery( this ).is( ':checkbox' ) ? jQuery( this ).is( ':checked' ) : '' != jQuery( this ).val() );
+								jQuery( '#<?php echo alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i . '_field'; ?>' ).toggle( value );
+							} );
+							jQuery( '#<?php echo $visibility_by_field; ?>' ).trigger( 'change' );
+						} );
+					</script><?php
+				}
+			}
+		}
 	}
 
 	/**
@@ -81,14 +108,15 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * default_address_fields.
 	 *
-	 * @version 1.6.2
+	 * @version 1.6.3
 	 * @since   1.6.2
 	 *
+	 * @todo    [now] [!] (dev) recheck `$this->is_visible( $i )` everywhere
 	 * @todo    [next] [!] (dev) `duplicate`: country locale
 	 */
 	function default_address_fields( $fields ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
-			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) && $this->is_visible( $i ) ) {
 				$fields[ ALG_WC_CCF_KEY . '_' . $i ] = $this->get_field( $i );
 			}
 		}
@@ -223,7 +251,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.6.0
+	 * @version 1.6.3
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] (dev) `duplicate`: do not display item number in `label_suffix` if there is only one item?
@@ -238,8 +266,10 @@ class Alg_WC_CCF_Frontend {
 	function get_field( $field_nr, $data = false ) {
 		$type = alg_wc_ccf_get_field_option( 'type', $field_nr, 'text' );
 		$custom_attributes = array();
+		// Custom attributes: 'datepicker', 'weekpicker', 'timepicker', 'number', 'color', 'search', 'url', 'range'
 		if ( in_array( $type, array( 'datepicker', 'weekpicker', 'timepicker', 'number', 'color', 'search', 'url', 'range' ) ) ) {
 			if ( 'datepicker' === $type || 'weekpicker' === $type ) {
+				// Datepicker/weekpicker
 				$custom_attributes['display']           = ( 'datepicker' === $type ) ? 'date' : 'week';
 				$custom_attributes['dateformat']        = alg_wc_ccf_date_format_php_to_js(
 					( '' == ( $date_format = alg_wc_ccf_get_field_option( 'type_datepicker_format', $field_nr, '' ) ) ? alg_wc_ccf_get_default_date_format() : $date_format ) );
@@ -275,16 +305,20 @@ class Alg_WC_CCF_Frontend {
 					}
 				}
 			} elseif ( 'timepicker' === $type ) {
+				// Timepicker
 				$custom_attributes['display']           = 'time';
 				$custom_attributes['timeformat']        = alg_wc_ccf_get_field_option( 'type_timepicker_format', $field_nr, 'hh:mm p' );
 				$custom_attributes['interval']          = alg_wc_ccf_get_field_option( 'type_timepicker_interval', $field_nr, 15 );
 				$custom_attributes['mintime']           = alg_wc_ccf_get_field_option( 'type_timepicker_mintime', $field_nr, '' );
 				$custom_attributes['maxtime']           = alg_wc_ccf_get_field_option( 'type_timepicker_maxtime', $field_nr, '' );
 			} else { // 'number', 'color', 'search', 'url', 'range'
+				// Other
 				$custom_attributes['display']           = $type;
 			}
+			// Change `type` to `text`
 			$type = 'text';
 		}
+		// Custom attributes: `min`, `max`, `step`
 		if ( '' !== ( $min = alg_wc_ccf_get_field_option( 'min', $field_nr, '' ) ) ) {
 			$custom_attributes['min'] = $min;
 		}
@@ -294,7 +328,9 @@ class Alg_WC_CCF_Frontend {
 		if ( '' !== ( $step = alg_wc_ccf_get_field_option( 'step', $field_nr, '' ) ) ) {
 			$custom_attributes['step'] = $step;
 		}
+		// Is fee
 		$is_fee = ( 0 != alg_wc_ccf_get_field_option( 'fee_value', $field_nr, 0 ) );
+		// The field
 		$field = array(
 			'type'              => $type,
 			'label'             => alg_wc_ccf_get_field_option( 'label', $field_nr, '' ) .
@@ -312,6 +348,7 @@ class Alg_WC_CCF_Frontend {
 			'autofocus'         => ( 'yes' === alg_wc_ccf_get_field_option( 'autofocus', $field_nr, 'no' ) ),
 			'autocomplete'      => alg_wc_ccf_get_field_option( 'autocomplete', $field_nr, 'no' ),
 		);
+		// Select/radio `options`
 		if ( 'select' === $type || 'radio' === $type ) {
 			$type_select_options = alg_wc_ccf_get_select_options( alg_wc_ccf_get_field_option( 'type_select_options', $field_nr, '' ) );
 			if ( 'select' === $type ) {
@@ -322,6 +359,16 @@ class Alg_WC_CCF_Frontend {
 			}
 			$field['options'] = $type_select_options;
 		}
+		// Maybe change `required` by `visibility_by_field`
+		if (
+			$field['required'] &&
+			( '' !== ( $visibility_by_field = alg_wc_ccf_get_field_option( 'visibility_by_field', $field_nr, '' ) ) ) &&
+			wp_doing_ajax() && isset( $_REQUEST['wc-ajax'] ) && 'checkout' === wc_clean( $_REQUEST['wc-ajax'] ) &&
+			( ! isset( $_REQUEST[ $visibility_by_field ] ) || '' === $_REQUEST[ $visibility_by_field ] )
+		) {
+			$field['required'] = false;
+		}
+		// The end
 		return $field;
 	}
 

@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - All Products Section Settings - Field
  *
- * @version 1.6.0
+ * @version 1.6.3
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -28,12 +28,69 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 	}
 
 	/**
+	 * admin_script.
+	 *
+	 * @version 1.6.3
+	 * @since   1.6.3
+	 *
+	 * @todo    [now] (dev) move this to a JS file
+	 */
+	function admin_script() {
+		?><script>
+		jQuery( document ).ready( function() {
+			// Variables
+			var alg_wc_ccf_field_nr = <?php echo $this->field_nr; ?>;
+			var alg_wc_ccf_sections = [ 'select', 'checkbox', 'datepicker', 'timepicker' ];
+			// On init
+			alg_wc_ccf_handle_sections( jQuery( '#alg_wc_ccf_type_' + alg_wc_ccf_field_nr ).val() );
+			// On change
+			jQuery( '#alg_wc_ccf_type_' + alg_wc_ccf_field_nr ).on( 'change', function() { alg_wc_ccf_handle_sections( jQuery( this ).val() ) } );
+			// alg_wc_ccf_handle_sections() function
+			function alg_wc_ccf_handle_sections( val ) {
+				// Hide all sections
+				alg_wc_ccf_sections.forEach( function( section ) {
+					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).prev( 'h2' ).hide();
+					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).hide();
+					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).next( 'table' ).hide();
+				} );
+				// Show corresponding section if necessary
+				var section = false;
+				switch ( val ) {
+					case 'checkbox':
+						section = 'checkbox';
+						break;
+					case 'datepicker':
+					case 'weekpicker':
+						section = 'datepicker';
+						break;
+					case 'timepicker':
+						section = 'timepicker';
+						break;
+					case 'select':
+					case 'radio':
+						section = 'select';
+						break;
+				}
+				if ( section ) {
+					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).prev( 'h2' ).show();
+					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).show();
+					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).next( 'table' ).show();
+				}
+			}
+		} );
+		</script><?php
+	}
+
+	/**
 	 * get_settings.
 	 *
-	 * @version 1.1.0
+	 * @version 1.6.3
 	 * @since   1.0.0
 	 */
 	function get_settings() {
+		if ( 'yes' === alg_wc_ccf_get_option( 'hide_unrelated_type_options', 'no' ) ) {
+			add_action( 'admin_footer', array( $this, 'admin_script' ) );
+		}
 		$options  = alg_get_wc_ccf_options();
 		$settings = array();
 		foreach ( $options as $option ) {

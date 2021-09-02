@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Main Class
  *
- * @version 1.6.0
+ * @version 1.6.3
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -41,12 +41,13 @@ final class Alg_WC_CCF {
 	/**
 	 * Alg_WC_CCF Constructor.
 	 *
-	 * @version 1.6.0
+	 * @version 1.6.3
 	 * @since   1.0.0
 	 *
 	 * @access  public
 	 *
 	 * @todo    [now] (desc) update readme, e.g. "duplicate", etc.
+	 * @todo    [now] (feature) customizable `ALG_WC_CCF_ID`?
 	 * @todo    [later] (feature) settings reset (options and/or order meta)
 	 * @todo    [maybe] (dev) text domain: remove 'woocommerce' *everywhere*
 	 */
@@ -56,6 +57,10 @@ final class Alg_WC_CCF {
 		if ( ! function_exists( 'WC' ) ) {
 			return;
 		}
+
+		// Constants
+		defined( 'ALG_WC_CCF_ID' )  || define( 'ALG_WC_CCF_ID',  'alg_wc_ccf' );
+		defined( 'ALG_WC_CCF_KEY' ) || define( 'ALG_WC_CCF_KEY', sanitize_key( get_option( 'alg_wc_ccf_key', 'alg_wc_checkout_field' ) ) );
 
 		// Set up localisation
 		add_action( 'init', array( $this, 'localize' ) );
