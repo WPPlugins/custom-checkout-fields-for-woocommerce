@@ -66,15 +66,17 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * billing_address_fields.
 	 *
-	 * @version 1.6.2
+	 * @version 1.6.3
 	 * @since   1.6.2
+	 *
+	 * @see     https://github.com/woocommerce/woocommerce/blob/5.6.0/includes/class-wc-countries.php#L1523
 	 *
 	 * @todo    [next] [!] (dev) `duplicate`: country locale
 	 */
 	function billing_address_fields( $fields ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
-				if ( 'shipping' === alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) ) {
+				if ( 'billing' !== alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) ) {
 					if ( isset( $fields[ 'billing_' . ALG_WC_CCF_KEY . '_' . $i ] ) ) {
 						unset( $fields[ 'billing_' . ALG_WC_CCF_KEY . '_' . $i ] );
 					}
@@ -87,15 +89,17 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * shipping_address_fields.
 	 *
-	 * @version 1.6.2
+	 * @version 1.6.3
 	 * @since   1.6.2
+	 *
+	 * @see     https://github.com/woocommerce/woocommerce/blob/5.6.0/includes/class-wc-countries.php#L1523
 	 *
 	 * @todo    [next] [!] (dev) `duplicate`: country locale
 	 */
 	function shipping_address_fields( $fields ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
-				if ( 'billing' === alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) ) {
+				if ( 'shipping' !== alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) ) {
 					if ( isset( $fields[ 'shipping_' . ALG_WC_CCF_KEY . '_' . $i ] ) ) {
 						unset( $fields[ 'shipping_' . ALG_WC_CCF_KEY . '_' . $i ] );
 					}
@@ -110,6 +114,8 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.6.3
 	 * @since   1.6.2
+	 *
+	 * @see     https://github.com/woocommerce/woocommerce/blob/5.6.0/includes/class-wc-countries.php#L765
 	 *
 	 * @todo    [now] [!] (dev) recheck `$this->is_visible( $i )` everywhere
 	 * @todo    [next] [!] (dev) `duplicate`: country locale
@@ -421,6 +427,8 @@ class Alg_WC_CCF_Frontend {
 	 *
 	 * @version 1.6.2
 	 * @since   1.0.0
+	 *
+	 * @see     https://github.com/woocommerce/woocommerce/blob/5.6.0/includes/class-wc-checkout.php#L265
 	 *
 	 * @todo    [next] (dev) `duplicate`: recheck if `priority` can be decimal?
 	 */

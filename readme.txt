@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.8
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,6 +99,9 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.6.4 - 06/09/2021 =
+* Fix - "Account" and "Order notes" section fields were duplicated to other sections as well. This is fixed now.
 
 = 1.6.3 - 02/09/2021 =
 * Fix - Visibility Options - Checking for `is_visible()` in `default_address_fields()`. This fixes the issue with visibility options (e.g. "User roles") not functioning properly.
