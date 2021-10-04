@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.6.3
+ * @version 1.6.5
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -14,9 +14,11 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.6.3
+	 * @version 1.6.5
 	 * @since   1.0.0
 	 *
+	 * @todo    [next] (dev) `$products`: always use AJAX (i.e. not only on `WC()->version, '5.7.1', '>='`)
+	 * @todo    [now] (feature) `type`: non-editable static text?
 	 * @todo    [now] (desc) `$section_message`
 	 * @todo    [next] (dev) `placeholder`: make `text` (now is `textarea`)?
 	 * @todo    [next] (desc) `default_prepopulate`: better title and desc
@@ -48,7 +50,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 		$price_step         = ( 0 == wc_get_price_decimals() ? 1 : str_pad( '0.', 1 + wc_get_price_decimals(), '0' ) . '1' );
 		$product_cats       = alg_wc_ccf_get_product_terms( 'product_cat' );
 		$product_tags       = alg_wc_ccf_get_product_terms( 'product_tag' );
-		$products           = alg_wc_ccf_get_products();
+		$products           = ( ! empty( WC()->version ) && version_compare( WC()->version, '5.7.1', '>=' ) ? false : alg_wc_ccf_get_products() );
 		$user_roles         = alg_wc_ccf_get_user_roles();
 		$shipping_classes   = alg_wc_ccf_get_shipping_classes();
 
@@ -597,7 +599,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'title'    => __( 'Categories', 'custom-checkout-fields-for-woocommerce' ),
 				'desc_tip' => __( 'Show this field only if there is a product of selected category in cart. Leave blank to show for all products.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'categories_in',
-				'default'  => '',
+				'default'  => array(),
 				'type'     => 'multiselect',
 				'class'    => 'chosen_select',
 				'options'  => $product_cats,
@@ -606,7 +608,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'title'    => __( 'Tags', 'custom-checkout-fields-for-woocommerce' ),
 				'desc_tip' => __( 'Show this field only if there is a product of selected tag in cart. Leave blank to show for all products.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'tags_in',
-				'default'  => '',
+				'default'  => array(),
 				'type'     => 'multiselect',
 				'class'    => 'chosen_select',
 				'options'  => $product_tags,
@@ -615,16 +617,20 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'title'    => __( 'Products', 'custom-checkout-fields-for-woocommerce' ),
 				'desc_tip' => __( 'Show this field only if there is a selected product in cart. Leave blank to show for all products.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'products_in',
-				'default'  => '',
+				'default'  => array(),
 				'type'     => 'multiselect',
-				'class'    => 'chosen_select',
-				'options'  => $products,
+				'class'    => ( false === $products ? 'wc-product-search' : 'chosen_select' ),
+				'options'  => ( false === $products ? array() : $products ),
+				'custom_attributes' => ( false === $products ?  array(
+						'data-placeholder' => esc_attr__( 'Search for a product&hellip;', 'woocommerce' ),
+						'data-action'      => 'woocommerce_json_search_products_and_variations',
+					) : array() ),
 			),
 			array(
 				'title'    => __( 'User roles', 'custom-checkout-fields-for-woocommerce' ),
 				'desc_tip' => __( 'Show this field only if visitor has selected user role. Leave blank to show for all users.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'user_roles_in',
-				'default'  => '',
+				'default'  => array(),
 				'type'     => 'multiselect',
 				'class'    => 'chosen_select',
 				'options'  => $user_roles,
@@ -649,7 +655,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'title'    => __( 'Product shipping classes', 'custom-checkout-fields-for-woocommerce' ),
 				'desc_tip' => __( 'Show this field only if there is a product with selected shipping classes in cart. Leave blank to show for all products.', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'shipping_classes_in',
-				'default'  => '',
+				'default'  => array(),
 				'type'     => 'multiselect',
 				'class'    => 'chosen_select',
 				'options'  => $shipping_classes,

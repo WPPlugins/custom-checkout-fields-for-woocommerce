@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Functions
  *
- * @version 1.6.1
+ * @version 1.6.5
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -124,15 +124,17 @@ if ( ! function_exists( 'alg_wc_ccf_get_products' ) ) {
 	/**
 	 * alg_wc_ccf_get_products.
 	 *
-	 * @version 1.0.0
+	 * @version 1.6.5
 	 * @since   1.0.0
+	 *
+	 * @todo    [maybe] (feature) `product_variation`: make it optional? (also in AJAX replace `woocommerce_json_search_products_and_variations` with `woocommerce_json_search_products`)
 	 */
 	function alg_wc_ccf_get_products( $products = array(), $post_status = 'any' ) {
 		$offset     = 0;
 		$block_size = 1024;
-		while( true ) {
+		while ( true ) {
 			$args = array(
-				'post_type'      => 'product',
+				'post_type'      => array( 'product', 'product_variation' ),
 				'post_status'    => $post_status,
 				'posts_per_page' => $block_size,
 				'offset'         => $offset,

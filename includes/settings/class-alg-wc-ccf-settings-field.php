@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - All Products Section Settings - Field
  *
- * @version 1.6.3
+ * @version 1.6.5
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -84,7 +84,7 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 	/**
 	 * get_settings.
 	 *
-	 * @version 1.6.3
+	 * @version 1.6.5
 	 * @since   1.0.0
 	 */
 	function get_settings() {
@@ -98,6 +98,15 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 				$option['title'] .= ' #' . $this->field_nr;
 				$option['desc']  .= ' <code>' .
 					'_' . alg_wc_ccf_get_field_option( 'section', $this->field_nr, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $this->field_nr . '</code>.' . '</em>';
+			}
+			if ( 'multiselect' === $option['type'] && 'wc-product-search' === $option['class'] ) {
+				$product_ids = alg_wc_ccf_get_field_option( $option['id'], $this->field_nr, array() );
+				foreach ( $product_ids as $product_id ) {
+					$product = wc_get_product( $product_id );
+					if ( is_object( $product ) ) {
+						$option['options'][ esc_attr( $product_id ) ] = esc_html( wp_strip_all_tags( $product->get_formatted_name() ) );
+					}
+				}
 			}
 			$option['id'] = $option['id'] . '_' . $this->field_nr;
 			$settings[] = $option;

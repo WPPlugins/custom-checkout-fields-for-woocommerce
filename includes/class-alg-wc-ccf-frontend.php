@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.6.3
+ * @version 1.6.5
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -66,7 +66,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * billing_address_fields.
 	 *
-	 * @version 1.6.3
+	 * @version 1.6.4
 	 * @since   1.6.2
 	 *
 	 * @see     https://github.com/woocommerce/woocommerce/blob/5.6.0/includes/class-wc-countries.php#L1523
@@ -89,7 +89,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * shipping_address_fields.
 	 *
-	 * @version 1.6.3
+	 * @version 1.6.4
 	 * @since   1.6.2
 	 *
 	 * @see     https://github.com/woocommerce/woocommerce/blob/5.6.0/includes/class-wc-countries.php#L1523
@@ -514,16 +514,12 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * check_products.
 	 *
-	 * @version 1.0.0
+	 * @version 1.6.5
 	 * @since   1.0.0
 	 */
-	function check_products( $products, $_products ) {
-		foreach ( $products as $product_id ) {
-			if ( in_array( $product_id, $_products ) ) {
-				return true;
-			}
-		}
-		return false;
+	function check_products( $products, $variations, $_products ) {
+		$products_intersect = array_intersect( array_merge( $products, $variations ), $_products );
+		return ( ! empty( $products_intersect ) );
 	}
 
 	/**
@@ -569,7 +565,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * is_visible.
 	 *
-	 * @version 1.6.0
+	 * @version 1.6.5
 	 * @since   1.0.0
 	 *
 	 * @todo    [maybe] (dev) `alg_wc_ccf_field_visible`: rename to `alg_wc_custom_checkout_fields_field_visible`?
@@ -581,17 +577,21 @@ class Alg_WC_CCF_Frontend {
 			return true;
 		}
 		// Getting options
-		$categories_in         = alg_wc_ccf_get_field_option( 'categories_in', $i, '' );
-		$tags_in               = alg_wc_ccf_get_field_option( 'tags_in', $i, '' );
-		$products_in           = alg_wc_ccf_get_field_option( 'products_in', $i, '' );
-		$shipping_classes_in   = alg_wc_ccf_get_field_option( 'shipping_classes_in', $i, '' );
+		$categories_in         = alg_wc_ccf_get_field_option( 'categories_in', $i, array() );
+		$tags_in               = alg_wc_ccf_get_field_option( 'tags_in', $i, array() );
+		$products_in           = alg_wc_ccf_get_field_option( 'products_in', $i, array() );
+		$shipping_classes_in   = alg_wc_ccf_get_field_option( 'shipping_classes_in', $i, array() );
 		$virtual_products      = alg_wc_ccf_get_field_option( 'virtual_products', $i, '' );
 		$downloadable_products = alg_wc_ccf_get_field_option( 'downloadable_products', $i, '' );
 		if ( ! empty( $categories_in ) || ! empty( $tags_in ) || ! empty( $products_in ) || ! empty( $shipping_classes_in ) || '' != $virtual_products || '' != $downloadable_products ) {
 			// Getting cart product ids
-			$products = array();
+			$products   = array();
+			$variations = array();
 			foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
 				$products[] = $this->maybe_get_product_id_wpml( $values['product_id'] );
+				if ( ! empty( $values['variation_id'] ) ) {
+					$variations[] = $this->maybe_get_product_id_wpml( $values['variation_id'] );
+				}
 			}
 			// Checking categories
 			if ( ! empty( $categories_in ) ) {
@@ -607,7 +607,7 @@ class Alg_WC_CCF_Frontend {
 			}
 			// Checking products
 			if ( ! empty( $products_in ) ) {
-				if ( ! $this->check_products( $products, $products_in ) ) {
+				if ( ! $this->check_products( $products, $variations, $products_in ) ) {
 					return false;
 				}
 			}
@@ -631,7 +631,7 @@ class Alg_WC_CCF_Frontend {
 			}
 		}
 		// Checking user roles
-		$user_roles_in = alg_wc_ccf_get_field_option( 'user_roles_in', $i, '' );
+		$user_roles_in = alg_wc_ccf_get_field_option( 'user_roles_in', $i, array() );
 		if ( ! empty( $user_roles_in ) ) {
 			if ( ! alg_wc_ccf_is_user_role( $user_roles_in ) ) {
 				return false;
