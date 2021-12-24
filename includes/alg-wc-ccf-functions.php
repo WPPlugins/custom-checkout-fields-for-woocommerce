@@ -323,7 +323,7 @@ if ( ! function_exists( 'alg_wc_ccf_get_select2_i18n_options' ) ) {
 	 * @since   1.4.1
 	 *
 	 * @todo    [maybe] `i18n_ajax_error` (JS: `errorLoading`)
-	 * @todo    [maybe] `i18n_selection_too_long_1`, `i18n_selection_too_long_n` (JS: `maximumSelected`) (for multi-select)
+	 * @todo    [maybe] `i18n_selection_too_long_1`, `i18n_selection_too_long_n` (JS: `maximumSelected`) (for multiselect)
 	 */
 	function alg_wc_ccf_get_select2_i18n_options() {
 		return array(

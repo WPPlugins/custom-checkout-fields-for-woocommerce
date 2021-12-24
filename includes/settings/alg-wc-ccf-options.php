@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.6.5
+ * @version 1.7.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -14,9 +14,10 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 	/**
 	 * alg_get_wc_ccf_options.
 	 *
-	 * @version 1.6.5
+	 * @version 1.7.0
 	 * @since   1.0.0
 	 *
+	 * @todo    [now] [!] (dev) `Select2`: `radio` (move it to a separate subsection, e.g. "Select2 Options")?
 	 * @todo    [next] (dev) `$products`: always use AJAX (i.e. not only on `WC()->version, '5.7.1', '>='`)
 	 * @todo    [now] (feature) `type`: non-editable static text?
 	 * @todo    [now] (desc) `$section_message`
@@ -77,24 +78,25 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'type'     => 'select',
 				'class'    => 'wc-enhanced-select',
 				'options'  => array(
-					'text'       => __( 'Text', 'custom-checkout-fields-for-woocommerce' ),
-					'textarea'   => __( 'Textarea', 'custom-checkout-fields-for-woocommerce' ),
-					'number'     => __( 'Number', 'custom-checkout-fields-for-woocommerce' ),
-					'checkbox'   => __( 'Checkbox', 'custom-checkout-fields-for-woocommerce' ),
-					'datepicker' => __( 'Datepicker', 'custom-checkout-fields-for-woocommerce' ),
-					'weekpicker' => __( 'Weekpicker', 'custom-checkout-fields-for-woocommerce' ),
-					'timepicker' => __( 'Timepicker', 'custom-checkout-fields-for-woocommerce' ),
-					'select'     => __( 'Select', 'custom-checkout-fields-for-woocommerce' ),
-					'radio'      => __( 'Radio', 'custom-checkout-fields-for-woocommerce' ),
-					'password'   => __( 'Password', 'custom-checkout-fields-for-woocommerce' ),
-					'country'    => __( 'Country', 'custom-checkout-fields-for-woocommerce' ),
-					'state'      => __( 'State', 'custom-checkout-fields-for-woocommerce' ),
-					'email'      => __( 'Email', 'custom-checkout-fields-for-woocommerce' ),
-					'tel'        => __( 'Phone', 'custom-checkout-fields-for-woocommerce' ),
-					'color'      => __( 'Color', 'custom-checkout-fields-for-woocommerce' ),
-					'search'     => __( 'Search', 'custom-checkout-fields-for-woocommerce' ),
-					'url'        => __( 'URL', 'custom-checkout-fields-for-woocommerce' ),
-					'range'      => __( 'Range', 'custom-checkout-fields-for-woocommerce' ),
+					'text'        => __( 'Text', 'custom-checkout-fields-for-woocommerce' ),
+					'textarea'    => __( 'Textarea', 'custom-checkout-fields-for-woocommerce' ),
+					'number'      => __( 'Number', 'custom-checkout-fields-for-woocommerce' ),
+					'checkbox'    => __( 'Checkbox', 'custom-checkout-fields-for-woocommerce' ),
+					'datepicker'  => __( 'Datepicker', 'custom-checkout-fields-for-woocommerce' ),
+					'weekpicker'  => __( 'Weekpicker', 'custom-checkout-fields-for-woocommerce' ),
+					'timepicker'  => __( 'Timepicker', 'custom-checkout-fields-for-woocommerce' ),
+					'select'      => __( 'Select', 'custom-checkout-fields-for-woocommerce' ),
+					'multiselect' => __( 'Multiselect', 'custom-checkout-fields-for-woocommerce' ),
+					'radio'       => __( 'Radio', 'custom-checkout-fields-for-woocommerce' ),
+					'password'    => __( 'Password', 'custom-checkout-fields-for-woocommerce' ),
+					'country'     => __( 'Country', 'custom-checkout-fields-for-woocommerce' ),
+					'state'       => __( 'State', 'custom-checkout-fields-for-woocommerce' ),
+					'email'       => __( 'Email', 'custom-checkout-fields-for-woocommerce' ),
+					'tel'         => __( 'Phone', 'custom-checkout-fields-for-woocommerce' ),
+					'color'       => __( 'Color', 'custom-checkout-fields-for-woocommerce' ),
+					'search'      => __( 'Search', 'custom-checkout-fields-for-woocommerce' ),
+					'url'         => __( 'URL', 'custom-checkout-fields-for-woocommerce' ),
+					'range'       => __( 'Range', 'custom-checkout-fields-for-woocommerce' ),
 				),
 			),
 			array(
@@ -130,7 +132,8 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			),
 			array(
 				'title'    => __( 'Prepopulate default value', 'custom-checkout-fields-for-woocommerce' ),
-				'desc_tip' => __( 'For logged in customers, pull data from their account.', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'For logged in customers, pull data from their account.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					sprintf( __( 'Ignored for the "%s" type.', 'custom-checkout-fields-for-woocommerce' ), __( 'Multiselect', 'custom-checkout-fields-for-woocommerce' ) ),
 				'desc'     => __( 'Enable', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'default_prepopulate',
 				'type'     => 'checkbox',
@@ -152,7 +155,8 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			array(
 				'title'    => __( 'User profile', 'custom-checkout-fields-for-woocommerce' ),
 				'desc'     => __( 'Add', 'custom-checkout-fields-for-woocommerce' ),
-				'desc_tip' => __( 'Adds the field to user profile pages.', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'Adds the field to user profile pages.', 'custom-checkout-fields-for-woocommerce' ) . ' ' .
+					sprintf( __( 'Ignored for the "%s" type.', 'custom-checkout-fields-for-woocommerce' ), __( 'Multiselect', 'custom-checkout-fields-for-woocommerce' ) ),
 				'id'       => 'customer_meta_fields',
 				'default'  => 'yes',
 				'type'     => 'checkbox',
@@ -194,10 +198,10 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'id'       => 'field_position_options',
 			),
 
-			// Select/radio
+			// Select/multiselect/radio
 			array(
-				'title'    => __( 'Select/Radio Type Options', 'custom-checkout-fields-for-woocommerce' ),
-				'desc'     => sprintf( $section_message, '<strong>' . __( 'select/radio', 'custom-checkout-fields-for-woocommerce' ) . '</strong>' ),
+				'title'    => __( 'Select/Multiselect/Radio Type Options', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => sprintf( $section_message, '<strong>' . __( 'select/multiselect/radio', 'custom-checkout-fields-for-woocommerce' ) . '</strong>' ),
 				'type'     => 'title',
 				'id'       => 'field_type_select_options',
 			),
@@ -210,8 +214,8 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'css'      => 'height:150px;',
 			),
 			array(
-				'title'    => __( 'Select: use "Select2"', 'custom-checkout-fields-for-woocommerce' ),
-				'desc'     => __( 'Use', 'custom-checkout-fields-for-woocommerce' ),
+				'title'    => __( 'Select/multiselect: "Select2"', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Use Select2', 'custom-checkout-fields-for-woocommerce' ),
 				'id'       => 'type_select_select2',
 				'default'  => 'no',
 				'type'     => 'checkbox',
@@ -621,7 +625,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'type'     => 'multiselect',
 				'class'    => ( false === $products ? 'wc-product-search' : 'chosen_select' ),
 				'options'  => ( false === $products ? array() : $products ),
-				'custom_attributes' => ( false === $products ?  array(
+				'custom_attributes' => ( false === $products ? array(
 						'data-placeholder' => esc_attr__( 'Search for a product&hellip;', 'woocommerce' ),
 						'data-action'      => 'woocommerce_json_search_products_and_variations',
 					) : array() ),

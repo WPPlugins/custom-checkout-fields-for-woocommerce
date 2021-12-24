@@ -42,6 +42,7 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 	 * @version 1.6.3
 	 * @since   1.0.0
 	 *
+	 * @todo    [now] (desc) move everything except `enabled` and `total_number` to a separate settings section, e.g. "Advanced"?
 	 * @todo    [now] (desc) `key`
 	 * @todo    [next] (dev) `hide_unrelated_type_options`: default to `yes`
 	 * @todo    [next] (desc) Label template for duplicated fields: better descriptions

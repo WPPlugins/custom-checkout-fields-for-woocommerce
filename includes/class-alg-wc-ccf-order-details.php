@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Order Details Class
  *
- * @version 1.6.0
+ * @version 1.7.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -49,10 +49,10 @@ class Alg_WC_CCF_Order_Details {
 	/**
 	 * add_custom_fields_to_order_display.
 	 *
-	 * @version 1.6.0
+	 * @version 1.7.0
 	 * @since   1.0.0
 	 *
-	 * @todo    [next] (dev) `if ( '' != $field_data['label'] || '' != $field_data['_value'] ) { ... }`?
+	 * @todo    [now] [!] (dev) `if ( '' != $field_data['label'] || '' != $field_data['_value'] ) { ... }`?
 	 */
 	function add_custom_fields_to_order_display( $order, $section = '', $templates = array( 'before' => '', 'field' => '', 'after' => '' ) ) {
 		if ( ! ( $fields_data = alg_wc_ccf_get_order_fields_data( $this->get_order_id( $order ) ) ) ) {
@@ -67,7 +67,7 @@ class Alg_WC_CCF_Order_Details {
 				$replaced_values = array(
 					'%label%' => $field_data['label'] .
 						( ! empty( $field_data['_label_suffix'] ) ? alg_wc_ccf_get_option( 'duplicate_label_glue', ': ' ) . $field_data['_label_suffix'] : '' ),
-					'%value%' => $field_data['_value'],
+					'%value%' => ( is_array( $field_data['_value'] ) ? implode( ', ', $field_data['_value'] ) : $field_data['_value'] ),
 				);
 				$html .= str_replace( array_keys( $replaced_values ), $replaced_values, $templates['field'] );
 			}
@@ -80,8 +80,10 @@ class Alg_WC_CCF_Order_Details {
 	/**
 	 * add_woocommerce_admin_fields.
 	 *
-	 * @version 1.6.0
+	 * @version 1.7.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [now] [!] (desc) `$fields[ $key ]['show'] = false;`
 	 */
 	function add_woocommerce_admin_fields( $fields, $section ) {
 		if ( ! ( $order_id = get_the_ID() ) ) {
@@ -97,6 +99,7 @@ class Alg_WC_CCF_Order_Details {
 			$options = '';
 			switch ( $field_data['type'] ) {
 				case 'select':
+				case 'multiselect':
 				case 'radio':
 					$type    = 'select';
 					$class   = 'first';
@@ -129,6 +132,11 @@ class Alg_WC_CCF_Order_Details {
 				'class'         => $class,
 				'wrapper_class' => 'form-field-wide',
 			);
+			if ( 'multiselect' === $field_data['type'] ) {
+				$fields[ $key ]['name']              = $field_data['_value_meta_key'] . '[]';
+				$fields[ $key ]['show']              = false;
+				$fields[ $key ]['custom_attributes'] = array( 'multiple' => 'multiple' );
+			}
 			if ( ! empty( $options ) ) {
 				$fields[ $key ]['options'] = $options;
 			}

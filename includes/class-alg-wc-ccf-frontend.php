@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.6.5
+ * @version 1.7.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -17,7 +17,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.6.3
+	 * @version 1.7.0
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] (dev) PHP validation? e.g. "min/max date" for datepicker?
@@ -26,6 +26,7 @@ class Alg_WC_CCF_Frontend {
 	function __construct() {
 		add_filter( 'woocommerce_checkout_fields',                array( $this, 'add_custom_checkout_fields' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_form_field_' . 'text',           array( $this, 'woocommerce_form_field_type_convert' ), PHP_INT_MAX, 4 );
+		add_filter( 'woocommerce_form_field_' . 'select',         array( $this, 'woocommerce_form_field_type_multiselect' ), PHP_INT_MAX, 4 );
 		add_action( 'woocommerce_checkout_update_order_meta',     array( $this, 'update_custom_checkout_fields_order_meta' ) );
 		add_action( 'woocommerce_cart_calculate_fees',            array( $this, 'add_fees' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_get_country_locale',             array( $this, 'get_country_locale' ), PHP_INT_MAX );
@@ -257,9 +258,12 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.6.3
+	 * @version 1.7.0
 	 * @since   1.0.0
 	 *
+	 * @todo    [now] (dev) `default`: `multiselect`: allow comma-separated list?
+	 * @todo    [now] (dev) `placeholder`: `select`: do we really need to add it as select option?
+	 * @todo    [now] (dev) "Change `type` to `text`": rethink this?
 	 * @todo    [next] (dev) `duplicate`: do not display item number in `label_suffix` if there is only one item?
 	 * @todo    [next] (dev) recheck zero priority + duplicate
 	 * @todo    [next] use `$field['placeholder']` instead of `alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' )`?
@@ -267,7 +271,6 @@ class Alg_WC_CCF_Frontend {
 	 * @todo    [maybe] (important) sanitize keys for `select` and `radio` (`alg_wc_ccf_get_select_options()`) - `default` also needs to be sanitized then
 	 * @todo    [later] (feature) default values for datepicker, timepicker etc. (e.g. `today`, `today + 3 days` etc.)
 	 * @todo    [later] (feature) add option for "not pre-populate"
-	 * @todo    [maybe] (feature) select: multi-select
 	 */
 	function get_field( $field_nr, $data = false ) {
 		$type = alg_wc_ccf_get_field_option( 'type', $field_nr, 'text' );
@@ -323,6 +326,10 @@ class Alg_WC_CCF_Frontend {
 			}
 			// Change `type` to `text`
 			$type = 'text';
+		} elseif ( 'multiselect' === $type ) {
+			// Multiselect
+			$custom_attributes['multiple'] = 'multiple';
+			$type = 'select';
 		}
 		// Custom attributes: `min`, `max`, `step`
 		if ( '' !== ( $min = alg_wc_ccf_get_field_option( 'min', $field_nr, '' ) ) ) {
@@ -354,10 +361,10 @@ class Alg_WC_CCF_Frontend {
 			'autofocus'         => ( 'yes' === alg_wc_ccf_get_field_option( 'autofocus', $field_nr, 'no' ) ),
 			'autocomplete'      => alg_wc_ccf_get_field_option( 'autocomplete', $field_nr, 'no' ),
 		);
-		// Select/radio `options`
+		// Select/multiselect/radio `options`
 		if ( 'select' === $type || 'radio' === $type ) {
 			$type_select_options = alg_wc_ccf_get_select_options( alg_wc_ccf_get_field_option( 'type_select_options', $field_nr, '' ) );
-			if ( 'select' === $type ) {
+			if ( 'select' === $type && empty( $custom_attributes['multiple'] ) ) {
 				$placeholder = alg_wc_ccf_get_field_option( 'placeholder', $field_nr, '' );
 				if ( '' != $placeholder ) {
 					$type_select_options = array_replace( array( '' => $placeholder ), $type_select_options );
@@ -660,16 +667,29 @@ class Alg_WC_CCF_Frontend {
 	}
 
 	/**
-	 * woocommerce_form_field_type_number.
+	 * woocommerce_form_field_type_convert.
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
 	 *
-	 * @todo    [maybe] `'woocommerce_form_field_' . 'number'` etc. instead of `'woocommerce_form_field_' . 'text'`
+	 * @todo    [now] (dev) `'woocommerce_form_field_' . 'number'` etc. instead of `'woocommerce_form_field_' . 'text'`
 	 */
 	function woocommerce_form_field_type_convert( $field, $key, $args, $value ) {
 		if ( isset( $args['custom_attributes']['display'] ) && in_array( $args['custom_attributes']['display'], array( 'number', 'color', 'search', 'url', 'range' ) ) ) {
 			$field = str_replace( '<input type="text" class="input-text ', '<input type="' . $args['custom_attributes']['display'] . '" class="', $field );
+		}
+		return $field;
+	}
+
+	/**
+	 * woocommerce_form_field_type_multiselect.
+	 *
+	 * @version 1.7.0
+	 * @since   1.7.0
+	 */
+	function woocommerce_form_field_type_multiselect( $field, $key, $args, $value ) {
+		if ( isset( $args['custom_attributes']['multiple'] ) && 'multiple' === $args['custom_attributes']['multiple'] ) {
+			$field = str_replace( 'name="' . $key . '"', 'name="' . $key . '[]"', $field );
 		}
 		return $field;
 	}

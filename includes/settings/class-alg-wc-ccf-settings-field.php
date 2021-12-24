@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - All Products Section Settings - Field
  *
- * @version 1.6.5
+ * @version 1.7.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -30,7 +30,7 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 	/**
 	 * admin_script.
 	 *
-	 * @version 1.6.3
+	 * @version 1.7.0
 	 * @since   1.6.3
 	 *
 	 * @todo    [now] (dev) move this to a JS file
@@ -66,6 +66,7 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 					case 'timepicker':
 						section = 'timepicker';
 						break;
+					case 'multiselect':
 					case 'select':
 					case 'radio':
 						section = 'select';

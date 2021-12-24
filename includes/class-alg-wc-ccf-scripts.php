@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.6.3
+ * @version 1.7.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -46,7 +46,7 @@ class Alg_WC_CCF_Scripts {
 	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.6.0
+	 * @version 1.7.0
 	 * @since   1.0.0
 	 *
 	 * @todo    [maybe] (dev) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` etc. locally?
@@ -69,7 +69,7 @@ class Alg_WC_CCF_Scripts {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
 				$field_type = alg_wc_ccf_get_field_option( 'type', $i, 'text' );
 				// Select / datepicker, weekpicker, timepicker
-				if ( 'select' === $field_type ) {
+				if ( 'select' === $field_type || 'multiselect' === $field_type ) {
 					if ( 'yes' === alg_wc_ccf_get_field_option( 'type_select_select2', $i, 'no' ) ) {
 						$do_load['select2'] = true;
 						$is_i18n            = ( 'yes' === alg_wc_ccf_get_field_option( 'type_select_select2_is_i18n', $i, 'no' ) );

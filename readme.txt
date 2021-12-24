@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, checkout, woo commerce
 Requires at least: 4.4
 Tested up to: 5.8
-Stable tag: 1.6.5
+Stable tag: 1.7.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,7 +13,7 @@ Add custom fields to WooCommerce checkout page.
 
 **Custom Checkout Fields for WooCommerce** plugin lets you add custom fields to WooCommerce checkout.
 
-= Field Types =
+= &#9989; Field Types =
 
 * Text
 * Textarea
@@ -24,6 +24,7 @@ Add custom fields to WooCommerce checkout page.
 * Weekpicker
 * Timepicker
 * Select (including Select2)
+* Multiselect (including Select2)
 * Radio
 * Password
 * Country
@@ -34,7 +35,7 @@ Add custom fields to WooCommerce checkout page.
 * URL
 * Range
 
-= General Options =
+= &#9989; General Options =
 
 * Label
 * Placeholder
@@ -43,12 +44,12 @@ Add custom fields to WooCommerce checkout page.
 * Required
 * Customer meta fields
 
-= Position Options =
+= &#9989; Position Options =
 
 * Section (billing/shipping/account/order)
 * Priority (i.e. order)
 
-= Input Options =
+= &#9989; Input Options =
 
 * Max length
 * Min value
@@ -57,13 +58,13 @@ Add custom fields to WooCommerce checkout page.
 * Autofocus
 * Autocomplete
 
-= Style Options =
+= &#9989; Style Options =
 
 * Class
 * Label class
 * Input class
 
-= Visibility Options =
+= &#9989; Visibility Options =
 
 * Product categories
 * Product tags
@@ -76,14 +77,14 @@ Add custom fields to WooCommerce checkout page.
 * Downloadable products
 * Countries
 
-= Fee Options =
+= &#9989; Fee Options =
 
 * Fee value
 * Fee type (fixed; percent)
 * Fee title
 * Is fee taxable
 
-= Feedback =
+= &#9989; Feedback =
 
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
 * [Visit plugin site](https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/).
@@ -99,6 +100,10 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.7.0 - 24/12/2021 =
+* Dev - Type - "Multiselect" type added.
+* WC tested up to: 6.0.
 
 = 1.6.5 - 04/10/2021 =
 * Dev - Visibility Options - Products - Product variations added.

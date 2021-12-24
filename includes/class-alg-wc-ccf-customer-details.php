@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Customer Details Class
  *
- * @version 1.6.0
+ * @version 1.7.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -35,7 +35,7 @@ class Alg_WC_CCF_Customer_Details {
 	/**
 	 * add_checkout_custom_fields_customer_meta_fields.
 	 *
-	 * @version 1.3.0
+	 * @version 1.7.0
 	 * @since   1.0.0
 	 *
 	 * @todo    [next] [!] (dev) `duplicate`: user profile fields
@@ -43,6 +43,9 @@ class Alg_WC_CCF_Customer_Details {
 	function add_checkout_custom_fields_customer_meta_fields( $fields ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				if ( 'multiselect' === alg_wc_ccf_get_field_option( 'type', $i, 'text' ) ) {
+					continue;
+				}
 				if ( 'no' === alg_wc_ccf_get_field_option( 'customer_meta_fields', $i, 'yes' ) ) {
 					continue;
 				}
@@ -59,13 +62,16 @@ class Alg_WC_CCF_Customer_Details {
 	/**
 	 * add_default_checkout_custom_fields.
 	 *
-	 * @version 1.5.1
+	 * @version 1.7.0
 	 * @since   1.0.0
 	 */
 	function add_default_checkout_custom_fields( $default, $field_key ) {
 		// Maybe disable prepopulation
 		$i = explode( '_', $field_key );
 		$i = $i[ count( $i ) - 1 ];
+		if ( 'multiselect' === alg_wc_ccf_get_field_option( 'type', $i, 'text' ) ) {
+			return null;
+		}
 		if ( 'no' === alg_wc_ccf_get_field_option( 'default_prepopulate', $i, 'yes' ) ) {
 			return null;
 		}
